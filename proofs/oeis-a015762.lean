@@ -48,51 +48,19 @@ private theorem powMod_eq (a e m : ℕ) : powMod a e m = a ^ e % m := by
 private def prodPow (L : List (ℕ × ℕ)) : ℕ :=
   (L.map (fun qc => qc.1 ^ qc.2)).prod
 
-def checkSmallPrime (n : ℕ) : Bool :=
-  if n ≤ 32 then decide n.Prime else n.gcd (Nat.factorial 32) == 1
-
-theorem checkSmallPrime_iff (n : ℕ) (h : n ≤ 1000) : checkSmallPrime n = true ↔ n.Prime := by
-  unfold checkSmallPrime
-  split
-  · simp
-  · rename_i hn
-    rw [beq_iff_eq]
-    constructor
-    · intro hg
-      by_contra hc
-      have pr := Nat.minFac_prime (by omega : n ≠ 1)
-      have hs := Nat.minFac_sq_le_self (by omega : 0 < n) hc
-      have h32 : n.minFac ≤ 32 := by
-        by_contra! he
-        have z := Nat.pow_le_pow_left (show 33 ≤ n.minFac by omega) 2
-        norm_num at z
-        omega
-      have hd := Nat.dvd_gcd (Nat.minFac_dvd n) (Nat.dvd_factorial pr.pos h32)
-      rw [hg] at hd
-      exact pr.not_dvd_one hd
-    · intro hp
-      exact (hp.coprime_factorial_of_lt (by omega : 32 < n)).gcd_eq_one
-
-private lemma prime_dvd_prodPow {q : ℕ} (hq : q.Prime) :
-    ∀ {L : List (ℕ × ℕ)}, (∀ qc ∈ L, qc.1.Prime) → q ∣ prodPow L → ∃ qc ∈ L, q = qc.1
-  | [], _, hdvd => by
-    simp only [prodPow, List.map_nil, List.prod_nil] at hdvd
-    exact absurd (Nat.eq_one_of_dvd_one hdvd) hq.ne_one
-  | qc :: t, hall, hdvd => by
-    simp only [prodPow, List.map_cons, List.prod_cons] at hdvd
-    rcases hq.dvd_mul.mp hdvd with h1 | h2
-    · have h1' : q ∣ qc.1 := hq.dvd_of_dvd_pow h1
-      have hqp : qc.1.Prime := hall qc (by simp)
-      exact ⟨qc, by simp, (Nat.prime_dvd_prime_iff_eq hq hqp).mp h1'⟩
-    · obtain ⟨x, hx, heq⟩ := prime_dvd_prodPow hq (fun y hy => hall y (by simp [hy])) h2
-      exact ⟨x, by simp [hx], heq⟩
+private lemma prime_dvd_prodPow {q : ℕ} (hq : q.Prime) {L : List (ℕ × ℕ)}
+    (hall : ∀ qc ∈ L, qc.1.Prime) (hdvd : q ∣ prodPow L) : ∃ qc ∈ L, q = qc.1 := by
+  unfold prodPow at hdvd
+  obtain ⟨x, hx, hdiv⟩ := (Nat.prime_iff.mp hq).dvd_prod_iff.mp hdvd
+  obtain ⟨qc, hqc, rfl⟩ := List.mem_map.mp hx
+  exact ⟨qc, hqc, (Nat.prime_dvd_prime_iff_eq hq (hall _ hqc)).mp (hq.dvd_of_dvd_pow hdiv)⟩
 
 private def checkPrattEntry (verified : List ℕ) (e : ℕ × ℕ × List (ℕ × ℕ)) : Bool :=
   let p := e.1
   let a := e.2.1
   let facs := e.2.2
   if facs.isEmpty then
-    decide (p < 1000) && checkSmallPrime p
+    decide p.Prime
   else
     decide (2 ≤ p) &&
     decide (prodPow facs = p - 1) &&
@@ -105,8 +73,7 @@ private theorem checkPrattEntry_sound {verified : List ℕ} (hv : ∀ q ∈ veri
   unfold checkPrattEntry at hc
   dsimp only at hc
   split_ifs at hc with hemp
-  · simp only [Bool.and_eq_true, decide_eq_true_eq] at hc
-    exact (checkSmallPrime_iff _ hc.1.le).mp hc.2
+  · exact of_decide_eq_true hc
   · simp only [Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true, List.contains_eq_mem] at hc
     rcases hc with ⟨⟨⟨⟨hp2, hprod⟩, hmem⟩, ha1⟩, hane⟩
     have : NeZero e.1 := ⟨by omega⟩
