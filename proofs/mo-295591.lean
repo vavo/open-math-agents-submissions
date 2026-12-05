@@ -1,4 +1,11 @@
 import OMAStatements.S_mo_295591
+import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
+
+/-!
+The existing proof supplies the explicit interior optimum and oscillating controls.
+This version uses equality in monotonicity of the nonnegative integral and chooses
+the oscillation amplitude to give the required cost bound exactly.
+-/
 
 open OMA.S_mo_295591 MeasureTheory Filter Set
 open scoped ENNReal Topology
@@ -72,8 +79,9 @@ private theorem performance_exact (X : ℝ → ℝ) (hX : Continuous X) :
   let μ : Measure ℝ := volume.restrict (Ioi 0)
   let f (t : ℝ) := ENNReal.ofReal (Real.exp (-t))
   let g (t : ℝ) := ENNReal.ofReal (stateY X t)
-  have hf : Measurable f := (Real.continuous_exp.comp continuous_id.neg).measurable.ennreal_ofReal
-  have hg : Measurable g := (continuousY X hX).measurable.ennreal_ofReal
+  have hf : Continuous f :=
+    ENNReal.continuous_ofReal.comp (Real.continuous_exp.comp continuous_id.neg)
+  have hg : Continuous g := ENNReal.continuous_ofReal.comp (continuousY X hX)
   have hF : (∫⁻ t, f t ∂μ) = 1 := baseline_integral
   have hG : (∫⁻ t, g t ∂μ) = performance X := rfl
   have hle : f ≤ᵐ[μ] g := by
@@ -82,19 +90,9 @@ private theorem performance_exact (X : ℝ → ℝ) (hX : Continuous X) :
   refine ⟨by simpa only [hF,hG] using lintegral_mono_ae hle, ?_⟩
   constructor
   · intro hperf
-    have hsub : (∫⁻ t, g t-f t ∂μ) = 0 := by
-      rw [lintegral_sub hf (by rw [hF]; simp) hle, hF,hG,hperf]
-      simp
-    have heq₀ := (lintegral_eq_zero_iff (hg.sub hf)).mp hsub
-    have heq : (fun t => stateY X t) =ᵐ[μ] (fun t => Real.exp (-t)) := by
-      filter_upwards [hle,heq₀] with t hl hz
-      have he : g t=f t := le_antisymm (tsub_eq_zero_iff_le.mp hz) hl
-      have h := congrArg ENNReal.toReal he
-      have hy : 0 ≤ stateY X t := (Real.exp_pos _).le
-      simpa only [g,f,ENNReal.toReal_ofReal hy,ENNReal.toReal_ofReal (Real.exp_pos _).le] using h
-    have hp : EqOn (stateY X) (fun t => Real.exp (-t)) (Ioi (0:ℝ)) :=
-      Measure.eqOn_open_of_ae_eq heq isOpen_Ioi (continuousY X hX).continuousOn
-        (Real.continuous_exp.comp continuous_id.neg).continuousOn
+    have heq := ae_eq_of_ae_le_of_lintegral_le hle (by rw [hF]; simp)
+      hg.measurable.aemeasurable (by rw [hG, hperf, hF])
+    have hp := Measure.eqOn_open_of_ae_eq heq isOpen_Ioi hf.continuousOn hg.continuousOn
     intro s hs
     by_contra hn
     let t := s+1
@@ -102,9 +100,9 @@ private theorem performance_exact (X : ℝ → ℝ) (hX : Continuous X) :
     have hA : 0 < accumulation X t := by
       apply intervalIntegral.integral_pos ht (hX.pow 2).continuousOn (fun z _ => sq_nonneg (X z))
       exact ⟨s,⟨hs, by dsimp [t]; linarith⟩, sq_pos_of_ne_zero hn⟩
-    have hlt : Real.exp (-t) < stateY X t :=
-      Real.exp_lt_exp.mpr (lt_add_of_pos_right _ hA)
-    exact hlt.ne ((hp ht).symm)
+    have hlt : f t < g t := (ENNReal.ofReal_lt_ofReal_iff (Real.exp_pos _)).2
+      (Real.exp_lt_exp.mpr (lt_add_of_pos_right _ hA))
+    exact hlt.ne (hp ht)
   · intro hz
     have he (t : ℝ) (ht : 0 < t) : stateY X t = Real.exp (-t) := by
       have hA : accumulation X t = 0 := by
@@ -239,23 +237,20 @@ private theorem oscillations (r : ℝ) (hr : 0 < r) (hr' : r < 1) :
 private theorem approximate_bang (ε : ℝ) (hε : 0 < ε) :
     ∃ X u : ℝ → ℝ, trajectory X u ∧ bangBang u ∧
       (1 : ℝ≥0∞) < performance X ∧ performance X ≤ ENNReal.ofReal (1+ε) := by
-  let r := ε/(2*(1+ε))
-  have h₁ : 0 < 1+ε := by linarith
-  have hd : 0 < 2*(1+ε) := by positivity
-  have hr : 0 < r := div_pos hε hd
-  have hr' : r < 1 := (div_lt_iff₀ hd).2 (by linarith)
-  have hrE : r*(1+ε)=ε/2 := by
-    dsimp [r]
-    field_simp [h₁.ne']
-  have hrsq : r^2 ≤ r := by
-    have h := mul_nonneg hr.le (sub_nonneg.mpr hr'.le)
-    nlinarith only [h]
-  have hrate : 0 < 1-r^2 := by linarith
-  have hrel := mul_le_mul_of_nonneg_right hrsq h₁.le
-  have hbound : 1/(1-r^2) ≤ 1+ε :=
-    (div_le_iff₀ hrate).2 (by nlinarith only [hrel,hrE,hε])
-  obtain ⟨ht,hb,hlo,hhi⟩ := oscillations r hr hr'
-  exact ⟨_,_,ht,hb,hlo,hhi.trans (ENNReal.ofReal_le_ofReal hbound)⟩
+  have h₁ : 0 < 1 + ε := by linarith
+  have hq : 0 < ε / (1 + ε) := div_pos hε h₁
+  let r := Real.sqrt (ε / (1 + ε))
+  have hr : 0 < r := Real.sqrt_pos.2 hq
+  have hr' : r < 1 := by
+    apply (Real.sqrt_lt' zero_lt_one).2
+    rw [one_pow, div_lt_one h₁]
+    linarith
+  obtain ⟨ht, hb, hlo, hhi⟩ := oscillations r hr hr'
+  have hs : 1 - ε / (1 + ε) = 1 / (1 + ε) := by
+    field_simp
+    <;> ring
+  rw [show r ^ 2 = ε / (1 + ε) from Real.sq_sqrt hq.le, hs, one_div_one_div] at hhi
+  exact ⟨_, _, ht, hb, hlo, hhi⟩
 
 end InteriorControl
 
