@@ -108,29 +108,21 @@ private theorem transformed (n : ℕ) (z : ℂ) :
       rw [← closedForm]
       ring
     _ = _ := by
-      have split (k : ℕ) : (n.choose k : ℂ) * expr (n - k) * (-z) ^ k =
-          d * ((n.choose k : ℂ) * U p (n - k) * (-z) ^ k) +
-          d * ((n.choose k : ℂ) * U q (n - k) * (-z) ^ k) +
-          (3 * ((n.choose k : ℂ) * p ^ (n - k) * (-z) ^ k) -
-           3 * ((n.choose k : ℂ) * q ^ (n - k) * (-z) ^ k)) := by
-        unfold expr
-        ring
-      simp only [split, sum_add_distrib, sum_sub_distrib, ← mul_sum, weightedSum, binomialSum]
-      ring
+      simp only [expr, mul_add, add_mul, mul_sub, sub_mul]
+      simp_rw [show ∀ c a b w : ℂ, c * (a * b) * w = a * (c * b * w) by intros; ring]
+      simp only [sum_add_distrib, sum_sub_distrib, ← mul_sum, weightedSum, binomialSum]
 
 private theorem nearFar (z : ℂ) (b : ℝ) (hb : 0 < b) (hz : 0 < z.re) :
     ‖(b : ℂ) - z‖ < ‖(b : ℂ) + z‖ := by
   apply (sq_lt_sq₀ (norm_nonneg _) (norm_nonneg _)).1
-  simp only [Complex.sq_norm, Complex.normSq_apply, Complex.add_re, Complex.sub_re,
-    Complex.add_im, Complex.sub_im, Complex.ofReal_re, Complex.ofReal_im, zero_add, zero_sub]
+  simp [Complex.sq_norm, Complex.normSq_apply]
   nlinarith [mul_pos hb hz]
 
 private theorem termCompare (z : ℂ) (r b : ℝ) (hr : 0 < r) (hb : 0 < b) (hz : 0 < z.re)
     (n : ℕ) :
-    ‖((b : ℂ) - 3 * z) * ((r : ℂ) - z) ^ n‖ < ‖((b : ℂ) + 3 * z) * ((r : ℂ) + z) ^ n‖ := by
+    ‖(b : ℂ) - 3 * z‖ * ‖(r : ℂ) - z‖ ^ n < ‖(b : ℂ) + 3 * z‖ * ‖(r : ℂ) + z‖ ^ n := by
   have hbase := nearFar z r hr hz
   have hfactor := nearFar (3 * z) b hb (by simpa using mul_pos (by norm_num : (0:ℝ) < 3) hz)
-  simp only [norm_mul, norm_pow]
   exact (mul_le_mul_of_nonneg_left
     (pow_le_pow_left₀ (norm_nonneg _) hbase.le n) (norm_nonneg _)).trans_lt
     (mul_lt_mul_of_pos_right hfactor (pow_pos ((norm_nonneg _).trans_lt hbase) n))
@@ -168,17 +160,11 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a010049.main := by
   have hnEq := congrArg norm (eq_neg_of_add_eq_zero_left fac)
   rw [norm_neg, hpFactor, hqFactor, hp, hq] at hnEq
   simp only [norm_mul, norm_pow, norm_neg] at hnEq
-  by_contra hbad
-  have hv : v.re ≠ 0 := by
-    intro h
-    apply hbad
-    simp [v] at h
-    linarith
+  suffices v.re = 0 by simp [v] at this; linarith
+  by_contra hv
   rcases lt_or_gt_of_ne hv with hneg | hpos
   · have opp : 0 < (-v).re := by simpa using neg_pos.mpr hneg
     have h := termCompare (-v) r b hr hb opp (n - 1)
-    simp only [mul_neg, sub_neg_eq_add, ← sub_eq_add_neg, norm_mul, norm_pow] at h
+    simp only [mul_neg, sub_neg_eq_add, ← sub_eq_add_neg] at h
     exact (ne_of_lt h) hnEq
-  · have h := termCompare v r b hr hb hpos (n - 1)
-    simp only [norm_mul, norm_pow] at h
-    exact (ne_of_lt h) hnEq.symm
+  · exact (ne_of_lt (termCompare v r b hr hb hpos (n - 1))) hnEq.symm
