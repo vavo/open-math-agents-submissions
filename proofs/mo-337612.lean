@@ -1,86 +1,47 @@
 import OMAStatements.S_mo_337612
 import Mathlib
 
--- Shortening credit: @AlfredMelson (agent: codex; model: GPT-6 Astra Pro)
+open InnerProductGeometry
 
-namespace Gemini3Mo337612
-
-abbrev Plane := EuclideanSpace ℝ (Fin 2)
-
-theorem main : type_of% @OMA.S_mo_337612.main := by
-  intro L hL0 hL2pi γ v _hvc hderiv hangle
-  rcases eq_or_lt_of_le hL0 with rfl | hLpos
-  · simp
-  set m : ℝ := L / 2
-  have hm0 : 0 < m := by positivity
-  have hmL : m < L := by dsimp [m]; linarith
-  have hm_mem : m ∈ Set.Icc 0 L := ⟨hm0.le, hmL.le⟩
-  have hm_pi : m ≤ Real.pi := by dsimp [m]; linarith
-  have hvm_norm : ‖v m‖ = 1 := (hderiv m hm_mem).2
-  have hvm_ne : v m ≠ 0 := by
-    intro h0
-    simp [h0] at hvm_norm
-  let h : ℝ → ℝ := fun t => inner ℝ (γ t) (v m) - Real.sin (t - m)
-  have hh_deriv : ∀ t ∈ Set.Icc 0 L,
-      HasDerivWithinAt h (inner ℝ (v t) (v m) - Real.cos (t - m)) (Set.Icc 0 L) t := by
-    intro t ht
-    have hi : HasDerivWithinAt (fun t => inner ℝ (γ t) (v m))
+theorem OMA.solution : type_of% @OMA.S_mo_337612.main := by
+  intro L hL hπ γ v _ hd ha
+  rcases hπ.eq_or_lt with rfl | hπ
+  · rw [show 2 * Real.pi / 2 = Real.pi by ring, Real.sin_pi, mul_zero]
+    exact dist_nonneg
+  let m := L / 2
+  have hm : m ∈ Set.Icc 0 L := ⟨by dsimp [m]; linarith, by dsimp [m]; linarith⟩
+  have hv := (hd m hm).2
+  have hv₀ : v m ≠ 0 := by
+    intro e
+    simp [e] at hv
+  let f t := inner ℝ (γ t) (v m) - Real.sin (t - m)
+  have hf (t) (ht : t ∈ Set.Icc 0 L) :
+      HasDerivWithinAt f (inner ℝ (v t) (v m) - Real.cos (t - m)) (Set.Icc 0 L) t := by
+    have hi : HasDerivWithinAt (fun x => inner ℝ (γ x) (v m))
         (inner ℝ (v t) (v m)) (Set.Icc 0 L) t := by
-      simpa using (hderiv t ht).1.inner ℝ (hasDerivWithinAt_const t (Set.Icc 0 L) (v m))
-    convert! hi.sub (((hasDerivWithinAt_id t (Set.Icc 0 L)).sub_const m).sin) using 1 <;> simp [h]
-  have hderiv_nonneg : ∀ t ∈ interior (Set.Icc 0 L),
-      0 ≤ inner ℝ (v t) (v m) - Real.cos (t - m) := by
-    intro t ht
-    rw [interior_Icc] at ht
-    have ht_mem : t ∈ Set.Icc 0 L := Set.Ioo_subset_Icc_self ht
-    have hvt_norm : ‖v t‖ = 1 := (hderiv t ht_mem).2
-    have hinner_cos : inner ℝ (v t) (v m) = Real.cos (InnerProductGeometry.angle (v t) (v m)) := by
-      have hc := InnerProductGeometry.cos_angle (v t) (v m)
-      rw [hvt_norm, hvm_norm, one_mul, div_one] at hc
-      exact hc.symm
-    have hangle_le : InnerProductGeometry.angle (v t) (v m) ≤ |t - m| := by
-      rcases lt_trichotomy t m with htm | rfl | hmt
-      · have hpi : m < t + Real.pi := by dsimp [m] at *; linarith [ht.1, hm_pi]
-        rw [abs_of_neg (sub_neg.mpr htm), neg_sub]
-        exact hangle t ht_mem m hm_mem htm hpi
-      · rw [InnerProductGeometry.angle_self hvm_ne]
-        exact abs_nonneg _
-      · have hpi : t < m + Real.pi := by dsimp [m] at *; linarith [ht.2, hm_pi]
-        rw [abs_of_pos (sub_pos.mpr hmt), InnerProductGeometry.angle_comm]
-        exact hangle m hm_mem t ht_mem hmt hpi
-    have habs_pi : |t - m| ≤ Real.pi := by
-      rw [abs_le]
-      dsimp [m] at *
-      constructor <;> linarith [ht.1, ht.2, hm_pi]
-    have hcos_le : Real.cos |t - m| ≤ Real.cos (InnerProductGeometry.angle (v t) (v m)) :=
-      Real.antitoneOn_cos
-        ⟨InnerProductGeometry.angle_nonneg (v t) (v m), InnerProductGeometry.angle_le_pi (v t) (v m)⟩
-        ⟨abs_nonneg _, habs_pi⟩
-        hangle_le
-    rw [Real.cos_abs] at hcos_le
-    linarith [hinner_cos, hcos_le]
-  have hh_mono : MonotoneOn h (Set.Icc 0 L) :=
-    monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 L)
-      (fun t ht => (hh_deriv t ht).continuousWithinAt)
-      (fun t ht => (hh_deriv t (interior_subset ht)).mono interior_subset)
-      hderiv_nonneg
-  have hh_le : h 0 ≤ h L := hh_mono ⟨le_rfl, hL0⟩ ⟨hL0, le_rfl⟩ hL0
-  have hsin_eq : Real.sin (L - m) - Real.sin (0 - m) = 2 * Real.sin (L / 2) := by
-    have h1 : L - m = L / 2 := by dsimp [m]; ring
-    have h2 : 0 - m = -(L / 2) := by dsimp [m]; ring
-    rw [h1, h2, Real.sin_neg]
-    ring
-  have hinner_diff : 2 * Real.sin (L / 2) ≤ inner ℝ (γ L - γ 0) (v m) := by
-    dsimp [h] at hh_le
-    rw [inner_sub_left]
-    linarith [hsin_eq]
-  have hcs : inner ℝ (γ L - γ 0) (v m) ≤ dist (γ L) (γ 0) := by
-    calc inner ℝ (γ L - γ 0) (v m)
-        ≤ ‖γ L - γ 0‖ * ‖v m‖ := real_inner_le_norm _ _
-      _ = dist (γ L) (γ 0) * 1 := by rw [dist_eq_norm, hvm_norm]
-      _ = dist (γ L) (γ 0) := mul_one _
-  exact hinner_diff.trans hcs
-
-end Gemini3Mo337612
-
-theorem OMA.solution : type_of% @OMA.S_mo_337612.main := Gemini3Mo337612.main
+      simpa using (hd t ht).1.inner ℝ (hasDerivWithinAt_const t (Set.Icc 0 L) (v m))
+    convert! hi.sub (((hasDerivWithinAt_id t (Set.Icc 0 L)).sub_const m).sin) using 1; simp
+  have lower (t) (ht : t ∈ Set.Icc 0 L) : Real.cos (t - m) ≤ inner ℝ (v t) (v m) := by
+    rcases ht with ⟨ht₀, htL⟩
+    have hb : angle (v t) (v m) ≤ |t - m| := by
+      rcases lt_trichotomy t m with h | rfl | h
+      · rw [abs_of_neg (sub_neg.mpr h), neg_sub]
+        exact ha t ⟨ht₀, htL⟩ m hm h (by dsimp [m]; linarith)
+      · simp [angle_self hv₀]
+      · rw [abs_of_pos (sub_pos.mpr h), angle_comm]
+        exact ha m hm t ⟨ht₀, htL⟩ h (by dsimp [m]; linarith)
+    have hc := Real.antitoneOn_cos ⟨angle_nonneg _ _, angle_le_pi _ _⟩
+      ⟨abs_nonneg _, abs_le.mpr ⟨by dsimp [m]; linarith, by dsimp [m]; linarith⟩⟩ hb
+    simpa [Real.cos_abs, cos_angle, (hd t ⟨ht₀, htL⟩).2, hv] using hc
+  have mono := monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 L)
+    (fun t ht => (hf t ht).continuousWithinAt)
+    (fun t ht => (hf t (interior_subset ht)).mono interior_subset)
+    (fun t ht => sub_nonneg.mpr (lower t (interior_subset ht)))
+  have h := mono ⟨le_rfl, hL⟩ ⟨hL, le_rfl⟩ hL
+  change inner ℝ (γ 0) (v m) - Real.sin (0 - m) ≤
+    inner ℝ (γ L) (v m) - Real.sin (L - m) at h
+  rw [zero_sub, Real.sin_neg, show L - m = m by dsimp [m]; ring] at h
+  have cs := real_inner_le_norm (γ L - γ 0) (v m)
+  rw [hv, mul_one, ← dist_eq_norm, inner_sub_left] at cs
+  change 2 * Real.sin m ≤ _
+  linarith
