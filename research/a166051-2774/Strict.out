@@ -1,0 +1,1 @@
+'Blocks.strict' depends on axioms: [propext, Classical.choice, Quot.sound]

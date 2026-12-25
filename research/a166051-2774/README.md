@@ -13,3 +13,5 @@ The broader numerical enumeration in moment.cpp was deliberately terminated (rec
 For k = 3m, m = 6b+1 with b = 1 mod 4, put P(u) = sum of Jacobi symbols modulo m through u. Then all prefixes modulo k through (k−1)/2 are nonnegative if and only if
 P(2b+t) ≥ max(P(4b+t), P(4b+t+1)) for 0 ≤ t ≤ 3b.
 It follows that P(t) ≤ P(2b−t) ≤ P(2b+t) for 0 ≤ t ≤ b. See Blocks.lean and Compare.lean. In ordercheck.py, the additional shifted comparisons complete the criterion on the shorter range. The independent calculation checks 250 values of m below 6000. Only 7, 31, 55 pass. No proof of the uniform exclusion of larger m.
+
+Strict.lean proves the shifted comparisons as well. If t<b and gcd(2b−t,m)=1, the adjacent partial sums P(2b−t) and P(2b−t−1) differ by one. Both lie between P(t) and P(2b+t), so S_k(6b−3t) is strictly positive. In particular when m is prime, no prefix at an index divisible by 3 strictly above 3b and at most 6b can vanish.
