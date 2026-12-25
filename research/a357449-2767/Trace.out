@@ -1,0 +1,4 @@
+'OMA.S_oeis_a357449.crossing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a357449.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a357449.omission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a357449.viaSurvival' depends on axioms: [propext, Classical.choice, Quot.sound]
