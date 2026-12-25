@@ -1,0 +1,17 @@
+Fri Dec 25 10:57:55 UTC 2026
+ab5958387fe5b5a41d87cd5cfa495ef2c7858ab6ae7021da922a06bdfed1e013  ../solwindow-1798196273.cpp
+entry 851 reduced 775/201 ratio 3.85572 depth 4 path 183:3 185:5 188:47 200:25
+entry 851 reduced 775/202 ratio 3.83663 depth 4 path 183:3 185:5 188:47 200:25
+entry 851 reduced 775/203 ratio 3.81773 depth 4 path 183:3 185:5 188:47 200:25
+entry 851 reduced 775/204 ratio 3.79902 depth 4 path 183:3 185:5 188:47 200:25
+entry 1359 reduced 915/305 ratio 3 depth 9 path 272:17 273:3 275:11 282:3 285:5 286:13 292:73 299:23 305:305
+entry 1359 reduced 927/310 ratio 2.99032 depth 10 path 272:17 273:3 275:11 282:3 285:5 286:13 292:73 303:3 305:5 309:309
+entry 1359 reduced 927/311 ratio 2.98071 depth 10 path 272:17 273:3 275:11 282:3 285:5 286:13 292:73 303:3 305:5 309:309
+nodes 386380426 span 6367 depth 69
+residue 0 composite 299999 four 8 three 5
+residue 1 composite 245824 four 7 three 2
+residue 2 composite 245751 four 3 three 2
+residue 3 composite 245770 four 3 three 2
+residue 4 composite 245840 four 12 three 6
+EXIT 0
+Fri Dec 25 10:58:36 UTC 2026
