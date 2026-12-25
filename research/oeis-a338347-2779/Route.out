@@ -1,0 +1,3 @@
+'OMA.S_oeis_a338347.predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a338347.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a338347.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
