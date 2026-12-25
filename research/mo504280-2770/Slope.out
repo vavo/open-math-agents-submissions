@@ -1,0 +1,3 @@
+'Cute.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cute.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cute.slopeDet' depends on axioms: [propext, Classical.choice, Quot.sound]
