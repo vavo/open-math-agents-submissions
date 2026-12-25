@@ -1,0 +1,11 @@
+Fri Dec 25 11:04:58 UTC 2026
+3f077e5569f33a6aa8d2149eb9876c575e5a03ac796dd54b42a2b8f674ecea16  ../solbridge-1798196696.cpp
+start 8 e 1 window 25 output 29 jumps 5/5
+start 16 e 1 window 55 output 71 jumps 14/7 11/11 10/5 9/3
+start 133 e 0 window 579 output 587 jumps 133/133 132/3 130/13 125/5 123/3 116/29 114/3 112/7
+offset 0 total 17 after filter 1 max 335
+offset 1 total 2 after filter 2 max 16
+offset 2 total 0 after filter 0 max 0
+bad 0
+EXIT 0
+Fri Dec 25 11:05:15 UTC 2026
