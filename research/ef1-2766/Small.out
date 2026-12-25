@@ -1,0 +1,6 @@
+'OMA.S_maximal_ef1_allocation_three_agents_conflict_graphs.withPicks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.S_maximal_ef1_allocation_three_agents_conflict_graphs.allSmallIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
