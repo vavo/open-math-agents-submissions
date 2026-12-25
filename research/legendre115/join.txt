@@ -1,0 +1,12 @@
+Fri Dec 25 06:34:24 UTC 2026
+338ee1bb7a64d6f098cf8b93bc83f25d2ce6badaa4fbb64b33738c6e3d4530c5  ../solpair-1798180462.cpp
+table 1015326 time 3.06
+stage 0 shapes 1 tested 1352078 seconds 3.50
+stage 1 shapes 1 tested 1144066 seconds 3.98
+stage 2 shapes 1 tested 1025202 seconds 4.40
+stage 3 shapes 5 tested 4561406 seconds 4.93
+stage 4 shapes 21 tested 18201050 seconds 6.40
+stage 5 shapes 80 tested 64755534 seconds 11.65
+stage 6 shapes 278 tested 212387244 seconds 28.29
+EXIT 0
+Fri Dec 25 06:34:53 UTC 2026
