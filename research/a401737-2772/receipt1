@@ -1,0 +1,198 @@
+Fri Dec 25 12:46:01 UTC 2026
+2c6177ffd49c0be8cc675fcf0ece78437f5978f8267581c06f73332ff4ea1de1  ../solsqtails-1798202759.cpp
+i=0 c=0 new(-3)=1024
+D(1)=1
+i=1 c=1 new(-3)=1024
+D(3)=2
+D(4)=1
+D(5)=2
+i=5 c=2 new(-3)=1024
+D(6)=3
+D(8)=1
+D(9)=2
+i=11 c=3 new(-3)=1024
+i=13 c=4 new(-3)=1024
+i=15 best=5 at=524300 mask=1f
+  bits=7 guaranteed=1f union=1f
+  bits=9 guaranteed=1f union=1f
+  bits=11 guaranteed=1f union=1f
+  bits=13 guaranteed=1f union=1f
+  bits=15 guaranteed=1f union=1f
+  bits=17 guaranteed=1f union=1f
+  bits=19 guaranteed=1f union=1f
+i=25 c=5 new(-3)=1024
+i=29 c=6 new(-3)=1024
+i=31 best=7 at=524317 mask=7f
+  bits=7 guaranteed=7f union=7f
+  bits=9 guaranteed=7f union=7f
+  bits=11 guaranteed=7f union=7f
+  bits=13 guaranteed=7f union=7f
+  bits=15 guaranteed=7f union=7f
+  bits=17 guaranteed=7f union=7f
+  bits=19 guaranteed=7f union=7f
+i=63 best=8 at=524346 mask=ff
+  bits=7 guaranteed=7f union=ff
+  bits=9 guaranteed=7f union=7f
+  bits=11 guaranteed=7f union=7f
+  bits=13 guaranteed=7f union=7f
+  bits=15 guaranteed=7f union=7f
+  bits=17 guaranteed=7f union=7f
+  bits=19 guaranteed=7f union=7f
+i=121 c=7 new(-3)=2
+i=127 best=9 at=639613 mask=1ff
+  bits=7 guaranteed=7f union=1ff
+  bits=9 guaranteed=7f union=ff
+  bits=11 guaranteed=7f union=ff
+  bits=13 guaranteed=7f union=7f
+  bits=15 guaranteed=7f union=7f
+  bits=17 guaranteed=7f union=7f
+  bits=19 guaranteed=7f union=7f
+i=143 c=7 new(-3)=1
+i=153 c=7 new(-3)=5
+i=156 c=7 new(-3)=8
+i=157 c=7 new(-3)=71
+i=163 c=7 new(-3)=3
+i=166 c=7 new(-3)=1
+i=167 c=7 new(-3)=4
+i=171 c=7 new(-3)=4
+i=178 c=7 new(-3)=5
+i=180 c=7 new(-3)=7
+i=188 c=7 new(-3)=30
+i=194 c=7 new(-3)=19
+i=195 c=7 new(-3)=29
+i=197 c=7 new(-3)=26
+i=199 c=7 new(-3)=6
+i=214 c=7 new(-3)=27
+i=217 c=7 new(-3)=39
+i=221 c=8 new(-3)=2
+i=228 c=7 new(-3)=20
+i=236 c=7 new(-3)=39
+i=248 c=8 new(-3)=1
+i=249 c=8 new(-3)=3
+i=252 c=8 new(-3)=2
+i=255 best=9 at=531646 mask=1ff
+  bits=7 guaranteed=7f union=1ff
+  bits=9 guaranteed=7f union=1ff
+  bits=11 guaranteed=7f union=1ff
+  bits=13 guaranteed=7f union=ff
+  bits=15 guaranteed=7f union=ff
+  bits=17 guaranteed=7f union=7f
+  bits=19 guaranteed=7f union=7f
+i=269 c=7 new(-3)=83
+i=271 c=7 new(-3)=29
+i=275 c=7 new(-3)=44
+i=276 c=7 new(-3)=48
+i=278 c=7 new(-3)=31
+i=279 c=7 new(-3)=44
+i=280 c=7 new(-3)=39
+i=281 c=8 new(-3)=5
+i=282 c=8 new(-3)=2
+i=283 c=7 new(-3)=29
+i=284 c=7 new(-3)=34
+i=285 c=8 new(-3)=16
+i=286 c=8 new(-3)=5
+i=287 c=8 new(-3)=2
+i=290 c=7 new(-3)=24
+i=291 c=7 new(-3)=21
+i=293 c=8 new(-3)=4
+i=294 c=7 new(-3)=21
+i=299 c=8 new(-3)=2
+i=300 c=8 new(-3)=3
+i=301 c=7 new(-3)=37
+i=302 c=8 new(-3)=3
+i=303 c=8 new(-3)=6
+i=304 c=7 new(-3)=13
+i=305 c=8 new(-3)=5
+i=306 c=7 new(-3)=19
+i=308 c=7 new(-3)=18
+i=309 c=7 new(-3)=22
+i=310 c=8 new(-3)=1
+i=313 c=8 new(-3)=5
+i=314 c=8 new(-3)=18
+i=317 c=8 new(-3)=30
+i=318 c=8 new(-3)=8
+i=321 c=8 new(-3)=9
+i=322 c=7 new(-3)=13
+i=324 c=8 new(-3)=4
+i=325 c=8 new(-3)=18
+i=326 c=7 new(-3)=4
+i=330 c=8 new(-3)=1
+i=331 c=8 new(-3)=10
+i=334 c=8 new(-3)=5
+i=336 c=8 new(-3)=3
+i=338 c=8 new(-3)=2
+i=343 c=8 new(-3)=9
+i=346 c=8 new(-3)=12
+i=347 c=8 new(-3)=12
+i=349 c=7 new(-3)=16
+i=352 c=7 new(-3)=6
+i=355 c=7 new(-3)=10
+i=359 c=8 new(-3)=11
+i=364 c=8 new(-3)=9
+i=389 c=8 new(-3)=40
+i=390 c=7 new(-3)=9
+i=395 c=9 new(-3)=1
+i=399 c=8 new(-3)=24
+i=401 c=7 new(-3)=10
+i=402 c=7 new(-3)=6
+i=403 c=9 new(-3)=1
+i=407 c=8 new(-3)=22
+i=415 c=8 new(-3)=49
+i=418 c=8 new(-3)=26
+i=427 c=7 new(-3)=8
+i=429 c=9 new(-3)=1
+i=430 c=8 new(-3)=18
+i=431 c=9 new(-3)=1
+i=436 c=8 new(-3)=19
+i=441 c=8 new(-3)=60
+i=446 c=9 new(-3)=2
+i=448 c=8 new(-3)=39
+i=449 c=9 new(-3)=1
+i=452 c=8 new(-3)=34
+i=461 c=9 new(-3)=2
+i=463 c=9 new(-3)=3
+i=464 c=8 new(-3)=28
+i=466 c=8 new(-3)=22
+i=467 c=9 new(-3)=3
+i=470 c=9 new(-3)=4
+i=471 c=8 new(-3)=35
+i=476 c=7 new(-3)=8
+i=478 c=9 new(-3)=2
+i=489 c=9 new(-3)=7
+i=490 c=9 new(-3)=1
+i=493 c=9 new(-3)=2
+i=496 c=9 new(-3)=5
+i=499 c=9 new(-3)=3
+i=500 c=9 new(-3)=9
+i=502 c=8 new(-3)=47
+i=504 c=9 new(-3)=3
+i=505 c=8 new(-3)=46
+i=507 c=9 new(-3)=18
+i=509 c=8 new(-3)=51
+i=510 c=9 new(-3)=16
+i=511 best=10 at=524537 mask=3ff
+  bits=7 guaranteed=7f union=3ff
+  bits=9 guaranteed=7f union=3ff
+  bits=11 guaranteed=7f union=3ff
+  bits=13 guaranteed=7f union=3ff
+  bits=15 guaranteed=7f union=3ff
+  bits=17 guaranteed=7f union=1ff
+  bits=19 guaranteed=ff union=ff
+1048573 ff witnesses 0:0 1:1 2:5 3:11 4:13 5:25 6:29 7:284
+1048565 1ff witnesses 0:0 1:1 2:5 3:19 4:21 5:38 6:77 7:284 8:334
+1048557 1ff witnesses 0:0 1:1 2:5 3:11 4:13 5:41 6:45 7:199 8:466
+1048549 1ff witnesses 0:0 1:1 2:5 3:35 4:37 5:82 6:196 7:427 8:471
+1048541 1ff witnesses 0:0 1:1 2:5 3:11 4:13 5:25 6:29 7:199 8:359
+1048533 3ff witnesses 0:0 1:1 2:5 3:19 4:21 5:73 6:159 7:349 8:430 9:496
+1048525 1ff witnesses 0:0 1:1 2:5 3:11 4:13 5:161 6:165 7:228 8:466
+1048517 1ff witnesses 0:0 1:1 2:5 3:67 4:69 5:288 6:176 7:301 8:399
+1048509 ff witnesses 0:0 1:1 2:5 3:11 4:13 5:25 6:29 7:236
+1048501 1ff witnesses 0:0 1:1 2:5 3:19 4:21 5:38 6:57 7:197 8:415
+1048493 1ff witnesses 0:0 1:1 2:5 3:11 4:13 5:41 6:45 7:275 8:389
+1048485 3ff witnesses 0:0 1:1 2:5 3:35 4:37 5:161 6:141 7:390 8:436 9:439
+1048477 ff witnesses 0:0 1:1 2:5 3:11 4:13 5:25 6:29 7:301
+1048469 3ff witnesses 0:0 1:1 2:5 3:19 4:21 5:137 6:159 7:279 8:464 9:478
+1048461 3ff witnesses 0:0 1:1 2:5 3:11 4:13 5:140 6:159 7:309 8:399 9:493
+1048453 1ff witnesses 0:0 1:1 2:5 3:132 4:136 5:273 6:296 7:402 8:505
+EXIT 0
+Fri Dec 25 12:50:52 UTC 2026
