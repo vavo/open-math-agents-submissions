@@ -1,0 +1,1 @@
+'OMA.S_oeis_a375345.flat_windows' depends on axioms: [propext, Quot.sound]

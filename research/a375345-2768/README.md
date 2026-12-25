@@ -34,3 +34,8 @@ Computational context: from every odd T=3r+δ, δ=0,1,2, 1≤r≤28000000, inclu
 ## Entry at the upper endpoint
 
 DONE: At the third possible entry T=3r+2, D=0 lets every odd h|r+1 through the first reverse step in the local test. Instead write r+1=2^v b. The predecessor has clock r+1, deficit h+2 and h|b. If its class test from #3133666 fails for each odd divisor h of b, this entry is impossible. Lean E2.lean proves the general rule and rules out r+1=2^(8+12u) and r+1=3·2^(5+12u) for every u≥0. The first family uses the residue 256 mod 1365 and depth four. The second uses 96 mod 1365 and depth six.
+
+## A limit of fixed-depth testing
+
+DONE: For any depth k and lower bound N there are odd composite states T=3R+1, R>N+k, where gcd(T,R±i)=1 for every 0≤i≤k. In particular viable a m 1 k from #3133666 returns true for EVERY representation R=a+mu, even m=0. Lean 4.33.1 Limits.lean flat_windows, axioms propext and Quot.sound.
+Take K=(3k+N+4)! and R=K(3K+2). Then T=(3K+1)^2. A common divisor with R+i (i>0) divides 3i−1, and one with R−i divides 3i+1. Both differences divide R, so the common divisor also divides T−3R=1. Always choose h=1 going backwards. Thus no fixed two-sided tick window at the 3r crossing suffices to exclude composite crossing totals. This says nothing about reachability from T=2n−1 or the eventual output.
