@@ -9,3 +9,7 @@ Numerical evidence only, in lifts.cpp. For a repeated prime r≠43 in this case,
 Compute U_N in (Z/r²)[x]/(x²-129). Both roots vanish modulo r by the local Frobenius type, so divide both coefficients by r and test their norm modulo r. A zero norm is necessary. No candidates below 10^9 in this residual class. See receipt1 for the bounds, input hash and counts.
 
 Single.lean now completes the single-power case under those assumptions. Gap.earlier takes q^(f+1), f>0, and q=11 mod 12, along with local periods, coprimality and the residue hypotheses. When p=43, reduce the endpoint to 82 modulo q-1. Among prime factors of F_82+5 only 179 and 892559 are 11 mod 12. At each, the exponent reduces to 86q-4 modulo q(q-1), where the prime-square hit fails. This last computation uses kernel reduction, not native evaluation.
+
+Double.lean and Class.lean address repeated primes. With P=p^(e−1), k=(p+1)/2, any obstruction satisfies t<2P and tB=kP+4 mod 2P. This leaves just one t by coprimality. For q=-1 mod P and f even, B=1 mod P, forcing t=4 or P+4, neither divisible by 3 since P=1 mod 3. See earlierRepeated for the full conditional statement.
+
+compatible.cpp and receipt2 check small exponents in a restricted range. The independent compatible.py varies exponents, producing the example in compatible.out. At (p,q,e,f)=(97,191,26,8764) both first-power congruences, exact prime periods and the full CRT gap are compatible. The remainders of F_J+5 mod p² and q² are 8342 and 33807. This is a limitation on arguments that retain only the prime-level endpoint hits.
