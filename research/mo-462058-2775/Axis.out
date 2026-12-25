@@ -1,0 +1,2 @@
+'Axis.no_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axis.first_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
