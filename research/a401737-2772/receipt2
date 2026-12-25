@@ -1,0 +1,143 @@
+Fri Dec 25 13:02:27 UTC 2026
+a0f7a2afd52111003eca8f3bfef8fc5af63aa4938881deffe086c2cc0b3b0a23  ../solsqcycle-1798203745.cpp
+i=0 diag=0 base=0 count=245760 height=0 
+D(1)=1
+i=1 diag=1 base=0 count=122880 height=1 
+i=2 diag=1 base=0 count=122880 height=1 
+D(3)=2
+i=3 diag=2 base=0 count=61440 height=2 
+D(4)=1
+i=4 diag=1 base=0 count=92160 height=2 
+D(5)=2
+i=5 diag=2 base=0 count=92160 height=2 
+D(6)=3
+i=6 diag=3 base=0 count=30720 height=3 
+i=7 diag=3 base=0 count=30720 height=3 
+D(8)=1
+i=8 diag=1 base=0 count=76800 height=2 
+D(9)=2
+i=9 diag=2 base=0 count=76800 height=3 
+i=10 diag=3 base=0 count=30720 height=3 
+i=11 diag=3 base=0 count=46080 height=4 
+i=12 diag=4 base=16 count=15360 height=4 
+i=13 diag=4 base=16 count=15360 height=4 
+i=14 diag=4 base=16 count=15360 height=4 
+i=15 diag=4 base=16 count=15360 height=4 
+i=16 diag=1 base=16 count=69120 height=2 
+i=17 diag=2 base=16 count=69120 height=4 
+i=18 diag=3 base=16 count=30720 height=4 
+i=19 diag=3 base=16 count=61440 height=4 
+i=20 diag=4 base=96 count=7680 height=4 
+i=21 diag=4 base=96 count=15360 height=4 
+i=22 diag=5 base=96 count=15360 height=5 
+i=23 diag=4 base=96 count=53760 height=4 
+i=24 diag=2 base=96 count=61440 height=4 
+i=25 diag=5 base=96 count=15360 height=5 
+i=26 diag=4 base=96 count=61440 height=5 
+i=27 diag=5 base=109 count=15360 height=5 
+i=28 diag=6 base=109 count=0 height=5 FAIL
+i=29 diag=6 base=109 count=7680 height=6 
+i=30 diag=6 base=109 count=7680 height=6 
+i=31 diag=5 base=109 count=15360 height=5 
+i=32 diag=1 base=109 count=65280 height=3 
+i=33 diag=2 base=109 count=65280 height=5 
+i=34 diag=3 base=109 count=34560 height=5 
+i=35 diag=3 base=109 count=65280 height=4 
+i=36 diag=4 base=109 count=19200 height=4 
+i=37 diag=4 base=109 count=30720 height=5 
+i=38 diag=5 base=128 count=23040 height=5 
+i=39 diag=4 base=128 count=46080 height=5 
+i=40 diag=2 base=128 count=57600 height=5 
+i=41 diag=5 base=128 count=15360 height=5 
+i=42 diag=4 base=128 count=57600 height=5 
+i=43 diag=6 base=128 count=0 height=5 FAIL
+i=44 diag=5 base=142 count=23040 height=5 
+i=45 diag=6 base=189 count=3840 height=6 
+i=46 diag=6 base=237 count=7680 height=6 
+i=47 diag=7 base=240 count=0 height=5 FAIL
+i=48 diag=4 base=240 count=19200 height=5 
+i=49 diag=4 base=240 count=42240 height=5 
+i=50 diag=5 base=240 count=21120 height=6 
+i=51 diag=5 base=456 count=28800 height=6 
+i=52 diag=6 base=456 count=960 height=6 
+i=53 diag=6 base=456 count=6720 height=6 
+i=54 diag=6 base=456 count=6720 height=7 
+i=55 diag=7 base=658 count=0 height=6 FAIL
+i=56 diag=5 base=794 count=21120 height=6 
+i=57 diag=6 base=794 count=10080 height=6 
+i=58 diag=7 base=985 count=960 height=7 
+i=59 diag=6 base=985 count=5280 height=6 
+i=60 diag=6 base=985 count=13440 height=6 
+i=61 diag=7 base=1087 count=960 height=7 
+i=62 diag=7 base=1167 count=0 height=6 FAIL
+i=63 diag=6 base=1180 count=5760 height=6 
+i=64 diag=1 base=1180 count=63360 height=4 
+i=65 diag=2 base=1180 count=51360 height=6 
+i=66 diag=3 base=1180 count=33360 height=6 
+i=67 diag=3 base=1440 count=45240 height=6 
+i=68 diag=4 base=3410 count=27120 height=6 
+i=69 diag=4 base=3410 count=35040 height=6 
+i=70 diag=5 base=3410 count=5400 height=5 
+i=71 diag=4 base=3888 count=47880 height=6 
+i=72 diag=5 base=3888 count=13080 height=6 
+i=73 diag=5 base=3962 count=18960 height=6 
+i=74 diag=6 base=3967 count=4320 height=6 
+i=75 diag=5 base=5652 count=27360 height=6 
+i=76 diag=6 base=5652 count=2640 height=6 
+i=77 diag=6 base=5652 count=1680 height=6 
+i=78 diag=6 base=6123 count=2400 height=6 
+i=79 diag=6 base=6575 count=2240 height=6 
+i=80 diag=4 base=6931 count=32800 height=6 
+i=81 diag=4 base=6931 count=34320 height=6 
+i=82 diag=5 base=6931 count=17680 height=6 
+i=83 diag=4 base=7034 count=43960 height=6 
+i=84 diag=7 base=19485 count=0 height=6 FAIL
+i=85 diag=5 base=19485 count=19000 height=6 
+i=86 diag=7 base=22295 count=0 height=6 FAIL
+i=87 diag=6 base=24116 count=3360 height=6 
+i=88 diag=6 base=28012 count=3440 height=6 
+i=89 diag=7 base=29418 count=0 height=6 FAIL
+i=90 diag=7 base=29418 count=0 height=6 FAIL
+i=91 diag=7 base=33141 count=80 height=7 
+i=92 diag=6 base=33141 count=1480 height=6 
+i=93 diag=7 base=34024 count=640 height=7 
+i=94 diag=7 base=44839 count=32 height=7 
+i=95 diag=7 base=70052 count=16 height=7 
+i=96 diag=5 base=70272 count=20888 height=6 
+i=97 diag=6 base=70688 count=2608 height=6 
+i=98 diag=6 base=71963 count=5064 height=6 
+i=99 diag=5 base=73787 count=28200 height=6 
+i=100 diag=6 base=77801 count=3832 height=6 
+i=101 diag=7 base=77801 count=24 height=7 
+i=102 diag=8 base=85854 count=0 height=7 FAIL
+i=103 diag=7 base=92020 count=28 height=7 
+i=104 diag=6 base=93546 count=5488 height=7 
+i=105 diag=7 base=93546 count=8 height=7 
+i=106 diag=6 base=96746 count=6160 height=7 
+i=107 diag=7 base=98187 count=44 height=7 
+i=108 diag=7 base=115191 count=8 height=7 
+i=109 diag=8 base=141712 count=0 height=7 FAIL
+i=110 diag=8 base=206551 count=0 height=7 FAIL
+i=111 diag=7 base=241740 count=48 height=7 
+i=112 diag=7 base=246126 count=32 height=7 
+i=113 diag=8 base=246784 count=0 height=7 FAIL
+i=114 diag=7 base=440211 count=76 height=7 
+i=115 diag=8 base=702249 count=0 height=7 FAIL
+i=116 diag=7 base=802924 count=68 height=7 
+i=117 diag=8 base=881006 count=0 height=7 FAIL
+i=118 diag=9 base=896147 count=0 height=7 FAIL
+i=119 diag=8 base=967952 count=0 height=7 FAIL
+i=120 diag=8 base=1088084 count=0 height=7 FAIL
+i=121 diag=7 base=1292889 count=247 height=7 
+i=122 diag=8 base=1519034 count=1 height=8 
+i=123 diag=9 base=1572702 count=0 height=7 FAIL
+i=124 diag=8 base=1625438 count=0 height=7 FAIL
+i=125 diag=8 base=1781952 count=0 height=7 FAIL
+i=126 diag=8 base=1866834 count=0 height=7 FAIL
+i=127 diag=9 base=1935036 count=0 height=7 FAIL
+i=128 diag=1 base=1935036 count=47223 height=6 
+i=129 diag=2 base=1935036 count=43040 height=7 
+i=130 diag=3 base=1935036 count=37887 height=7 
+STOP uncertified i=131 base=3686399
+EXIT 0
+Fri Dec 25 13:03:21 UTC 2026

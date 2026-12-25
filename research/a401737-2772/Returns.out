@@ -1,0 +1,3 @@
+'Escape.recurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.no_long_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.from_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
