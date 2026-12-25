@@ -1,0 +1,22 @@
+Fri Dec 25 14:34:47 UTC 2026
+d298131fb94e12a80caf77cf7922c22eb700c81b16be2e103b605b94c1aa79fd  ../solprimeorbit-1798209285.cpp
+1048576 sieved at 0.00890223s
+2097152 sieved at 0.0126548s
+4194304 sieved at 0.0170058s
+8388608 sieved at 0.0215905s
+16777216 sieved at 0.0300201s
+33554432 sieved at 0.0471914s
+67108864 sieved at 0.10916s
+134217728 sieved at 0.209951s
+268435456 sieved at 0.42315s
+536870912 sieved at 0.849366s
+1073741824 sieved at 1.72147s
+2147483648 sieved at 3.34528s
+4294967296 sieved at 6.63496s
+inside nonfixed 1400057414 below-limit squares 315285
+restored 407
+graph ready at 9.92421s
+visited 1400057821 max fresh segment 18 cycles 0
+done at 80.0895s
+EXIT 0
+Fri Dec 25 14:36:09 UTC 2026
