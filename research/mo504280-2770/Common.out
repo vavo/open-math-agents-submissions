@@ -1,0 +1,2 @@
+'Cute.commonSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cute.commonStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
