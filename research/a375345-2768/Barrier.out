@@ -1,0 +1,3 @@
+'OMA.S_oeis_a375345.barrier' depends on axioms: [propext, Quot.sound]
+'OMA.S_oeis_a375345.obstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a375345.no_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
