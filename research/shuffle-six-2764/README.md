@@ -20,3 +20,13 @@ Write the run lengths as a,b,c,d,e,f,g,h with letters x,y alternating. Let their
 3. Otherwise cut off the first and last runs and reverse the order of the three pieces. The resulting word starts with h+b copies of y and ends with g+a copies of x. In the intervening word, assign all x to the first subsequence and all y to the second. Match these with the opposite ends and split the even surpluses equally.
 
 The second cut is essential in this family. The example from section 6.3 of the paper has lengths 5,1,2,4,4,3,1,4. The theorem above supplies the upper bound.
+
+## An equivalent matching criterion for the unrestricted problem
+
+[Glue.lean](Glue.lean) imports Eight. Compile Eight.lean to Eight.olean as well. The [axiom report](Glue.out) covers the exact equivalence and a reinsertion lemma.
+
+For words P and Q, Ahead(P,Q) means that P splits into two subsequences TQ and T for some T. Theorem Cut.square_iff says that UV is a shuffle square exactly when some Q satisfies Ahead(U,Q) and Ahead(reverse V, reverse Q). This follows by comparing the two prefixes of the twins at the split. In the reverse direction, the two copies concatenate along Q.
+
+Cut.sol_iff proves the following equivalence for every word W. The original two-cut conclusion holds exactly when W can be split into P and R so that either side can be cyclically rotated and put before or after the other side, with a matching Q as above. This accounts for all six orders and permits empty pieces. Neither the number of runs nor the form of Q is restricted in this equivalence.
+
+Cut.Ahead.insertPairs allows insertion of any even number of copies of a symbol at such a join when Q consists solely of that symbol. More generally, Cut.Ahead.insert allows insertion of TT when T commutes with Q. A possible stronger assertion for even binary words is that there is always a successful split with Q empty or monochromatic. This existence step remains unproved.

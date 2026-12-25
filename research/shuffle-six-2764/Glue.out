@@ -1,0 +1,2 @@
+'Cut.sol_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.Ahead.insertPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
