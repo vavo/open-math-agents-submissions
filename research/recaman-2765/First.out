@@ -1,0 +1,2 @@
+'OMA.S_recaman_witness_descent.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_recaman_witness_descent.twoKeys' depends on axioms: [propext, Classical.choice, Quot.sound]
