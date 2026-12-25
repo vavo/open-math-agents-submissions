@@ -17,3 +17,9 @@ Big.lean, Start.lean and Opening.lean check the blank-board opening for separati
 **Blank-board theorem.** Period.lean proves family_period for starts (0,0), (111+2n,126+2n) for every natural n outside the residue classes 8,13,17 modulo 23. It gives the exact requested formula T=4(2k+1) for the least positive return up to interchange. The proof uses the reduction of @heitorefernandes. Family.lean proves the half-turn even without assuming return. Rows.lean and Connect.lean certify the 2190-tick transfer on a local rectangle. At time 14120+104n, the upper part comes from the follower's translated chart and the lower part is the untouched portion of the leader's original trail. After the transfer the follower is at (-72,-51), facing south. The remaining phase is (2190+104n) mod 92.
 
 To replay in order, compile Core, Phases, Pursuit, Highway, Terminal, Big, Start, Opening, Rows, Connect, Family and Period. These are partial results. The other offsets and the three excluded residue classes have no conclusion here.
+
+## Extension to 41 diagonals
+
+Continue the replay with Spread, Align, Wide, All and FortyOne. The last file proves OMA.Chase.Wide.diagonal_period from the blank board for (0,0) and (111+s+2n,126+2n), with s even from 0 through 90 excluding 42,52,54,58,86. The remaining hypothesis is Quick ((latency s + 1 + 104n) mod 92). The latency table and all 41 finite transfers are kernel checked. Because the transfer length is 2 mod 4 and 104 has gcd 4 with 92, this covers 20 of 23 n classes on each of 41 diagonals. No conclusion is drawn about the other three classes.
+
+The numerical excursion.cpp run and receipt5 cover the remaining three classes only for s=0 and only at sampled n. Class 13 mod 23 had 69 exchanges with encounter durations in arithmetic progression. Class 17 had 69 window exits. Class 8 had 49 exchanges and 20 exits. Exiting a finite window does not prove escape.
