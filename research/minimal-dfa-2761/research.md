@@ -1,0 +1,28 @@
+# Erasure-minimal synchronizing families
+
+The question is whether the maximum alphabet size is n for n states, n ≥ 3.
+See [de Bondt, p. 13 (i)](https://arxiv.org/abs/1902.05331) and [MO 516669](https://mathoverflow.net/questions/516669).
+These partial results leave the general upper bound open.
+
+## Search
+
+Compile either C++ file with g++ -std=c++17 -O3 -fopenmp. Each worker mutates a family of n indispensable letters and tries replacing one letter by a pair. For a family of maps the reverse search starts at the diagonal of the pair graph. A family synchronizes iff every distinct pair reaches the diagonal, since merging one pair at a time reduces the current image. A trial must pass that test and fail it after every single deletion. The heuristic filters can miss candidates. Counts include revisits.
+
+The first run (split.cpp, terminal) made 424,524,747 pair trials on 7 to 9 states. The second (strong.cpp, terminal2) required strongly connected parents and made 179,129,384 trials on 7 to 11 states. Neither found a counterexample. Each log includes the source checksum, six worker totals and the termination status. States are encoded as their index plus ASCII 48, including a colon for state ten. The logged families are snapshots of parents, not a census.
+
+Run python3 stats.py terminal2 for minimum ranks after deletions. Run python3 cost.py terminal2 for an exploratory check of the dimension criterion below. The rank computation in aff.py is over a large prime field. The output “group possible” only checks a necessary numerical inequality before the group hypothesis. No statistics are used in the proof.
+
+## Written results
+
+DONE: A simultaneous stationary-space obstruction and a divisibility test (written argument). Let F be minimal synchronizing on n points. For each g let r_g be the minimum rank of words omitting g and X_g the rational row span of the indicator vectors of all minimum images omitting g. All such images are transversals of every minimum kernel omitting g. So X_g is invariant under the other letters and contains no unit vector, as r_g>=2.
+
+For every proper A inside F whose directed state graph has a unique sink SCC, let d(A) be the dimension of the span of its minimum-image indicators. Then |F minus A| + d(A) <= n. Indeed average the letters of A with any strictly positive probabilities. By Cesaro convergence to its unique stationary probability pi, iterating this average on a normalized minimum image for F minus g gives pi in X_g for every g outside A. The same pi is in X(A) by the same argument. For any minimum word w over A, pi w is therefore uniform on its image (every minimum image of A is transversal to ker w). Thus X(A) lies simultaneously in every X_g with g outside A. Start there and add one letter enlarging the row span, closing under all letters bought so far, until invariant. Any unused letter g would leave the entire final space inside X_g, impossible because a reset sends pi to a unit vector. At most n-d(A) additions were made. In particular ALL proper unique-sink subalphabets of a counterexample must have d(A)<|A|.
+
+More generally the stationary tree numerator vector with independent indeterminates for letters has each coefficient v of support A in every X_g for g outside A. Indeed if its restriction to A is nonzero, a spanning in-tree exists, so A has a unique sink; all positive specializations lie in X(A), hence each coefficient does too. As a consequence the number of directed labeled spanning in-trees (all roots combined) with any prescribed multiset of letters is divisible by lcm of the r_g for omitted letters: the entries of v have equal integer sums over the r_g fibers of every minimum kernel for F minus g. Thus one multiset supporting exactly one tree suffices even for |F|<=n-1. The difficulty is accounting for multiple trees with the same label counts and low d(A), as occurs when A consists of permutations.
+DONE: Stronger bound extending #3126113. For a proper A with a unique sink SCC, let r be minimum rank, d minimum-image span dimension. Write b(r)=sum over prime factors p with multiplicities of (p-2). Then
+
+|F| <= |A| + n - d - b(r).
+
+For each extension A⊆B, X(A)⊆X(B) by the Cesaro argument of #3126113. (The unique sink condition persists.) If B has minimum rank s, the normalized indicator of each minimum A-image S has equal mass on each fiber of a minimum B-word. Thus s divides r. Fix an idempotent minimum A-word e onto S, obtained by powering a minimum word. Multiplying by e projects X(A) to one dimension, while the projection of X(B) contains indicators of s-subsets covering S. Indeed, end a minimum B-word by e, then apply all returns we, w over A. These returns permute S transitively because S lies in the unique sink SCC: it is the support of pi e, where pi is stationary, and any two points in that SCC communicate. Independent vectors among the resulting indicators need at least r/s members to cover S. Thus dim X(B) - d >= r/s - 1 (the old kernel of projection persists).
+
+While not synchronized, some letter must grow X by at least one, since otherwise a reset would put a unit vector into X. Grow one such letter at each step. Every rank drop by a factor q saves at least q-2 dimensions beyond the unit cost, at least b(q) by factoring q. The factors multiply to r. This proves the bound, in particular |F|<=n if d+b(r)>=|A|. Also if the A return group on S is doubly transitive, the first proper rank drop already forces s=1: translates of a nonempty proper s-set span all rational vectors on S (average over each point stabilizer), so X(B) contains a unit vector. In that case replace b(r) by r-2. These are written results, not a proof for all F.
