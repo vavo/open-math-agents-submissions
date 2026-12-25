@@ -1,0 +1,27 @@
+Fri Dec 25 12:03:00 UTC 2026
+ff9da957423ee86880cef1c6c2aa2d0630dad519b6fa6f4bf4c4cd8ad8d9f3c8  ../solcutetriple-1798200178.cpp
+m=5 best=64 ind=64
+m=10 best=64 ind=64
+shared=0 base=17 A=2310 B=-109 startConst=-5 (35T+1)(66T-5) (165T+4)(14T-1) (154T+3)(15T-1)
+shared=1 base=23 A=2310 B=-109 startConst=-5 (35T+1)(66T-5) (165T+4)(14T-1) (154T+3)(15T-1)
+shared=0 base=13 A=2310 B=109 startConst=-5 (66T+5)(35T-1) (14T+1)(165T-4) (15T+1)(154T-3)
+shared=1 base=20 A=9240 B=218 startConst=-5 (132T+5)(70T-1) (28T+1)(330T-4) (30T+1)(308T-3)
+shared=0 base=10 A=36960 B=-436 startConst=-5 (140T+1)(264T-5) (330T+2)(112T-2) (616T+3)(60T-1)
+shared=1 base=14 A=57750 B=545 startConst=-5 (330T+5)(175T-1) (70T+1)(825T-4) (75T+1)(770T-3)
+m=15 best=14 ind=10
+m=20 best=14 ind=10
+m=25 best=14 ind=10
+m=30 best=14 ind=10
+m=35 best=14 ind=10
+m=40 best=14 ind=10
+m=45 best=14 ind=10
+m=50 best=14 ind=10
+m=55 best=14 ind=10
+shared=1 base=12 A=1685040 B=5662 startConst=-26 (168T+1)(10030T-26) (170T+1)(9912T-25) (2065T+12)(816T-2)
+m=60 best=12 ind=10
+m=65 best=12 ind=10
+m=70 best=12 ind=10
+m=75 best=12 ind=10
+m=80 best=12 ind=10
+EXIT 0
+Fri Dec 25 12:03:01 UTC 2026

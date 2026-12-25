@@ -15,3 +15,11 @@ EVERY residue r mod Q has a base-seven cute representative w with
 In particular any number of prescribed low digits can coexist with arbitrary relative accuracy in that interval. This differs from requiring a large base.
 
 Use X={0,1,5,6}, Y={2,3,4} as in #3135741. Start the two high prefixes at (48,24)=(66,33) in base 7. Restrict the ratio by 19(y+1)≤10x and 10(x+1)≤21y. At each step (x,y) ↦ (7x+i,7y+j) preserves this and the twelve new intervals [x(3y+1),(x+1)(3y+2)] cover 49 times the old one. Use the children for i=0,1 alternating with j=2,2,3,3,4,4 then i=5,6 with the same j. All successive intervals overlap. After k steps append two m-digit blocks chosen by the lifting lemma for r. Both the target and actual product now lie in [xy Q²,(x+1)(y+1) Q²]. Width ≤ 74 P Q². What remains is exact control of the middle digits. The absolute error in units of Q grows, so this does not give consecutive products.
+
+DONE: Exact base-12 triples with all six factors growing, using the same two disjoint digit sets throughout. Lean Cute.triple and Cute.three verified. Write T=12^(k+2) for arbitrary k≥0 and N=1685040 T²+5662 T−26. Then
+N   = (168T+1)(10030T−26)
+N+1 = (170T+1)(9912T−25)
+N+2 = (2065T+12)(816T−2).
+Each left factor uses only digits ≤4. Each right factor uses only digits ≥5. Each exceeds T. All coefficients written in decimal. These were obtained by searching three squares in arithmetic progression.
+
+The limitation is exact. Suppose four successive translates P T²+Q T+R+i, i=0..3, P≠0, factor as (a_i T+b_i)(c_i T+d_i) with fixed integer coefficients at three distinct T. Lean Cute.shift gives (a_i d_i−b_i c_i)²=Q²−4PR−4Pi. These four integer squares would be a nonconstant arithmetic progression, impossible by Fermat (external theorem, https://arxiv.org/abs/0712.3850). Thus a fixed affine shift in both factors cannot produce longer runs, even if the digit restrictions are removed. More general families and the root remain open.
