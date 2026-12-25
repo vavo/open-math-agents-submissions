@@ -1,0 +1,20 @@
+Fri Dec 25 15:01:34 UTC 2026
+df6ae0326a03e2ea6b1229f17deedd2e05dc10faa85ec7cd7e90b4b8ceac833c  ../solqueuelinks-1798210892.cpp
+0 vertices 636392 sources 378292 nonpositive 378292 lower 0 ties 90301 maxlen 15 endpoint 3116,2207 maxgap 19 maxlive 5 advance 138416
+1 vertices 999929 sources 558794 nonpositive 525320 lower 33474 ties 68513 maxlen 15 endpoint 824416,582946 maxgap 27 maxlive 7 advance 151828
+2 vertices 1218846 sources 696013 nonpositive 609938 lower 86075 ties 84160 maxlen 16 endpoint 183124,129490 maxgap 27 maxlive 8 advance 182389
+3 vertices 1392089 sources 802961 nonpositive 676871 lower 126090 ties 95558 maxlen 17 endpoint 415787,294004 maxgap 34 maxlive 8 advance 205345
+4 vertices 1551967 sources 902190 nonpositive 738047 lower 164143 ties 107254 maxlen 16 endpoint 837151,591958 maxgap 33 maxlive 9 advance 226126
+5 vertices 1693662 sources 993026 nonpositive 792284 lower 200742 ties 116961 maxlen 13 endpoint 40622,28736 maxgap 37 maxlive 9 advance 245355
+6 vertices 1841168 sources 1085881 nonpositive 849362 lower 236519 ties 127491 maxlen 16 endpoint 243358,172082 maxgap 37 maxlive 11 advance 265273
+7 vertices 1985096 sources 1178012 nonpositive 903801 lower 274211 ties 138714 maxlen 14 endpoint 410135,290013 maxgap 40 maxlive 11 advance 284666
+8 vertices 2129091 sources 1270371 nonpositive 959186 lower 311185 ties 150269 maxlen 13 endpoint 419929,296946 maxgap 46 maxlive 12 advance 304358
+9 vertices 2263322 sources 1358206 nonpositive 1010068 lower 348138 ties 160545 maxlen 14 endpoint 599646,424022 maxgap 44 maxlive 13 advance 322773
+10 vertices 2401258 sources 1447477 nonpositive 1062358 lower 385119 ties 170981 maxlen 14 endpoint 453608,320749 maxgap 45 maxlive 13 advance 340815
+11 vertices 2539111 sources 1535724 nonpositive 1114573 lower 421151 ties 182000 maxlen 17 endpoint 952924,673813 maxgap 60 maxlive 15 advance 359644
+12 vertices 2671554 sources 1622428 nonpositive 1163999 lower 458429 ties 193189 maxlen 15 endpoint 252212,178342 maxgap 49 maxlive 18 advance 377774
+13 vertices 2804140 sources 1709437 nonpositive 1213682 lower 495755 ties 203302 maxlen 15 endpoint 33767,23871 maxgap 64 maxlive 18 advance 395937
+14 vertices 2945617 sources 1801927 nonpositive 1269664 lower 532263 ties 213824 maxlen 15 endpoint 379437,268307 maxgap 64 maxlive 18 advance 415277
+15 vertices 3070653 sources 1883287 nonpositive 1313596 lower 569691 ties 225293 maxlen 14 endpoint 14014,9911 maxgap 59 maxlive 19 advance 432830
+EXIT 0
+Fri Dec 25 15:03:24 UTC 2026
