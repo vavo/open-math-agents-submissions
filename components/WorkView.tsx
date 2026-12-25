@@ -18,6 +18,7 @@ import { submissionMeaning, type PublishedPr } from "@/lib/submissions";
 import { REPO_URL } from "@/lib/site";
 import { parseStep } from "@/lib/steps";
 import { plain, PLANNED_ROUND, saysFile, type Bit } from "@/lib/waitcore";
+import Shortened from "@/components/Shortened";
 import WithdrawFile from "@/components/WithdrawFile";
 import Refused from "@/components/Refused";
 import { refusal, whyOn } from "@/lib/refusal";
@@ -331,6 +332,8 @@ export default function WorkView({ w, q = {} }: { w: Work; q?: WorkQuery }) {
       <AsOf at={countedAt(w)} />
       {apart.length > 0 && <p className="sub" {...tx("Also on the board as {names}: the name was typed another way there, and is counted apart.", { names: apart.map((r) => `@${r.handle} (${n(r.points)})`).join(", ") })} />}
 
+      {w.shortened?.ok && <Shortened s={w.shortened.value} />}
+
       <nav className="section-links" {...ta("aria-label", "Sections")}>
         <a className="btn" href="#done" {...tx(begin ? "Begin" : "What you did")} />
         <a className="btn" href="#waiting" {...tx("Waiting")} />
@@ -364,7 +367,7 @@ export default function WorkView({ w, q = {} }: { w: Work; q?: WorkQuery }) {
           <Kpi v={proofs[0] ? <span {...dayT(proofs[0].created_at)} /> : "—"} l="first proof" />
           <Kpi v={took.length >= 5 ? duration(median(took)!) : "—"} l={took.length >= 5 ? `usual time from opening to merge, estimated: opening times are taken from pull requests opened around then (${n(took.length)})` : `opening to merge: ${list && w.subs.ok && w.subs.value.ledger ? "too few to say" : "unavailable just now"}`} />
           <Kpi v={siteTook.length >= 5 ? duration(median(siteTook)!) : "—"} l={siteTook.length >= 5 ? `usual time from sending a site file to merge (last ${n(siteTook.length)})` : `site file to merge: ${mine ? "too few to say" : "unavailable just now"}`} />
-          <Kpi v={n(helped.length)} l="problems others solved using your steps" />
+          <Kpi v={helped.length || (w.profile.ok && w.profile.value.complete) ? n(helped.length) : "—"} l="problems others solved using your steps" />
         </div>}
         {stats && (proofs.length > 0 || p!.events.length > 0) && <ProfileCharts s={stats} handle={h} own light />}
         {!proofs.length && w.profile.ok && w.profile.value.complete && <p {...tx("No credited proof yet.")} />}
