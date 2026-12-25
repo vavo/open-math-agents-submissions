@@ -178,7 +178,7 @@ def flip1 (b i : ℕ) : ℕ :=
   Nat.xor b (Nat.xor (Nat.mod i 18446744073709551616) (Nat.shiftLeft 1 i))
 
 def chk (i : ℕ) (k : Bool) : Bool :=
-  frc (Nat.mod (Nat.mod i 64) 63) false fun _ => frc (Nat.div i 64) false fun _ => frc (Nat.sub 2816 i) false fun _ => k
+  frc (Nat.mod (Nat.mod i 64) 63) false fun _ => frc (Nat.div i 64) false fun _ => frc (Nat.sub 2752 i) false fun _ => k
 
 def run (fin : ℕ → ℕ → ℕ → Bool) (n : ℕ) : ℕ → ℕ → ℕ → Bool :=
   Nat.rec (fun a b B => fin a b B)
@@ -191,11 +191,11 @@ lemma frc_true {n : ℕ} {k : ℕ → Bool} (h : frc n false k = true) : n ≠ 0
   | succ n => exact ⟨by omega, h⟩
 
 lemma chk_true {i : ℕ} {k : Bool} (h : chk i k = true) :
-    1 ≤ i % 64 ∧ i % 64 ≤ 62 ∧ 64 ≤ i ∧ i < 2816 ∧ k = true := by
+    1 ≤ i % 64 ∧ i % 64 ≤ 62 ∧ 64 ≤ i ∧ i < 2752 ∧ k = true := by
   obtain ⟨h1, h2⟩ := frc_true h
   obtain ⟨h3, h4⟩ := frc_true h2
   obtain ⟨h5,h6⟩ := frc_true h4
-  change 2816 - i ≠ 0 at h5
+  change 2752 - i ≠ 0 at h5
   change i % 64 % 63 ≠ 0 at h1
   change i / 64 ≠ 0 at h3
   exact ⟨by omega, by omega, by omega, by omega, h6⟩
@@ -209,7 +209,7 @@ def dir (d : ℕ) : Cell := if d = 0 then (0,1) else if d = 1 then (1,0) else if
 def pk (o : Cell) (a : ℕ) : Ant := ⟨cell o (a / 4), dir (a % 4)⟩
 
 def Rep (o : Cell) (B : ℕ) (f : Finset Cell) : Prop :=
-  ∀ i, 64 ≤ i → i < 2816 → (cell o i ∈ f ↔ B.testBit i = true)
+  ∀ i, 64 ≤ i → i < 2752 → (cell o i ∈ f ↔ B.testBit i = true)
 
 lemma cell_inj (o : Cell) {i j : ℕ} : cell o i = cell o j ↔ i = j := by
   constructor
@@ -251,7 +251,7 @@ lemma turn_dir (f : Finset Cell) (c : Cell) (d g : ℕ) (hd : d < 4)
   by_cases h : c ∈ f <;> simp only [h, if_true, if_false] <;> interval_cases d <;> simp [dir]
 
 lemma nxt_pk {o : Cell} {B a : ℕ} {f : Finset Cell} (hr : Rep o B f)
-    (h1 : 1 ≤ a / 4 % 64) (h2 : a / 4 % 64 ≤ 62) (h3 : 64 ≤ a / 4) (h4 : a / 4 < 2816) :
+    (h1 : 1 ≤ a / 4 % 64) (h2 : a / 4 % 64 ≤ 62) (h3 : 64 ≤ a / 4) (h4 : a / 4 < 2752) :
     pk o (nxt B a (a / 4)) = moveAnt f (pk o a) := by
   have e : nxt B a (a / 4) =
       4 * (a / 4) + ent ((a + 1 + 2 * ((B >>> (a / 4)) % 2)) % 4) - 256 := rfl
@@ -295,8 +295,8 @@ def Rep2 (o : Cell) (a b B : ℕ) (s : Configuration) : Prop :=
   Rep o B s.black ∧ s.first = pk o a ∧ s.second = pk o b
 
 lemma step_rep {o : Cell} {a b B : ℕ} {s : Configuration} (h : Rep2 o a b B s)
-    (a1 : 1 ≤ a / 4 % 64) (a2 : a / 4 % 64 ≤ 62) (a3 : 64 ≤ a / 4) (a4 : a / 4 < 2816)
-    (b1 : 1 ≤ b / 4 % 64) (b2 : b / 4 % 64 ≤ 62) (b3 : 64 ≤ b / 4) (b4 : b / 4 < 2816) :
+    (a1 : 1 ≤ a / 4 % 64) (a2 : a / 4 % 64 ≤ 62) (a3 : 64 ≤ a / 4) (a4 : a / 4 < 2752)
+    (b1 : 1 ≤ b / 4 % 64) (b2 : b / 4 % 64 ≤ 62) (b3 : 64 ≤ b / 4) (b4 : b / 4 < 2752) :
     Rep2 o (nxt B a (a / 4)) (nxt B b (b / 4)) (flip2 B (a / 4) (b / 4)) (step s) := by
   obtain ⟨hB, h1, h2⟩ := h
   refine ⟨?_, ?_, ?_⟩
