@@ -1,0 +1,4 @@
+'OMA.S_oeis_a338347.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a338347.before_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a338347.first_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a338347.six' depends on axioms: [propext, Classical.choice, Quot.sound]
