@@ -1,0 +1,4 @@
+'Peel.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peel.separate' depends on axioms: [propext, Quot.sound]
