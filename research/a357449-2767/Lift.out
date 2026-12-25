@@ -1,0 +1,4 @@
+'OMA.S_oeis_a357449.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a357449.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a357449.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a357449.viaFront' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,105 @@
+1 cross 1 n 1 old 0 M 1 m 2 fix 1 least 1 open 0 filled 0 maxratio 0
+dyad 1 jumps 1 firstmin 1 at5 1 at1k 1 covered 1
+2 cross 2 n 2 old 1 M 2 m 3 fix 2 least 2 open 0 filled 0 maxratio 0
+dyad 2 jumps 1 firstmin 2 at5 1 at1k 1 covered 2
+3 4 cross 4 n 4 old 3 M 4 m 5 fix 4 least 4 open 0 filled 0 maxratio 0
+dyad 4 jumps 2 firstmin 1 at5 2 at1k 2 covered 2
+5 10 cross 8 n 6 old 5 M 10 m 6 fix 5 least 5 open 1 filled 0 maxratio 1
+dyad 8 jumps 2 firstmin 3 at5 2 at1k 2 covered 5
+6 7 9 14 15 16 cross 16 n 12 old 15 M 16 m 8 fix 6 least 7 open 2 filled 1 maxratio 1
+dyad 16 jumps 3 firstmin 1 at5 3 at1k 3 covered 5
+17 18 20 12 24 8 28 26 30 22 33 cross 32 n 23 old 30 M 33 m 11 fix 7 least 8 open 4 filled 1 maxratio 2
+dyad 32 jumps 7 firstmin 2 at5 5 at1k 7 covered 5
+11 21 31 32 36 37 27 35 41 13 23 40 44 38 62 46 66 cross 64 n 40 old 62 M 66 m 19 fix 7 least 10 open 6 filled 1 maxratio 2
+dyad 64 jumps 6 firstmin 2 at5 2 at1k 6 covered 8
+19 42 63 65 69 39 59 60 68 72 56 57 71 76 52 53 80 48 49 55 58 61 64 83 45 73 77 81 82 85 43 50 75 79 87 51 90 54 70 74 
+cross 128 n 89 old 123 M 132 m 25 fix 8 least 11 open 6 filled 1 maxratio 3
+dyad 128 jumps 12 firstmin 2 at5 4 at1k 12 covered 8
+cross 256 n 186 old 253 M 259 m 34 fix 8 least 13 open 7 filled 1 maxratio 5
+dyad 256 jumps 23 firstmin 1 at5 6 at1k 23 covered 12
+cross 512 n 361 old 454 M 563 m 34 fix 8 least 13 open 7 filled 1 maxratio 10
+dyad 512 jumps 32 firstmin 1 at5 3 at1k 32 covered 14
+least 491 34 M 610 priorM 600 old offset 44 first gap 1
+cross 1024 n 771 old 1004 M 1044 m 155 fix 8 least 14 open 8 filled 1 maxratio 14
+dyad 1024 jumps 36 firstmin 6 at5 0 at1k 36 covered 14
+least 991 155 M 1157 priorM 1150 old offset 162 first gap 1
+cross 2048 n 1523 old 1993 M 2102 m 183 fix 8 least 15 open 9 filled 1 maxratio 14
+dyad 2048 jumps 68 firstmin 1 at5 8 at1k 68 covered 14
+least 1714 183 M 2145 priorM 2142 old offset 186 first gap 1
+least 1777 356 M 2180 priorM 2172 old offset 364 first gap 1
+cross 4096 n 2981 old 4020 M 4138 m 617 fix 10 least 17 open 11 filled 1 maxratio 14
+dyad 4096 jumps 100 firstmin 3 at5 1 at1k 100 covered 14
+least 3827 617 M 4509 priorM 4504 old offset 622 first gap 1
+least 3844 741 M 4523 priorM 4509 old offset 755 first gap 1
+least 6185 791 M 7465 priorM 7405 old offset 851 first gap 1
+cross 8192 n 6318 old 8105 M 8279 m 1169 fix 12 least 20 open 15 filled 1 maxratio 14
+dyad 8192 jumps 177 firstmin 1 at5 2 at1k 153 covered 23
+least 6319 1169 M 8279 priorM 8105 old offset 1343 first gap 1
+least 6837 1254 M 8370 priorM 8367 old offset 1257 first gap 1
+least 7649 1340 M 8788 priorM 8779 old offset 1349 first gap 1
+cross 16384 n 12868 old 16324 M 16444 m 1366 fix 15 least 23 open 17 filled 1 maxratio 14
+dyad 16384 jumps 296 firstmin 3 at5 3 at1k 208 covered 23
+least 13880 1366 M 16586 priorM 16583 old offset 1369 first gap 1
+cross 32768 n 26598 old 32389 M 33060 m 1516 fix 17 least 24 open 18 filled 1 maxratio 17
+dyad 32768 jumps 524 firstmin 1 at5 6 at1k 288 covered 23
+least 30393 1516 M 33924 priorM 33916 old offset 1524 first gap 1
+least 33423 6089 M 35983 priorM 35976 old offset 6096 first gap 1
+least 34765 7457 M 36935 priorM 36909 old offset 7483 first gap 1
+cross 65536 n 54076 old 64879 M 66193 m 10651 fix 21 least 27 open 21 filled 1 maxratio 20
+dyad 65536 jumps 839 firstmin 2 at5 8 at1k 403 covered 93
+least 63144 10651 M 68429 priorM 68414 old offset 10666 first gap 1
+least 85272 10847 M 87491 priorM 87489 old offset 10849 first gap 1
+fixed 25
+cross 131072 n 112722 old 130445 M 131361 m 14341 fix 25 least 29 open 23 filled 1 maxratio 20
+dyad 131072 jumps 1357 firstmin 1 at5 3 at1k 407 covered 93
+least 125196 14341 M 133875 priorM 133866 old offset 14350 first gap 1
+cross 262144 n 227071 old 262085 M 262203 m 56027 fix 32 least 30 open 24 filled 1 maxratio 20
+dyad 262144 jumps 2759 firstmin 2 at5 6 at1k 700 covered 184
+least 246026 56027 M 264245 priorM 264238 old offset 56034 first gap 1
+progress 250000 172765 265358
+least 251670 172765 M 265911 priorM 265896 old offset 172780 first gap 1
+least 367369 345559 M 383041 priorM 382919 old offset 345681 first gap 1
+cross 524288 n 470906 old 522271 M 526305 m 352557 fix 39 least 53 open 47 filled 1 maxratio 20
+dyad 524288 jumps 5056 firstmin 1 at5 18 at1k 1354 covered 302
+progress 500000 353993 531500
+least 720386 691236 M 724728 priorM 724332 old offset 691632 first gap 1
+progress 750000 707868 784898
+cross 1048576 n 889728 old 1047775 M 1049377 m 727856 fix 60 least 90 open 83 filled 1 maxratio 20
+dyad 1048576 jumps 9113 firstmin 1 at5 15 at1k 1963 covered 602
+progress 1000000 737580 1055156
+progress 1250000 1208074 1256627
+least 1408716 1382903 M 1413469 priorM 1413431 old offset 1382941 first gap 1
+progress 1500000 1417842 1538777
+progress 1750000 1529237 1909936
+cross 2097152 n 1851367 old 2097113 M 2097191 m 1529237 fix 83 least 158 open 150 filled 1 maxratio 20
+dyad 2097152 jumps 17330 firstmin 1 at5 24 at1k 3775 covered 648
+progress 2000000 1529237 2101165
+progress 2250000 1910157 2250989
+progress 2500000 2427592 2504825
+progress 2750000 2698802 2753587
+least 2818715 2797426 M 2820402 priorM 2820390 old offset 2797438 first gap 1
+progress 3000000 2884546 3064037
+d 1 39
+d 2 30
+d 3 34
+d 4 41
+d 5 24
+d 6 25
+d 7 36
+d 8 21
+d 9 22
+d 10 34
+d 11 25
+d 12 29
+d 13 24
+d 14 28
+d 15 34
+d 16 24
+d 17 26
+d 18 23
+d 19 25
+d 20 25
+d 21 33
+d 22 42
+d 23 25
+d 24 22
