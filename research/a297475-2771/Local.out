@@ -1,0 +1,3 @@
+'Local.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local.twentyfive' depends on axioms: [propext, Classical.choice, Quot.sound]
