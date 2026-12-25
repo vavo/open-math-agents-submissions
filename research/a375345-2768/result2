@@ -1,0 +1,62 @@
+Fri Dec 25 10:54:42 UTC 2026
+4358fd9f747503776b8228f18da2e63e44ee2a9e521bc10cbca230f49930c91d  ../solslopes-1798196079.cpp
+slope 3 n 5 k 0 r 3 g 3 t 9
+slope 3 n 18 k 1 r 13 g 13 t 39
+slope 4 n 18 k 2 r 12 g 3 t 51
+slope 3 n 32 k 2 r 22 g 11 t 77
+slope 4 n 32 k 3 r 21 g 3 t 87
+slope 3 n 92 k 5 r 68 g 17 t 221
+ge 2 0 count 0
+ge 3 92 count 5
+ge 4 32 count 2
+ge 5 0 count 0
+ge 6 0 count 0
+ge 7 0 count 0
+ge 8 0 count 0
+deficit 2^-0 92 clock 0
+deficit 2^-1 817 clock 5
+deficit 2^-2 2877 clock 18
+deficit 2^-3 18762 clock 108
+deficit 2^-4 131707 clock 182
+deficit 2^-5 282966 clock 1096
+deficit 2^-6 1473997 clock 4864
+deficit 2^-7 5874519 clock 27300
+deficit 2^-8 15811839 clock 98442
+deficit 2^-9 15999444 clock 471820
+deficit 2^-10 15999607 clock 1807744
+deficit 2^-11 16000000 clock 7815445
+deficit 2^-12 16000000 clock 15984169
+deficit 2^-13 16000000 clock 15999940
+deficit 2^-14 16000000 clock 16000000
+deficit 2^-15 16000000 clock 16000000
+deficit 2^-16 16000000 clock 16000000
+deficit 2^-17 16000000 clock 16000000
+deficit 2^-18 16000000 clock 16000000
+deficit 2^-19 16000000 clock 16000000
+deficit 2^-20 16000000 clock 16000000
+denom 1 18 hits 2
+denom 2 32 hits 5
+denom 3 357 hits 8
+denom 4 817 hits 7
+denom 5 1948 hits 26
+denom 6 561 hits 15
+denom 7 357 hits 15
+denom 8 2877 hits 24
+denom 9 18762 hits 30
+denom 10 4537 hits 19
+denom 11 1776 hits 38
+denom 12 696 hits 16
+denom 13 519 hits 11
+denom 14 4017 hits 31
+denom 15 2280 hits 32
+denom 16 8809 hits 26
+denom 17 1882 hits 9
+denom 18 4705 hits 61
+denom 19 2331 hits 24
+denom 20 70150 hits 63
+denom 21 8916 hits 42
+denom 22 3096 hits 27
+denom 23 11091 hits 69
+denom 24 25924 hits 47
+EXIT 0
+Fri Dec 25 10:54:49 UTC 2026
