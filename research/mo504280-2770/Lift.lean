@@ -24,26 +24,31 @@ lemma lift_step {x y k n : ℕ} (hk : 1 ≤ k) (hc : Covers x y)
     have hr' : (7:ℤ)^k=7*r := by exact_mod_cast hr
     linear_combination hz + (7:ℤ)^k*hu - (7:ℤ)^k*a.val*b.val*hr'
 
+lemma size {k x a : ℕ} (hx : x < 7^k) (ha : a<7) : x+7^k*a < 7^(k+1) := by
+  have := Nat.mul_le_mul_left (7^k) (show a≤6 by omega)
+  rw [pow_succ]
+  omega
+
 lemma units {n : ℕ} (hn : n % 7 ≠ 0) (k : ℕ) :
-    ∃ x y, Block X (k+1) x ∧ Block Y (k+1) y ∧ Covers x y ∧ x*y ≡ n [MOD 7^(k+1)] := by
+    ∃ x y, x < 7^(k+1) ∧ y < 7^(k+1) ∧ Block X (k+1) x ∧ Block Y (k+1) y ∧ Covers x y ∧ x*y ≡ n [MOD 7^(k+1)] := by
   induction k with
   | zero =>
     obtain ⟨x,y,hx,hy,he,hc⟩ := initial ⟨n%7,by omega⟩ hn
-    exact ⟨x,y,fun z hz => by simpa using prepend hx x.isLt hz,
+    exact ⟨x,y,x.isLt,y.isLt,fun z hz => by simpa using prepend hx x.isLt hz,
       fun z hz => by simpa using prepend hy y.isLt hz,hc,by simpa [ModEq] using he⟩
   | succ k ih =>
-    obtain ⟨x,y,hx,hy,hc,hp⟩ := ih
+    obtain ⟨x,y,sx,sy,hx,hy,hc,hp⟩ := ih
     obtain ⟨a,b,ha,hb,hc',hp'⟩ := lift_step (by omega) hc hp
-    exact ⟨_,_,hx.extend ha a.isLt,hy.extend hb b.isLt,hc',hp'⟩
+    exact ⟨_,_,size sx a.isLt,size sy b.isLt,hx.extend ha a.isLt,hy.extend hb b.isLt,hc',hp'⟩
 
-theorem low (k n : ℕ) :
-    ∃ x y, Block X k x ∧ Block Y k y ∧ x*y ≡ n [MOD 7^k] := by
+theorem lowBounded (k n : ℕ) :
+    ∃ x y, x < 7^k ∧ y < 7^k ∧ Block X k x ∧ Block Y k y ∧ x*y ≡ n [MOD 7^k] := by
   induction k generalizing n with
-  | zero => exact ⟨0,0,by simp [Block],by simp [Block],by simp [ModEq];omega⟩
+  | zero => exact ⟨0,0,by decide,by decide,by simp [Block],by simp [Block],by simp [ModEq];omega⟩
   | succ k ih =>
     by_cases hn : n%7 = 0
-    · obtain ⟨x,y,hx,hy,hp⟩ := ih (n/7)
-      refine ⟨7*x,_,?_,hy.extend (a:=2) (by decide) (by decide),?_⟩
+    · obtain ⟨x,y,sx,sy,hx,hy,hp⟩ := ih (n/7)
+      refine ⟨7*x,_,by rw [pow_succ];omega,size sy (by decide),?_,hy.extend (a:=2) (by decide) (by decide),?_⟩
       · intro z hz
         rw [_root_.pow_succ', mul_assoc, ← left_distrib]
         simpa using prepend (a:=0) (A:=X) (by decide) (by decide) (hx z hz)
@@ -52,6 +57,11 @@ theorem low (k n : ℕ) :
           rw [mul_add, mul_left_comm, add_comm]
           exact (ModEq.modulus_mul_add).trans hp
         simpa [Nat.mul_div_cancel' (Nat.dvd_of_mod_eq_zero hn)] using h.mul_left' 7
-    · obtain ⟨x,y,hx,hy,_,hp⟩ := units hn k
-      exact ⟨x,y,hx,hy,hp⟩
+    · obtain ⟨x,y,sx,sy,hx,hy,_,hp⟩ := units hn k
+      exact ⟨x,y,sx,sy,hx,hy,hp⟩
+
+theorem low (k n : ℕ) :
+    ∃ x y, Block X k x ∧ Block Y k y ∧ x*y ≡ n [MOD 7^k] := by
+  obtain ⟨x,y,_,_,hx,hy,hp⟩ := lowBounded k n
+  exact ⟨x,y,hx,hy,hp⟩
 end Cute
