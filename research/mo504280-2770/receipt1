@@ -1,0 +1,35 @@
+Fri Dec 25 11:54:55 UTC 2026
+4bea899f877c15520458e23563bae34cc8edc463c99fb099cad2b06d506aebd8  ../solcute-1798199693.cpp
+p=7 min=1 slack=100 ratio=2/3 X=0,1,3,4,
+p=7 min=1 slack=400 ratio=2/1 X=0,1,5,6,
+p=7 modular_partitions=4
+p=11 min=2 slack=655 ratio=1/6 X=0,1,2,3,4,
+p=11 modular_partitions=432
+p=13 min=1 slack=333 ratio=4/1 X=0,3,9,10,
+p=13 min=2 slack=94 ratio=2/3 X=0,1,3,11,
+p=13 min=2 slack=657 ratio=1/9 X=0,1,2,3,
+p=13 min=2 slack=707 ratio=1/7 X=0,1,2,3,4,5,
+p=13 modular_partitions=2186
+p=17 min=2 slack=686 ratio=4/1 X=0,1,2,3,
+p=17 min=2 slack=728 ratio=1/12 X=0,1,2,3,4,
+p=17 min=3 slack=753 ratio=1/11 X=0,1,2,3,4,5,
+p=17 min=3 slack=768 ratio=1/10 X=0,1,2,3,4,5,6,
+p=17 min=3 slack=774 ratio=1/9 X=0,1,2,3,4,5,6,7,
+p=17 modular_partitions=53093
+p=19 min=2 slack=694 ratio=4/1 X=0,1,2,3,
+p=19 min=3 slack=739 ratio=5/1 X=0,1,2,3,4,
+p=19 min=3 slack=766 ratio=6/1 X=0,1,2,3,4,5,
+p=19 min=3 slack=783 ratio=1/12 X=0,1,2,3,4,5,6,
+p=19 min=4 slack=793 ratio=1/11 X=0,1,2,3,4,5,6,7,
+p=19 modular_partitions=235258
+p=23 min=2 slack=706 ratio=4/1 X=0,1,2,3,
+p=23 min=3 slack=752 ratio=5/1 X=0,1,2,3,4,
+p=23 min=4 slack=782 ratio=6/1 X=0,1,2,3,4,5,
+p=23 min=4 slack=801 ratio=7/1 X=0,1,2,3,4,5,6,
+p=23 min=4 slack=815 ratio=8/1 X=0,1,2,3,4,5,6,7,
+p=23 min=4 slack=824 ratio=9/1 X=0,1,2,3,4,5,6,7,8,
+p=23 min=5 slack=829 ratio=10/1 X=0,1,2,3,4,5,6,7,8,9,
+p=23 min=5 slack=832 ratio=1/12 X=0,1,2,3,4,5,6,7,8,9,10,
+p=23 modular_partitions=4035658
+EXIT 0
+Fri Dec 25 11:55:38 UTC 2026
