@@ -1,0 +1,1 @@
+'OMA.Chase.family_period' depends on axioms: [propext, Classical.choice, Quot.sound]
