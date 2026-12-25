@@ -5,13 +5,23 @@
  * then served stale while it is re-rendered in the background (see staleFor).
  * A cached page costs about a millisecond of CPU instead of a full render.
  */
-import handler from "vinext/server/fetch-handler";
 import clientAssets from "virtual:vite-rsc/assets-manifest";
-export * from "vinext/server/fetch-handler";
 
 type ExecutionContext = { waitUntil(p: Promise<unknown>): void; passThroughOnException?(): void };
 type Handler = { fetch(req: Request, env: unknown, ctx: ExecutionContext): Promise<Response> };
-const inner = handler as unknown as Handler;
+// The application (vinext, the pages' shared code, the catalogues it reads: about 1 MB of script) is loaded by the first request that
+// has to be rendered, not when the isolate starts: a stored page, a redirect or a watcher's /api/live is answered without it.
+// Nothing here may import it, or a file of lib/, at the top (tests/entry-start.test.mjs). Asked for by each request until it is
+// there, so none waits on another one's promise. If one of its files throws while it loads, the runtime keeps that error as long as the
+// isolate lives (as for every page's file): what must be rendered answers 503 (unavailable, below), stored pages and redirects still answer.
+// Such an error no longer stops the upload of a deploy, as it did when this was loaded at the start: the deploy's smoke test sees it.
+let app: Handler | undefined;
+const inner: Handler = {
+  async fetch(req, env, ctx) {
+    app ??= (await import("vinext/server/fetch-handler")).default as unknown as Handler;
+    return app.fetch(req, env, ctx);
+  },
+};
 // /login and /account are per visitor (session cookie: app/login, app/account): never stored. Nor /submit (the
 // proposer's status links, app/submit/[ref]) and /owner (the owner's review page, app/owner/proposals). Nor /proposed
 // (app/proposed): an approval publishes there at once, and "Back to waiting" takes it down at once.
@@ -26,7 +36,7 @@ const ORIGIN = "https://lefttosolve.com";
 // day in every data centre that had one. (Inlined at build when set, like every NEXT_PUBLIC_* value.)
 const SECTION_FLAGS = (() => {
   try {
-    return `|physics=${process.env.NEXT_PUBLIC_PHYSICS ?? ""}|biology=${process.env.NEXT_PUBLIC_BIOLOGY ?? ""}|submit=${process.env.NEXT_PUBLIC_SUBMIT ?? ""}|cs=${process.env.NEXT_PUBLIC_CS ?? ""}|chemistry=${process.env.NEXT_PUBLIC_CHEMISTRY ?? ""}${process.env.NEXT_PUBLIC_CERT_PDF === "1" ? "|cert=1" : ""}${process.env.NEXT_PUBLIC_RANKINGS === "1" ? "|rankings=1" : ""}${process.env.NEXT_PUBLIC_SEARCH === "1" ? "|search=1" : ""}${process.env.NEXT_PUBLIC_LANGS === "1" ? `|langs=1${process.env.LANGS_BUILD}` : ""}`;
+    return `|physics=${process.env.NEXT_PUBLIC_PHYSICS ?? ""}|biology=${process.env.NEXT_PUBLIC_BIOLOGY ?? ""}|submit=${process.env.NEXT_PUBLIC_SUBMIT ?? ""}|cs=${process.env.NEXT_PUBLIC_CS ?? ""}|chemistry=${process.env.NEXT_PUBLIC_CHEMISTRY ?? ""}${process.env.NEXT_PUBLIC_CERT_PDF === "1" ? "|cert=1" : ""}${process.env.NEXT_PUBLIC_RANKINGS === "1" ? "|rankings=1" : ""}${process.env.NEXT_PUBLIC_SEARCH === "1" ? "|search=1" : ""}${process.env.NEXT_PUBLIC_VOTE === "1" ? "|vote=1" : ""}${process.env.NEXT_PUBLIC_LANGS === "1" ? `|langs=1${process.env.LANGS_BUILD}` : ""}`;
   } catch {
     return "";
   }
@@ -120,6 +130,8 @@ const ROUTE_TTL: [RegExp, number][] = [
   [/^\/track$/, 60],
   // /search?q=<words>&<filters> (app/search): one address is one page for everybody, never served older than its minute (NO_STALE too).
   [/^\/search$/, 60],
+  // The votes for the next fields: the same page for everybody, never served older than its minute (NO_STALE too).
+  [/^\/vote$/, 60],
   // The bots' status and queue: a page past its minute may say "working" about a bot that has stopped (NO_STALE too).
   [OPS_PAGE, 60],
   // Biology (launch): its pages read only the bundled catalogue and the biology repository's results (5 minutes,
@@ -187,20 +199,25 @@ function rscSearch(url: URL): string {
   return pairs.length ? `?${pairs.join("&")}` : "";
 }
 const RSC_VARY = "x-rsc-vary";
+// The rankings of /contributors said "being prepared" from 19:33 on 24 Dec 2026 until their first copy: a page stored then would be shown once
+// more, up to a day later, in every data centre that has it. Under another key it is not (these pages only).
+const rankKey = (url: URL) => (url.pathname === "/contributors" && /[?&]window=(week|last-week|new|fields|models)(&|$)/.test(url.search) ? "|2" : "");
 
 async function rscRoute(req: Request, url: URL, env: unknown, ctx: ExecutionContext, cache: Cache): Promise<Response> {
   const search = rscSearch(url);
   const marked = readsLang(req);
-  const key = new Request(`${ORIGIN}/${marked ? "__rsc_lang" : "__rsc"}/${BUILD}${RSC_ID}${url.pathname}${search}`);
+  const key = new Request(`${ORIGIN}/${marked ? "__rsc_lang" : "__rsc"}/${BUILD}${RSC_ID}${rankKey(url)}${url.pathname}${search}`);
   const hit = await cachedPage(cache, key, url.pathname);
   if (hit) {
     const stale = expired(hit);
-    if (stale && !refreshing.has(key.url)) {
-      refreshing.add(key.url);
+    if (stale && claim(key.url)) {
       // vinext's canonical navigation request for this path: RSC: 1 and an empty _rsc (no other header named)
       const again = new Request(`${ORIGIN}${url.pathname}${search ? `${search}&` : "?"}_rsc`, { headers: { rsc: "1", accept: "text/x-component" } });
-      ctx.waitUntil(render(again, env, ctx, marked)
-        .then(async (res) => { if (!rscStore(url, res, key, cache, ctx)) await res.body?.cancel(); })
+      ctx.waitUntil(afterAnswer().then(async () => {
+        if (await madeMeanwhile(cache, key)) return;
+        const res = await render(again, env, ctx, marked);
+        if (!rscStore(url, res, key, cache, ctx)) await res.body?.cancel();
+      })
         .catch(() => undefined)
         .finally(() => refreshing.delete(key.url)));
     }
@@ -366,8 +383,30 @@ export default {
     } catch (e) {
       console.error({ event: "ops_sample_error", error: String(e).slice(0, 300) });
     }
+    // The rankings, the labs report and the badges (lib/tablesmake.ts), about one minute in ten: after the steps above, so that a
+    // run cut off here does not cost them their minute, and never in the same run as the merges below, whose memory and time left
+    // nothing for them (24 Dec 2026).
+    let tables = false;
+    try {
+      const { renewTables } = await import("../lib/tablesmake");
+      const made = await renewTables(at);
+      tables = made !== null;
+      if (made) console.log({ event: "tables_renewed", keys: made });
+    } catch (e) {
+      console.error({ event: "tables_error", error: String(e).slice(0, 300) });
+    }
+    // The profile slices that are missing or too old (lib/slicesmake.ts), with the ledger read a few shards at a time: a run of its own too.
+    if (!tables) try {
+      const { renewSlices } = await import("../lib/slicesmake");
+      const made = await renewSlices(at);
+      tables = made !== null;
+      if (made) console.log({ event: "slices_renewed", keys: made });
+    } catch (e) {
+      console.error({ event: "slices_error", error: String(e).slice(0, 300) });
+    }
     // Last, because it takes the most memory: the shared ledger merges, made again before they run out (lib/db.ts
-    // renewLedgerMerges), so requests do not each build them.
+    // renewLedgerMerges), so requests do not each build them. Not in a run that made the tables or slices above: in the next one.
+    if (tables) return;
     try {
       const { renewLedgerMerges } = await import("../lib/db");
       const renewed = await renewLedgerMerges();
@@ -415,7 +454,7 @@ const FRESH_UNTIL = "x-page-cache-fresh-until";
 // 24 hours: a page nobody opened for a while in this data centre is still served at once from the stored copy (and
 // re-rendered in the background for the next visitor) instead of making the visitor wait 1-2 s for a full render.
 // Status lookups, search results (they say what is open), the bots' status and queue, and physics instructions must expire even when a refresh returns 404.
-const noStale = (path: string) => path === "/track" || path === "/search" || OPS_PAGE.test(path) || PHYSICS_PAGE.test(path);
+const noStale = (path: string) => path === "/track" || path === "/search" || path === "/vote" || OPS_PAGE.test(path) || PHYSICS_PAGE.test(path);
 function expired(r: Response): boolean {
   const t = Number(r.headers.get(FRESH_UNTIL) ?? 0);
   return t > 0 && Date.now() > t;
@@ -432,7 +471,26 @@ const staleFor = (ttl: number, path: string) => {
   if (path === "/live" || path === "/feed") return Math.max(0, (path === "/live" ? 120 : 300) - ttl);
   return 24 * 3600;
 };
-const refreshing = new Set<string>();
+const refreshing = new Map<string, number>();
+/** Whether this request makes the page again. A renewal Cloudflare cuts off (30 s after the answer, or out of CPU) never says that
+ * it ended: a minute later another may begin, or this isolate would not renew the page for as long as it lives. */
+function claim(k: string): boolean {
+  const at = refreshing.get(k);
+  if (at !== undefined && Date.now() - at < 60_000) return false;
+  refreshing.set(k, Date.now());
+  return true;
+}
+// A page served from its stored copy is made again after it has left, not beside it: rendering keeps the isolate's only thread
+// busy for a second or more (in a new isolate it first loads the page's code), and the copy waited behind it (24 Dec 2026: stored
+// pages past their time, 0.9 and 1.9 s to the first byte).
+const AFTER_MS = 300;
+const afterAnswer = () => new Promise<void>((r) => setTimeout(r, AFTER_MS));
+/** Whether another isolate of the data centre stored the page during that wait: it is not made twice. */
+async function madeMeanwhile(cache: Cache, key: Request): Promise<boolean> {
+  const r = await cache.match(key).catch(() => undefined);
+  await r?.body?.cancel().catch(() => undefined);
+  return r !== undefined && !expired(r);
+}
 
 // vinext keeps its own copy of each page in every isolate. Once that copy is older than the page's revalidate, vinext
 // answers with it (x-vinext-cache: STALE) and renders a new one in the background. The old copy can be very old (an
@@ -588,8 +646,7 @@ async function apiLive(env: unknown, ctx: ExecutionContext, cache: Cache): Promi
   };
   const hit = await cache.match(key).catch(() => undefined);
   if (!hit) return make();
-  if (expired(hit) && !refreshing.has(key.url)) {
-    refreshing.add(key.url);
+  if (expired(hit) && claim(key.url)) {
     ctx.waitUntil(make().then((r) => r.body?.cancel()).catch(() => undefined).finally(() => refreshing.delete(key.url)));
   }
   const r = new Response(hit.body, hit);
@@ -622,13 +679,13 @@ async function route(req: Request, env: unknown, ctx: ExecutionContext): Promise
     const marked = readsLang(req);
     if (!cache || !eligible(req, url)) return render(req, env, ctx, marked);
     const bot = CRAWLER.test(req.headers.get("user-agent") ?? "");
-    const key = new Request(`${ORIGIN}/${bot ? "__html_bot" : marked ? "__html_lang" : "__html"}/${BUILD}${url.pathname}${url.search}`);
+    const key = new Request(`${ORIGIN}/${bot ? "__html_bot" : marked ? "__html_lang" : "__html"}/${BUILD}${rankKey(url)}${url.pathname}${url.search}`);
     const hit = await cachedPage(cache, key, url.pathname);
     if (hit) {
       const stale = expired(hit);
-      if (stale && !refreshing.has(key.url)) {
-        refreshing.add(key.url);
-        ctx.waitUntil(refreshCopy(url, new Headers(req.headers), bot, key, cache, env, ctx)
+      if (stale && claim(key.url)) {
+        const headers = new Headers(req.headers);
+        ctx.waitUntil(afterAnswer().then(async () => { if (!(await madeMeanwhile(cache, key))) await refreshCopy(url, headers, bot, key, cache, env, ctx); })
           .catch(() => undefined)
           .finally(() => refreshing.delete(key.url)));
       }
@@ -639,9 +696,8 @@ async function route(req: Request, env: unknown, ctx: ExecutionContext): Promise
       return r;
     }
     const res = await render(req, env, ctx, marked && !bot);
-    if (!store(req, url, res, bot, key, cache, ctx) && isStale(res) && !refreshing.has(key.url)) {
+    if (!store(req, url, res, bot, key, cache, ctx) && isStale(res) && claim(key.url)) {
       // vinext's old copy goes to this visitor only; its fresh render is stored once ready
-      refreshing.add(key.url);
       ctx.waitUntil(vinextRendered()
         .then(() => refreshCopy(url, new Headers(req.headers), bot, key, cache, env, ctx))
         .catch(() => undefined)
