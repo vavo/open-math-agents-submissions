@@ -15,3 +15,9 @@ Consequently if the least permanent omission is m, beyond a finite threshold eve
 Finite evidence only. For j immediately after a record, count hits with i<j-1 and W_j still avoiding the word. Through index three million each m in 1..128 has at least 21 such hits. All Lean results use only the standard axioms. The frequency assertion for arbitrary offsets remains unproved.
 
 [Trace.lean](Trace.lean) imports the compiled Lift module. [Axiom output](Trace.out). Build [reuse.cpp](reuse.cpp) with the same flags as walk.cpp. The [event rows](reuse.out) give the offset, absent words after records, the subset with an earlier selected sum, all equalities with earlier selected sums, and a separate count of still-absent sums crossed by jumps. The fourth column counts the surviving equalities used here.
+
+## Even record jumps
+
+[Half.lean](Half.lean) proves that if the new maximum is the old maximum M plus 2h, for h positive, then the word for M+h cannot be followed anywhere by zero in the old text. If the word itself is absent then h already occurred and is precisely the first absent offset. More generally a single absent word for M+t limits the next value to M+2t, since any larger choice would skip the fresh offset M+2t with absent doubled word. [Axiom check](Half.out).
+
+The [half-jump calculation](halves.cpp) found 496 jumps of size 34 up to index 3000000, but none with the parent word absent. The conditional criterion misses offset 17 through that index. The parent word need not be absent just because its zero extension is absent. [Counts](halves.out).
