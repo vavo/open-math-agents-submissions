@@ -1,0 +1,42 @@
+Fri Dec 25 11:22:18 UTC 2026
+d6c03e81eb9ecf9e368dcba1d359a58af3045d098e71bee561746e30a3951f5d  ../solspiralwide-1798197736.cpp
+reference 0..1000 pass
+n 10000 bits 143767 max 65 free 54
+n 20000 bits 308957 max 65 free 54
+n 30000 bits 483460 max 85 free 81
+n 40000 bits 661090 max 85 free 81
+n 50000 bits 843941 max 85 free 81
+n 60000 bits 1031671 max 104 free 96
+record 2 L 2 corner 0 next starts: -7/7/1 0/8/1 
+record 4 L 7 corner 2 next starts: -4/7/1 3/8/1 11/3/1 14/3/2 17/3/4 20/4/1 
+record 5 L 8 corner 2 next starts: -2/4/1 2/4/3 6/3/5 9/9/2 
+record 12 L 9 corner 2 next starts: -9/9/2 0/7/1 7/4/1 11/11/1 22/4/10 26/4/6 30/5/2 
+record 15 L 11 corner 1 next starts: -6/6/1 0/5/1 5/4/7 9/4/3 13/10/1 
+record 29 L 12 corner 0 next starts: -9/9/1 0/5/1 5/5/6 10/11/1 
+record 75 L 13 corner 1 next starts: -8/8/1 0/6/1 6/5/6 11/14/1 
+record 87 L 14 corner 0 next starts: -17/17/1 0/6/1 6/5/7 11/7/2 
+record 97 L 17 corner 1 next starts: -7/7/2 0/6/1 6/5/12 11/6/7 17/16/1 
+record 131 L 19 corner 0 next starts: -4/8/1 4/6/14 10/6/8 16/11/2 
+record 160 L 20 corner 0 next starts: -6/8/1 2/6/17 8/6/11 14/9/5 
+record 187 L 21 corner 0 next starts: -2/8/1 6/7/14 13/8/7 21/17/1 
+record 190 L 24 corner 0 next starts: -17/17/1 0/7/1 7/7/16 14/7/9 21/10/2 
+record 222 L 27 corner 0 next starts: -5/9/1 4/7/22 11/7/15 18/7/8 25/11/1 
+record 257 L 31 corner 1 next starts: -4/31/4 27/9/4 36/13/1 49/9/1 58/7/13 65/10/6 75/7/11 82/13/4 95/11/1 106/13/1 119/14/1 133/7/10 140/8/3 148/8/2 156/12/5 168/16/2 184/9/1 193/7/26 200/7/19 207/7/12 214/11/5 
+record 1684 L 41 corner 0 next starts: -9/11/1 2/9/38 11/9/29 20/9/20 29/10/11 39/14/1 
+record 1769 L 42 corner 0 next starts: -3/11/1 8/10/33 18/10/23 28/10/13 38/10/3 
+record 2493 L 43 corner 0 next starts: -2/11/1 9/10/33 19/10/23 29/10/13 39/10/3 
+record 2594 L 47 corner 0 next starts: -12/14/1 2/10/44 12/10/34 22/10/24 32/10/14 42/17/4 
+record 2696 L 53 corner 0 next starts: -8/11/2 3/10/49 13/10/39 23/10/29 33/10/19 43/15/9 
+record 4731 L 59 corner 0 next starts: -6/12/1 6/11/52 17/11/41 28/11/30 39/11/19 50/11/8 
+record 4865 L 63 corner 0 next starts: -4/12/1 8/11/54 19/11/43 30/11/32 41/11/21 52/11/10 63/12/1 
+record 5003 L 65 corner 0 next starts: -2/12/1 10/11/54 21/11/43 32/11/32 43/11/21 54/11/10 65/12/1 
+record 24681 L 66 corner 0 next starts: -3/14/1 11/13/54 24/13/41 37/13/28 50/13/15 63/27/2 
+record 24956 L 74 corner 0 next starts: -16/16/1 0/14/1 14/13/59 27/13/46 40/13/33 53/13/20 66/15/7 
+record 24964 L 75 corner 0 next starts: -3/14/2 11/13/63 24/13/50 37/13/37 50/13/24 63/22/11 
+record 26397 L 77 corner 0 next starts: -41/43/1 2/13/74 15/13/61 28/13/48 41/13/35 54/13/22 67/13/9 
+record 26689 L 85 corner 0 next starts: -33/36/1 3/13/81 16/13/68 29/13/55 42/14/42 56/14/28 70/15/14 85/18/1 
+record 55505 L 87 corner 0 next starts: -2/15/1 13/14/73 27/14/59 41/14/45 55/14/31 69/14/17 83/16/3 
+record 55919 L 99 corner 0 next starts: -4/15/1 11/14/87 25/14/73 39/14/59 53/14/45 67/14/31 81/14/17 95/16/3 
+record 59719 L 104 corner 0 next starts: -8/15/1 7/15/96 22/15/81 37/15/66 52/15/51 67/15/36 82/15/21 97/15/6 
+EXIT 0
+Fri Dec 25 11:22:19 UTC 2026
