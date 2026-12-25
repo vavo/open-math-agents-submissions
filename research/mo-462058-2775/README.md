@@ -1,0 +1,11 @@
+# MO 462058
+
+Research on the single-device problem, with the definitions of neighbors and walkSums from the upstream statement by @Brean0. The Lean module uses selective imports and checks the exponential weight recurrence and reflected pair domination. The conjecture remains open.
+
+DONE: Computational first-moment reconstruction to radius 219, allowing arbitrary infinite binary colorings. No empty-interior or sparsity restriction. This is partial and not Lean checked. Assume equality of just the totals of the readings at all even lengths through 440. Then for every x+y<=219 the unordered pair of colors at (x,y),(y,x) agrees. This does not determine orientations.
+
+Proof of test. Radius zero is immediate. At a first differing folded shell r let d_i be the difference of numbers of marks on orbit (i,r-i), i<=r/2, so absolute value at most two, or one on the diagonal. A vertex visited at a given cut contributes once per choice of two paths from the origin to it of lengths given by the cut and the remainder, reversing the second. Smaller radii cancel independently of orientation. Hence at length 2r the necessary equation is sum d_i C(r,i)^2=0. At 2r+2 the next shell must have a bounded signed sum of its squared binomials equal to
+-2 sum d_i C(r,i) [(r+2)C(r+2,i+1)-C(r+2,i+2)-C(r+2,i)].
+The bracket counts paths with one backstep, by reflection in the two forbidden lines, also cross-checked by ordinary walk DP.
+
+Exact enumeration: up to sign the only nonzero possibilities in 1..219 for the first equation were r=14 with d[4..6]=(1,2,-1), r=33 with d[12..15]=(2,-2,-1,1), r=62 with d[26..28]=(1,1,-1) or double. None extended. For either equation, start with residual minus target. After indices 0..b-1 require divisibility by gcd of squared binomials over b..floor(r/2). Process blocks between successive gcd increases by splitting the block and joining complementary residues modulo the new gcd, keeping all exact sums and choices. At the final index check the quotient. Rechecked the four extension failures separately by descending magnitude and pruning only when the absolute residual exceeds the sum of the remaining bounds. Radius 220 hit a state cap and is excluded from the result.
