@@ -1,0 +1,22 @@
+'Ternary23.shortDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary23.shortestFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ternary23.shortestFailure (C : Submodule Ternary23.F Ternary23.V) (h : Module.finrank Ternary23.F ↥C = 8) :
+  ∃ s,
+    1 ≤ s.card ∧
+      s.card ≤ 6 ∧
+        Module.finrank Ternary23.F ↥(Ternary23.restrictTo C s).range + 1 = s.card ∧
+          Module.finrank Ternary23.F ↥(Ternary23.restrictTo C s).ker + s.card = 9 ∧
+            ∀ (t : Finset (Fin 23)), t.card < s.card → Function.Surjective ⇑(Ternary23.restrictTo C t)
+'Ternary23.toLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ternary23.toLift (C : Submodule Ternary23.F Ternary23.V) (h : Module.finrank Ternary23.F ↥C = 8)
+  (hd : ∀ x ∈ C, x ≠ 0 → 11 ≤ hammingNorm x) :
+  ∃ s,
+    1 ≤ s.card ∧
+      s.card ≤ 6 ∧
+        ∃ H,
+          Module.finrank Ternary23.F ↥H + 1 = s.card ∧
+            (∀ (i : ↥s), Pi.single i 1 ∉ H) ∧
+              ∃ D,
+                Module.finrank Ternary23.F ↥D + s.card = 9 ∧
+                  (∀ y ∈ D, y ≠ 0 → 11 ≤ hammingNorm y) ∧
+                    ∃ L, ∀ (m : ↥H), m ≠ 0 → ∀ z ∈ D, 11 ≤ hammingNorm ↑m + hammingNorm (L m + z)

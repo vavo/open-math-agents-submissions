@@ -90,3 +90,9 @@ Run `bash replay.sh` here with Python 3.10+ and a C++17 compiler with OpenMP. On
 * The archived worker receipts are `e6`, `e7`, `e8b` and `early9`, including exit codes and SHA-256 hashes of the assembled sources. In the build directory, after running the packers, the receipts can also be checked with `checklogs.py` by supplying these files and removing the four .out files. The script checks counts and termination. Mathematical correctness depends on the reductions and enumerators above.
 
 This result addresses `optimal-minimum-distance-nonbinary-linear-codes` at Left to Solve. No C++ result is used as a Lean axiom.
+
+## Lean verification boundary
+
+[Ternary23.lean](Ternary23.lean) proves the reduction from the original submodule hypotheses to the lift inequalities, using Lean 4.33.1 and Mathlib. The proof uses a collision among 14,168 signed triples in a space of 6,561 syndromes. It takes a smallest non-surjective coordinate projection and proves the ranks of its range H and kernel. It proves that H contains no coordinate unit, so the hyperplane has a full-support normal. It then separates outside coordinates and constructs a linear lift using a right inverse. The last theorem, `Ternary23.toLift`, applies the weight bound to every translate by the shortened code.
+
+The file [Axioms.lean](Axioms.lean) prints the theorem statements and axiom dependencies. Compile the first file to Ternary23.olean in the current directory, include that directory in LEAN_PATH, and run the second in the same Mathlib environment. The recorded output is [Axioms.out](Axioms.out). The proofs use propext, Classical.choice and Quot.sound. The enumeration of smaller codes and exclusion of lifts remain outside the Lean kernel.
