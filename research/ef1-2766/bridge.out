@@ -1,0 +1,11 @@
+0 42 47 hit 0 lim 0
+1 42 54 hit 0 lim 0
+2 4 0 2 cases 4 nodes 4421
+2 4 1 2 cases 4 nodes 6831
+2 4 2 2 cases 4 nodes 7
+3 3 1 1 cases 1 nodes 62095
+3 3 1 2 cases 1 nodes 78657
+3 3 2 2 cases 1 nodes 2318
+3 4 1 2 cases 4 nodes 230613
+3 4 2 2 cases 4 nodes 213343
+4 4 2 2 cases 16 nodes 854014
