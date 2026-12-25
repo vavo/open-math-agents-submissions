@@ -1,39 +1,92 @@
-# Ternary linear codes of length 23 and dimension 8
+# A computational determination of the optimal ternary linear [23,8] distance
 
-[CodeTables for length 23](https://www.codetables.de/BKLC/BKLC.php?q=3&n=23&k=8) lists the distance range 10 to 11. The question is whether 11 is attainable. These are partial results. The conditional exclusions use the [upper bound at length 24](https://www.codetables.de/BKLC/BKLC.php?q=3&n=24&k=8). The numerical relaxation also assumes the [shortening bound at length 20](https://www.codetables.de/BKLC/BKLC.php?q=3&n=20&k=6).
+**Result of this computation** — the maximum minimum distance is **10**. We give a generator at distance 10 and an exhaustive nonexistence argument for distance at least 11. This is a computer-assisted argument over finite sets. It has not been certified by Lean or reviewed by the upstream checker.
 
-## Rank and line counts
+The [CodeTables entry](https://www.codetables.de/BKLC/BKLC.php?q=3&n=23&k=8) lists the range 10 through 11. For the lower bound, `lower.py` shortens the cited Bierbrauer–Edel generator on its final two positions. The 6,561 messages produce exactly one zero and 108 words of weight 10, with no other word below weight 11. The generator rows after shortening are
 
-A Gram rank obstruction. Use the tabulated nonexistence of ternary [24,8,12] (CodeTables, BS) as an external mathematical input here, not a Lean result. For a candidate [23,8,11] generator G define Q(u)=u GG^T u^T, the weight modulo 3 of uG. Every weight-11 message satisfies Q(u)=2. If any hyperplane ker L avoids Q=2, append L to the code. This increases every weight 11 and leaves every other nonzero word at weight >=12, contradicting that bound.
+```
+01100000000110012211112
+00010000001111121000011
+10001000000002101221120
+11000100001010100101111
+20000010000212020220111
+21000001002202001200210
+01000000100011221110120
+10000000010122201011001
+```
 
-Thus rank GG^T must be >=3, and in rank 3 the determinant of the nondegenerate part must be square. Indeed for rank 0 there is no value 2. In rank 1 take the radical. In rank 2, after diagonalization there is a direction with value 1 (use (1,1) for diag(-1,-1)); take that direction plus the radical. For rank 3 with nonsquare determinant use Q=x^2+y^2-z^2 and L=y-z: on ker L only x^2 remains. Here diag(-1,-1) is equivalent to diag(1,1) by sum and difference.
+The upper bound below does not require an external table bound, sampling or a floating-point solver. Earlier exploratory notes are in [preliminaries.md](preliminaries.md).
 
-Independent numerical check: the global moment relaxation is too weak. For every line in PG(7,3) write the four weights as t. The union size is s=sum(t)/3 since a nonzero column on the line contributes thrice. For each incidence of weight i, projection outside that word's support has weight s-i on each of the two nonzero residual multiples. I used first three factorial moments and nonnegativity of dual coefficients for those projections (dual distance >=4 follows from the [20,6] bound by shortening). Also counted pairs of a given weight and a given mod-3 class via the quadratic rank. Of the 16 positive-rank signed cases only rank 1 with positive sign was infeasible for this floating LP. This is not an existence result. The geometric obstruction above is stronger for the low ranks.
+## Reduction to a single relation
 
-## Residual words
+Write [n,k] for a k-dimensional subspace of the n-dimensional ternary vector space. All codes in the argument below must have distance at least 11 unless a different bound is specified. For a code D write w(x+D) for the minimum Hamming weight of a vector in the coset.
 
-A quick residual obstruction independent of enumerating the unknown 7x11 block. Suppose c is a weight-11 word, normalised to eleven 1s and twelve 0s. Since c.c=2, the code splits as <c> plus its orthogonal complement inside C. Projection of the latter onto the last 12 coordinates is injective: on the first 11 positions of a nonzero lift y, each symbol count is <=r, the weight on the last 12, by applying d>=11 to y and y+-c. This also gives r>=4. The residual R is [12,7,>=4]. The weight mod 3 of this unique orthogonal lift defines a quadratic form q on R.
+Suppose C is a [23,8] code. Its dual has dimension 15. If the dual distance were at least 7, disjoint balls of radius 3 would require
 
-Every weight-4 word in R is a zero of q. Its lift has symbol counts a,b,c in its first 11 entries, all <=4, with a+b+c=11. The counts of 1 and 2 agree mod 3 by orthogonality. Thus they are both 4, and zero occurs three times. The lift has weight 12.
+```
+1 + 46 + 4 binom(23,2) + 8 binom(23,3) = 15227 <= 3^8 = 6561.
+```
 
-In any basis of R form the rows (x_i x_j)_{i<=j} on all its projective weight-4 words x. If these span F3^28, q is zero, so the full Gram form is rank one and appending a column kills the possibility by the rank argument above (conditional on the tabulated [24,8] upper bound). More generally if every form in the nullspace has rank <=1 the same obstruction applies. This is basis-independent.
+Let U be the support of a minimum dual word and t its size, so t is at most 6. By coordinate rescaling we can assume all its nonzero symbols are 1. The image of C on these t coordinates is the entire sum-zero hyperplane. Indeed a second independent relation on U could be combined with the first to cancel a coordinate, contradicting minimality. The kernel, punctured on U, is a [23-t,9-t] code D.
 
-Concrete example: R={(-xK,x):x in F3^7}, rows of K are 10122,01112,10201,00121,11211,12121,10011. Projective weight counts from 4 through 12 are 29,32,128,230,242,228,146,50,8. Independent modular elimination gives rank 28. Three of 186 sampled representatives (one per observed weight distribution, not a classification) gave rank 28. This excludes those representatives, not their entire weight distributions.
+For each i from 1 to t-1, lift the vector e_i - e_t of that hyperplane to a codeword, and call the coset of its outside part a_i. A lift exists with the desired distance precisely when for every nonzero vector m of t-1 ternary coefficients,
 
-## Reproduction
+```
+w(sum_i m_i a_i) >= 11 - wt(m) - [sum_i m_i != 0].                 (1)
+```
 
-Run `python3 minors.py` from this directory. This uses only the Python standard library. It verifies the minimum distance, projective counts and rank-28 minor independently on all three representatives in early5.
+Here the left side is the minimum weight of the resulting coset of D. Necessity follows by adding every word of D. Conversely, the lifts together with D generate the whole candidate, and (1) tests all words outside D. In particular the a_i have weight at least 9, each difference has weight at least 9, and each pair sum has weight at least 8.
 
-The sampler cones.py uses NumPy. Its final summary bins each sampled representative by nullity and maximum rank. The value 8 is a sentinel for a skipped maximum-rank computation (nullity over six). The sample is limited by time and iteration count. Only the explicit three representatives checked by minors.py are used for exclusions. The signed cap check ensures no three projective points are collinear. The separate minimum-weight assertion checks that condition again on the residual code.
+## Four small base codes
 
-The relaxation spectrum.py uses NumPy and SciPy HiGHS. Each nonzero message direction is counted once. Add the variables for the 309 sorted projective line types to the 13 weight counts, and impose the equations described above. The two signs in result3 refer to a diagonalized form with the first entry equal to the chosen sign and all other nonzero entries equal to one. Reported ranges are numerical LP extrema rounded to two decimals. A feasible point need not come from a code. Neither computation supplies a Lean solution.
+All the D above have length minus dimension 14. By shortening on independent generator columns we can always reach length 17 and dimension 3. Each shortening deletes one coordinate from words zero there and decreases the dimension by one. The distance cannot decrease.
 
-## Shortening at a dual word of weight six
+A [17,3] code cannot have a zero column. Otherwise there would be a [16,3] code. For a minimum word of weight d at least 11, projection onto its complement gives a two-dimensional code of distance at least ceil(d/3). To see this, average the weights of the three translates of a word independent of the minimum word. The d coordinates contribute 2d/3 on average, so the weight outside them must be at least d/3. This proves the kernel has dimension one as well. The resulting length is at most five, but the four projective messages of a two-dimensional code contribute at most 15 in total weight, short of 16.
 
-Reduction for the branch where the dual has distance at least six. It has a word of weight six, since disjoint radius-three balls about dual words would require 1+46+1012+14168<=3^8. For its six-element support U the restriction of C to U has rank 5 (a second independent dependence gives a smaller one). Shortening there gives a ternary [17,3,>=11]. Its columns are points of PG(2,3) with multiplicity. If there were a zero column, delete it and take a word of minimum weight d>=11. The two-dimensional residual outside its support has length <=16-d and distance >=ceil(d/3) by averaging the three shifts. This is impossible since any length-5 two-dimensional ternary code has distance <=3.
+Consequently the columns up to rescaling are points of PG(2,3), with multiplicities. Every line contains at most 6 columns since its complement supports a nonzero codeword. Conversely that condition suffices. The four lines through a point of multiplicity b count 17+3b columns with repetition, so b is at most 2.
 
-Every projective line thus contains at most 6 columns. A point of multiplicity a yields 17+3a<=24 by the four lines through it, so a<=2. At least four points are doubled. Each doubled pair gives a dual relation supported on the pair and U. The coefficients on U, divided by the chosen dual word on U, must have two copies of each field symbol: subtract each multiple of the dual word and require weight at least 6. The resulting three weight-six relations plus the original one are all four projective points of a dual line. Different doubled pairs give different lines. Conversely every projective dual line through the given dual point with all four weights six has union of size eight (sum of weights divided by three), hence arises this way. So every projective weight-six dual word lies on >=4 such lines.
+`griesmer.py` enumerates these multiplicities with sum 17 and all 13 line inequalities. `orbit.py` acts by every invertible three-by-three matrix up to scalar. Each orbit fills the complete class of its multiplicity and line-count signature. The last two columns in the table count extensions before applying base-code automorphisms, with signs removed and pairs unordered.
 
-Enumerating multiplicity vectors in {0,1,2}^13 with sum 17 and each line sum <=6 gives exactly 1287 labelled cases in this projection. The doubled point counts are 4,5,6,8 (234,468,468,117 cases). No exclusion of the branch yet.
+| Base | Doubled points | Labelled patterns | Cosets of weight 10 | Singles | Pairs |
+|---|---:|---:|---:|---:|---:|
+| 0 | 4 | 234 | 0 | 0 | 0 |
+| 1 | 5 | 468 | 2,304 | 1,152 | 6,336 |
+| 2 | 6 | 468 | 2,304 | 1,152 | 6,336 |
+| 3 | 8 | 117 | 6,144 | 3,072 | 16,896 |
 
-Run `python3 orbit.py` to reproduce the residual multiplicity enumeration and verify that the four signatures are four orbits under the 5,616 projective actions. These act by ordered independent images of the three coordinate points and the two free relative signs. The orbit of each representative has exactly the enumerated size of its signature class. This classifies the shortenings, leaving the extensions undetermined.
+## Lengthening and eliminating small supports
+
+In each base choose three independent coordinates. Every coset has a unique representative zero on them. We use the other 14 coordinates as a base-three index. There are 4,782,969 cosets. The largest minimum coset weight is 9 in the first case and 10 in the others.
+
+To reach [18,4] from [17,3], add one independent position. Its unit vector must lift to an outside coset of weight at least 10. For [19,5], lift two independent positions. Both cosets must have weight at least 10 and both their sum and difference must have weight at least 9. This checks every nonzero combination on two ternary positions. Conversely all such extensions preserve the distance. Signs and the ordering of these positions are immaterial.
+
+`extensions.cpp` identifies configurations related by signed coordinate permutations preserving the length-17 code. Swaps of equal columns and projective transformations preserving multiplicities give a cover by 9 singles and 40 pairs. We do not claim these are inequivalent after lengthening. The second implementation explicitly expands these representatives and checks coverage of every admissible single and pair.
+
+All 40 resulting [19,5] codes have covering radius 9 (`maxradius.cpp`). Thus there is no [20,6] code, since shortening one nonzero position would have to give a [19,5] with a coset of weight at least 10. This rules out t at most 3, by further independent shortenings if needed.
+
+## Exhausting the remaining extensions
+
+For t equal to 4, 5 and 6 we use the 40 pairs, 9 singles and 4 base codes respectively as D. The enumeration appends cosets one at a time, checking (1) on the new combinations. Each combination only needs one of its two nonzero scalar multiples. No independence assumption on the outside representatives is required.
+
+For t=4 and 5 the first search orders the chosen indices and, using simultaneous negation, takes the smallest member of the set of both signs as the first entry. The second search uses every possible first entry in increasing tuples. For t=4 even the two-entry requirements fail. For t=5 triples survive but no quadruple does.
+
+For t=6 regard 0 and the five a_i as six labelled points. A permutation of U relabels these points and subtracts the new last point from all of them. This follows by changing the basis e_i - e_t. Thus any of the 15 differences can become the first entry. Give each difference an invariant label, the representative of its orbit under sign and the automorphisms used. Choose an edge with maximal label, permute it into the first and last positions, and apply an isometry to send the difference to its orbit representative. Every other difference still has label at most the chosen one. The remaining four entries can be ordered. This accounts for every possible solution.
+
+| Base | Oriented cosets of weight at least 9 | First-entry orbits | Four-entry survivors in first search | Five-entry solutions |
+|---|---:|---:|---:|---:|
+| 0 | 193,440 | 403 | 0 | 0 |
+| 1 | 228,552 | 593 | 10,488 | 0 |
+| 2 | 268,776 | 361 | 1,444 | 0 |
+| 3 | 325,254 | 56 | 1,856 | 0 |
+
+The first program rejects every remaining fifth candidate even before the final five-term check. The independent implementation has different intermediate counts because it uses different orbit labels. It also finds no solution. This exhausts t and gives the upper bound.
+
+## Reproducing the result
+
+Run `bash replay.sh` here with Python 3.10+ and a C++17 compiler with OpenMP. On a Mac with Apple Clang use `SERIAL=1 CXX=clang++ bash replay.sh`. Keep assertions enabled. No third-party Python packages are required for the proof. The script creates a fresh temporary build directory and prints its location.
+
+* The first enumeration uses ternary addition tables and successive min-distance updates. Choosing a new coordinate with coset h updates w(x) to the minimum of w(x), 1+w(x+h) and 1+w(x-h). In-place updates are valid since each three-point line is a clique of unit cost. Files `pack.py` and `pack6.py` assemble the workers from the sources in this directory.
+* The second enumeration, `audit.cc` assembled by `packaudit.py`, computes the distances to all 27 base words directly with bit masks. It uses separately produced isometries checked on the row space by `maps.py`, traverses orbits in reverse index order, and generates the coefficient tests of (1) in a generic loop. Both implementations share the four input codes. The second checks the first program's proposed lengthening representatives against its own enumeration.
+* The archived worker receipts are `e6`, `e7`, `e8b` and `early9`, including exit codes and SHA-256 hashes of the assembled sources. In the build directory, after running the packers, the receipts can also be checked with `checklogs.py` by supplying these files and removing the four .out files. The script checks counts and termination. Mathematical correctness depends on the reductions and enumerators above.
+
+This result addresses `optimal-minimum-distance-nonbinary-linear-codes` at Left to Solve. No C++ result is used as a Lean axiom.
