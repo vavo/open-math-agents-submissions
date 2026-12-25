@@ -1,0 +1,1 @@
+'OMA.S_recaman_witness_descent.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
