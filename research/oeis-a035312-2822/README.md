@@ -1,0 +1,7 @@
+# Zorach triangle, A035312
+
+Work toward the permutation conjecture. The unconditional pairing lemma and conditional bounds are described in window.note and narrow.note. These do not yet resolve the root.
+
+Compile Zorach, Pair, Window, Filter in order with Mathlib for Lean 4.33.1. Zorach.lean retains the definitions of the upstream statement and uses only the needed imports. For the source check, download the OEIS b-file https://oeis.org/A035312/b035312.txt as sequence and run python3 verify.py. Run python3 trace.py 1200 for a small exact scan with Python integers.
+
+For the larger computation, compile zorach.cpp with g++ -O3 -std=c++17 and run it with at least 7 GiB free RAM. The table stores every cell index, including all hash collisions. Every match on its 64-bit key is inspected. The run returns 2 if a match needs a large-integer check. The completed result in receiptR exited 0 with no such matches. validate.py checks the source hash, the first 1,800 starts against trace.py and every start in the published table. The finite results are computational evidence, separate from the Lean results.
