@@ -33,3 +33,9 @@ Double.lean checks the 450-case table for the first two mean digits in the p²q 
 ## Four through nine odd prime factors
 
 The new bound supersedes the four-factor threshold above. Run python3 four.py for four through nine distinct primes, and python3 blocks.py 4 9 for multiplicities. The logs are four.log and blocks.log. A negative number in a state represents a completed prime, a positive number records the low digits of an unfinished one. Cases requiring a uniform tail argument are treated in four.note and nine.note. The calculations use integer bounds and no primality oracle. Treat these as written computer-assisted results. The exact main theorem remains open for odd inputs with ten or more prime factors and the unbounded even case.
+
+## Arbitrary number of factors
+
+The sparse-factor argument in sparse.note treats a prime P appearing once. Carry.periods and Carry.edges in Sparse.lean check the finite steps, leaving the reduction to those steps on paper. K counts the digits of the divisor sum of the cofactor. This result needs a gap of at least K+8 positions.
+
+A uniform fixed-depth prefix argument faces a separate obstruction. Fix any L. For unbounded r, a decimal shift of 2^(−r) lies strictly between 1 and 1+10^(−L), by irrationality of log10(2) and density of irrational rotation. Assign all r unfinished factors low and high digits 1 followed by sufficiently many zeros. The formal product of the individual averages is 1 modulo 10^L, while its leading L digits can be 1 followed by zeros. These formal prefixes respect the raw coefficient cap. This is an obstruction to a proof using only a uniform number of outer digits. It makes no primality or existence claim. A complete proof still needs to deal with overlapping digit supports and arbitrary r.
