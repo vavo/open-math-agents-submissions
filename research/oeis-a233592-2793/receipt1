@@ -1,0 +1,8 @@
+Sat Dec 26 03:23:57 UTC 2026
+f19aa69d169bf48873a3aa4dcfdb18ae2d8288b49fc4ecd99b6e8c8ede60e17c  ../soltrace233592-1798255435.cpp
+../soltrace233592-1798255435.cpp:1:10: fatal error: boost/multiprecision/cpp_int.hpp: No such file or directory
+    1 | #include <boost/multiprecision/cpp_int.hpp>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+EXIT 1
+Sat Dec 26 03:23:57 UTC 2026
