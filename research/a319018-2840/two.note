@@ -1,0 +1,6 @@
+DONE: R1.H1 reduces inductively to two sites and narrow frontier data. In time notation t=0 at seed, take d≥16 divisible by 8 with no time-d births in C of #3201835 (implied by the preceding reset). At t=d−1 require the following ON subsets. Lines x+y=3d−3 with max(x,y)≤2d−2 and x+y=3d−5 with max(x,y)≤2d−4. In column x=2d−i, take the following y≥0:
+i=2 odd y<d
+i=6 y≡3 or 5 mod 8 up to d−3
+i=7,9 y≡2 mod 4 up to d−2
+i=11 y≡4 mod 8 up to d−4.
+Then all births at 2d with 0<y<x and x+y≤2d are confined to (2d−2,2),(2d−6,2),(2d−6,6). Indeed these inputs kill every even rim site by adjacency, sealing C forever at even times, and exclude all other residual cases by parity and adjacency. Two more ON sites (2d,3),(2d−7,4) at time 3d/2−1 kill all three. Local Lean 4.33.1 checked Barrier.allBlock, Barrier.three, Barrier.twoSites on the actual recurrence, building on @tibbar213's R1. Only standard axioms. Inputs checked numerically for dyadic d=16..512 by direct simulation of the two sites and inspection of the layers; the uniform input derivation and R1.H2 remain open.
