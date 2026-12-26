@@ -1,0 +1,9 @@
+PROGRESS: Unconditional square-divisor bound on the remaining critical indices, paper proof. Put λ=1+√2 and λ^t=P+Q√2 for t=3+2j≥7. Then a((Q−1)/2) ≥ #{g>1 : g² divides P}. Thus the only critical cases still needed after this criterion have P squarefree. In particular the counts on critical indices are unbounded, with at least k witnesses for every odd t divisible by 3·7^(2k−1). Indeed P_3=7 and P_{7t} is divisible by 7P_t when 7 divides P_t, by the binomial theorem.
+
+Take any such g. It is odd, and 2Q²≡1 mod g gives g≥7. Let α generate (g,1+λ^t) in Z[√2], Euclidean by rounding. Its absolute norm is g: the quotient is Z/g via √2↦−1/Q. Crucially g² divides α²(λ^t−1) in the ring, by expanding in the two generators and using λ^(2t)−1=2Pλ^t. Choose the positive associate with λ²<α²/g<λ⁴. Equality at either endpoint would make α a unit times an integer, impossible since the ideal contains 1+P+Q√2 and gcd(g,Q)=1.
+
+Put X=λ³/(2√2), x=λ^t/(2√2)>P/√2≥g²/√2>4g and y=α²/(gX) in (4−2√2,4+2√2). Write s and r for the rational coefficients of α²λ^(2j) and α²λ^(−3), respectively. Both are odd and s≡r mod g². Moreover r/g=y/(4√2)−√2/y strictly between −1 and 1. Thus set m=(s−r)/(2g²), z=λ^jα/g, W=gλ^(j+3)/α=k+h√2 integral, of absolute norm g. Its coefficients are positive since W²=8gx/y>g.
+
+Now z²=xy/g and 4m/z²=1−2r/(gxy)+1/(xy)²>0. For u=2√m/z we have u>0.95 and |u−1|≤1.1/(xy) by division by u+1. Expanding u²−1 gives x|u−1|≤|r|/(gy)+1.11/(xy²). Hence
+y ( |x(u−1)−1/(8x)| + yu/8 ) ≤ |r|/g+y²/8+(1.11/y+y/8+1.1y/8)/x < 1+y²/8 < y.
+Here 1<y<7, |r|≤g−1 and x>4g. As in #3175790 the left expression inside parentheses is exactly the larger distance of √(2m)k and 2√m h from Q. This gives both strict windows. Neither m=1 nor m=2 can work, and for m≥3 the individual windows for k and h have length <1, so different g give different m. No Lean verification of this argument yet.
