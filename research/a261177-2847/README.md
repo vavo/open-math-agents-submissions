@@ -15,3 +15,11 @@ At each node minimize each square separately over the exact set of attainable re
 ## GPU search
 
 inputJ.cu is the self-contained CUDA permutation search using the same two largest conjectural grids. Each block applies randomized swaps, including near-reflections, with a short exclusion period on moved labels. Its score changes use integer first moments of gcd minus one. Any advertised improvement has to pass a second, full pair-sum calculation. The search is heuristic.
+
+## Simultaneous actions on many orbits
+
+Both C++17 programs take the included grids on stdin, one n followed by n² entries per row, and a search node limit as their first argument. quad.cpp with limit 3000000 rules out improvements obtained by any permutation of each independent set of positions sharing the same pair of absolute centered coordinates, without interchanging the coordinates. Its lower bound minimizes the two coordinates separately over remaining choices for each divisor. See quad.log.
+
+d4.cpp with arguments 1000000 2 instead tests an independent square symmetry in every 8-cell dihedral orbit and any permutation in each smaller orbit. Each can choose its own operation. The solver keeps both coordinates of each divisor sum together. It tabulates the least final squared norm for each partial sum by backwards recursion, then sums the independent minima. Each partial sum uses the two centered coordinates doubled and packed as 2048x+y. Each coordinate has magnitude ≤84·12=1008. The first orbit can put its smallest label at its first cell by global symmetry. See d4b.log. With second argument 1 the search permits arbitrary permutations in every orbit. The initial small node limit did not resolve all those cases.
+
+These are computational exclusions, without a Lean certificate. The two programs do not rule out a change in the radial assignments of the labels.
