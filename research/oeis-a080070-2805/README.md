@@ -5,3 +5,8 @@ Local Lean 4.33.1 results for the registered tree recursion. The last leaf of th
     lean Gap.lean
 
 The only import is Init. The file uses the original tree, word, two reflections, forest append and seqT definitions, with local notation for natural numbers. Source and boundary review in scope.md. No upstream checker verdict.
+
+Exclusion.lean strengthens the bound to a dichotomy for every positive start. Either gap n = n or gap n ≤ n − 2. Theorem excluded rules out n − 1 by tracking the absence of a middle leaf or a lone internal vertex through each reflection. This is a local Lean check, including the two sides of the equivalence in sharp. Compile with
+
+    lean -o Gap.olean Gap.lean
+    LEAN_PATH=. lean Exclusion.lean
