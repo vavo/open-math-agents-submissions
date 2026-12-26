@@ -1,0 +1,24 @@
+Sat Dec 26 11:41:56 UTC 2026
+4b6299476a34981e46080fda88153ed788d092d8173b4e938c2729ce73605bbb  ../soldist399903-1798285314.cpp
+../soldist399903-1798285314.cpp:34:31: warning: missing terminating " character
+   34 |       if(d>maxD){maxD=d;cout<<"
+      |                               ^
+../soldist399903-1798285314.cpp:34:31: error: missing terminating " character
+../soldist399903-1798285314.cpp:35:30: warning: missing terminating " character
+   35 | record r X d "<<r<<" "<<y<<" "<<d<<endl;}
+      |                              ^
+../soldist399903-1798285314.cpp:35:30: error: missing terminating " character
+   35 | record r X d "<<r<<" "<<y<<" "<<d<<endl;}
+      |                              ^~~~~~~~~~~~
+../soldist399903-1798285314.cpp: In function ‘int main()’:
+../soldist399903-1798285314.cpp:35:1: error: ‘record’ was not declared in this scope
+   35 | record r X d "<<r<<" "<<y<<" "<<d<<endl;}
+      | ^~~~~~
+../soldist399903-1798285314.cpp:72:2: error: expected ‘}’ at end of input
+   72 | }
+      |  ^
+../soldist399903-1798285314.cpp:6:11: note: to match this ‘{’
+    6 | int main(){
+      |           ^
+EXIT 1
+Sat Dec 26 11:41:56 UTC 2026

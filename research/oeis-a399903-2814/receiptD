@@ -1,0 +1,49 @@
+Sat Dec 26 11:42:20 UTC 2026
+e7376dcc419e365e5ee87dbd6732f3184ebf756a1101f5170b2ff9b8128d897d  ../soldist399903-1798285338.cpp
+2 12 17 35 37 62 
+record r X d 7 77 2
+77 84 90 93 100 
+record r X d 8 118 3
+113 118 129 
+r 10 start 143 ratio 1.43 missed 14 triple 0 free3 3 cleanMax 1 totalAge 31 lastRowCount 4789
+151 161 176 183 186 189 196 214 227 244 271 334 350 366 373 391 399 405 421 428 432 451 460 471 484 494 552 
+record r X d 23 724 4
+566 583 588 
+record r X d 24 846 6
+610 617 662 682 701 724 731 748 760 773 788 800 815 817 
+record r X d 28 1100 8
+
+record r X d 28 1143 9
+
+r 30 start 1252 ratio 1.39111 missed 88 triple 2 free3 4 cleanMax 4 totalAge 193 lastRowCount 4769
+
+record r X d 33 1672 11
+
+record r X d 55 4141 14
+
+record r X d 72 7285 26
+
+r 100 start 11571 ratio 1.1571 missed 573 triple 8 free3 5 cleanMax 4 totalAge 1592 lastRowCount 4698
+
+record r X d 107 15168 28
+
+record r X d 129 21728 37
+
+record r X d 188 44683 38
+
+record r X d 230 65557 44
+
+r 300 start 108725 ratio 1.20806 missed 2492 triple 14 free3 8 cleanMax 4 totalAge 9638 lastRowCount 4475
+
+record r X d 321 126327 57
+
+r 600 start 402285 ratio 1.11746 missed 6124 triple 21 free3 13 cleanMax 4 totalAge 39496 lastRowCount 4098
+
+record r X d 767 690572 68
+
+r 1200 start 1655934 ratio 1.14995 missed 13246 triple 40 free3 23 cleanMax 4 totalAge 125327 lastRowCount 3041
+rows without certificate 6 longest 6 confirmed 11886
+2:4584 3:2394 4:1029 5:663 6:400 7:409 8:239 9:241 10:126 11:146 12:121 13:155 14:96 15:105 16:141 17:104 18:82 19:115 20:62 21:59 22:46 23:82 24:73 25:68 26:50 27:38 28:58 29:26 30:30 31:13 32:20 33:25 34:8 35:10 36:14 37:7 38:9 39:8 40:2 41:4 42:2 43:2 44:4 45:7 48:5 54:1 57:1 62:1 68:1 
+1:1301 2:1636 3:1769 4:1778 5:1393 6:1034 7:809 8:587 9:509 10:527 11:258 12:165 13:91 14:29 
+EXIT 0
+Sat Dec 26 11:42:22 UTC 2026
