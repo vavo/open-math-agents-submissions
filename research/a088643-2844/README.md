@@ -20,3 +20,9 @@ The C++ bitset search halves.cpp uses floor and ceil.cpp uses ceiling. Bits 1 th
 ## Restart with a gap of four
 
 Compile Restart, Orbit, Double, Cut in that order. Restart imports the row definition from the upstream statement and the restart and maximality lemmas of A088643.R3, both at 539e27ca8f59c813ca9bc9482c17519639a0f0f1. Orbit adapts that reduction's twin_trace. The conclusions in cut.note are unconditional under the stated arithmetic hypotheses. They exclude a family of least counterexamples, leaving other configurations of primes open.
+
+## Initial descent and the interval obstruction
+
+Compile First after Orbit, Descent after First and Layers, and Entry after Descent. See entry.note for the exact opening of each row. The local proof uses the two largest primes from the upper half of the possible sums. Entry derives their existence using ShortPrimes as above. No claim of a solution of the infinite coverage problem.
+
+The variant in obstruction.note deletes nine primes from the allowed sums. Run python3 verify.py to check the obstruction, all proper subsets of the deletions, and the different sparse-prime result in receiptP (sparse.cpp). These are variants only. A088643 itself allows every prime sum.

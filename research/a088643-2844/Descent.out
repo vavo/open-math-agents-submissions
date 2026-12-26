@@ -1,0 +1,2 @@
+'Orbit.twoPrimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.exits' depends on axioms: [propext, Classical.choice, Quot.sound]
