@@ -1,0 +1,5 @@
+DONE: Walk.mixed verified with Lean 4.33.1 (standard axioms). At a cutoff with prefix D, M=2^i, any q>0, count successors of rank q (floor(value/M)), including the outgoing step from the last term. That count is at most R plus the number of low x in D whose final complementary column has first missing rank exactly q. Here R counts high terms with the complementary low residue already present at arrival, as in #2514063. The theorem counts outputs starting at a(2), enough when i>0.
+
+A high predecessor is in R by greediness, and its rank differs from q by disjointness. For a low predecessor x let r=M−1−x. All hM+r for h<q were already seen. If qM+r is absent we have the indicated first gap. If present, it contains the successor as a submask and therefore appeared after x. Charge its R event. This last charge is injective and has rank q, so it is distinct from all charges to high predecessors.
+
+In particular for q=3 the static term requires both M+r and 2M+r present but 3M+r missing. This excludes the entire family #3200418, where R=0 and the static term vanishes yet block 3 is nonempty. It leaves the problem of bounding complementary columns with genuine holes.

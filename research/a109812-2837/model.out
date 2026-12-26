@@ -1,0 +1,14 @@
+masks 4 13 [16, 7, 24, 32]
+masks 8 249 [768, 127, 896, 1024]
+masks 16 65521 [458752, 32767, 491520, 524288]
+bounds 4 2.4615384615384617
+bounds 8 4.112449799196787
+bounds 16 8.001831473878603
+bounds 32 16.000000115484
+bounds 64 32.0
+bounds 128 64.0
+bounds 256 128.0
+bounds 512 256.0
+bounds 1024 512.0
+spare 8 size 383 unaccounted block 3 16
+spare 16 size 98303 unaccounted block 3 4096
