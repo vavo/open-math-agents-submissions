@@ -15,3 +15,7 @@ Compile Pin, Climb, Length, then Cubic for the finite lag-restricted result in c
 ## Unconditional exclusion
 
 Compile Boxes, Compress, Growth and Escape after Cubic. Theorem escape proves the quantified statement in escape.note. All growth and tail estimates are internal to this proof. An old collision with k=j=1 and lag 5 already lies beyond its scope.
+
+## Proportional distances
+
+Compile Record and Crash after Growth. The theorem in crash.note forces steep drops in two places for any nearby surviving hit of the stated kind. It does not assume a specific behavior of the starts.
