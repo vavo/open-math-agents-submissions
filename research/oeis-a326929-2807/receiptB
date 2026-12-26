@@ -1,0 +1,28 @@
+Sat Dec 26 08:47:38 UTC 2026
+de7f3c3ad417f341eaf198fe07d7c630547d7103dcafafd881ed72766aecbe07  ../solpal326929-1798274856.cpp
+max digit 1 primes 49
+max digit 2 primes 1592
+max digit 3 primes 42361
+max digit 4 primes 260422
+max digit 5 primes 38523
+max digit 6 primes 98328
+max digit 7 primes 412592
+max digit 8 primes 695249
+max digit 9 primes 2178041
+hit 11 mean 6 factors 1
+hit 22 mean 9 factors 1
+hit 3 mean 2 factors 1
+hit 6 mean 3 factors 1
+hit 131 mean 66 factors 1
+hit 262 mean 99 factors 1
+hit 13331 mean 6666 factors 1
+hit 26662 mean 9999 factors 1
+hit 1333331 mean 666666 factors 1
+hit 2666662 mean 999999 factors 1
+hit 5 mean 3 factors 1
+hit 7 mean 4 factors 1
+v2 0 n1=3727157 n2=1300243 n3=163775 n4=4002 n5=89 integral 5161913 maxlen 51
+v2 1 n1=304424 n2=26615 n3=928 n4=35 integral 172609 maxlen 37
+v2 2 n1=1641 n2=268 n3=21 integral 1077 maxlen 31
+EXIT 0
+Sat Dec 26 08:47:55 UTC 2026
