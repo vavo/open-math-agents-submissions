@@ -23,3 +23,12 @@ Both C++17 programs take the included grids on stdin, one n followed by n² entr
 d4.cpp with arguments 1000000 2 instead tests an independent square symmetry in every 8-cell dihedral orbit and any permutation in each smaller orbit. Each can choose its own operation. The solver keeps both coordinates of each divisor sum together. It tabulates the least final squared norm for each partial sum by backwards recursion, then sums the independent minima. Each partial sum uses the two centered coordinates doubled and packed as 2048x+y. Each coordinate has magnitude ≤84·12=1008. The first orbit can put its smallest label at its first cell by global symmetry. See d4b.log. With second argument 1 the search permits arbitrary permutations in every orbit. The initial small node limit did not resolve all those cases.
 
 These are computational exclusions, without a Lean certificate. The two programs do not rule out a change in the radial assignments of the labels.
+
+## Arbitrary permutations within each square-symmetry orbit
+
+order.cpp resolves the larger family on every side from 6 to 13. Keep the unordered pair of absolute centered coordinates of every label fixed, but permute the occupants of each orbit arbitrarily and simultaneously. No strict improvement was possible. Compile with clang++ -O3 -std=c++17 order.cpp -o order and use
+
+    head -7 grids | ./order 10000000 1
+    tail -1 grids | ./order 80000000 1 0 14 1 2 6 3 5 4 15 16 17 28 19 29 18 30 31 42 32 45 56 43 44 57
+
+The specific 13 order puts interacting divisor constraints first. The program now sorts choices lexicographically by divisor contributions. Identical vectors can be merged. When a partial contribution exhausts the available slack, the whole block of equal prefixes is skipped. The nonnegative increments are the differences between consecutive exact independent minima. See exact.log for counts. This is stronger than merely applying one of eight symmetries to each orbit. Equal radii can still correspond to different orbits.
