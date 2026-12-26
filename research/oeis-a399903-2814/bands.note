@@ -1,0 +1,13 @@
+PROGRESS: Uniform triangular bands and eventual periodicity. Written argument. Rows indexed from 0. For r>=1 and every length c, let S_c be its sum, T_c=c(c+1)/2. Then
+ 0 <= S_c - T_c <= 3000 r².
+Here are details including the transition where the first big helpers have not yet been used up.
+
+At a block beginning at length u and sum S the target k<=u+1. A helper H satisfies H<=u+2+2B, where B counts earlier-row sums in (S,S+H+k]. For 1<=z<H except the u used entries and k, either S+z or S+z+k was occupied, at most two z per earlier sum. So the excess over the triangular increment during the block is at most 2B, and for a direct block at most zero. Intervals of completed blocks are disjoint. Each earlier row has at most sqrt(2S_c) positive prefixes by distinct positive entries. Thus at every cut, S_c<=T_c+2r sqrt(2S_c), so sqrt(2S_c)<=c+1+4r. At arbitrary c use the next cut to get <=c+2+4r.
+
+Suppose u>=32r. In each earlier row the first prefix above S has length t>u-2-4r>=u/2 by the preceding bound and S>=T_u. Subsequent gaps are >=u/4, since at length t at least floor(t/2) consecutive target levels have been consumed, apart from levels already taken by helpers. Count earlier sums in (S,S+H) and (S+k,S+k+H) separately. Thus H<=u+2+2r(1+4H/u), giving H<=2u and then H<=u+20r. Hence every entry in slot j>32r (one-based) is <=j+20r.
+
+For c>=136r let b=c-104r. At length b at most 52r values through b+20r are missing (only the first 32r entries might exceed it). The next 104r slots contain at least 52r target slots, and a target is still least unused when appended. So the entire interval through c-84r is present by c. Match the missing numbers <=c to the extras >c. Extras among the first 32r slots cost at most S_(32r)<=722r² in total. The others number at most 20r and cost at most 104r each. For c<136r the crude sqrt bound alone gives S_c-T_c<=6rc+18r². This proves the claim.
+
+Consequently for any FIXED r, S_c-T_c is eventually periodic. Induct on r, starting with triangular row 0. Far enough out, a sum in the band at c can meet earlier rows only at length c (the bands separate). At a cut store c modulo a common period of earlier offsets, the present offset, and the used bits in the window c-84r to c+20r. The rule for each candidate step c+h has first offset S_c-T_c+h-1 and if followed by target c+l the second offset is S_c-T_c+h+l-3. All tested steps lie in the window extended by a fixed constant, and all earlier collision decisions therefore depend only on the finite state. Repeat a cut state to obtain periodic offsets.
+
+The band width still exceeds the scale at the moving frontier c comparable to r. Eventual periodicity of each fixed row does not by itself force any permanent holes.
