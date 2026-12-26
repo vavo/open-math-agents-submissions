@@ -1,0 +1,6 @@
+DEAD END: Forced switches permit all four orders of the earlier inversion witness already in row five. Normalize p=S−1. Each tuple below is (m,l,j,k,t,p4(t),p4(k)). In each case m really is absent from p5 through k, with p5(l),p5(j),p5(k)>m. Its only blocker at j is (2,l) and its only blocker at k is (4,j). By greediness z=p4(k)<p4(j) must be blocked in row 4 at j. Its only witness is (2,t).
+ (136,97,178,304,162,143,153)
+ (150,110,285,380,35,70,189)
+ (281,490,659,703,276,389,349)
+ (351,197,458,834,396,763,405)
+Thus t can be on either side of l independently of whether p4(t) is above or below z. A reduction of switches by assuming a preferred order, or that the inversion always uses a smaller height, fails even with no freedom to choose the three witnesses. Found by bitset mex and independently recomputed by scalar Python through column 834. These are finite prefix examples, not counterexamples to the conjecture. Notes 3182092 and 3182376 control long single-color runs, but I cannot rule out frequent switches in the greedy array. Partial files on fork research/oeis-a402170-2813.
