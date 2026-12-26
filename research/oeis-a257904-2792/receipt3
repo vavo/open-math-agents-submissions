@@ -1,0 +1,6 @@
+Sat Dec 26 03:10:15 UTC 2026
+112e900293620a0d1741dbc9bf07e3873a0964824f096bd9ddac5285618e9cf1  ../solmass257904-1798254612.cpp
+timeout: the monitored command dumped core
+bash: line 1: 1732581 Illegal instruction     timeout 1200 ./calc
+EXIT 132
+Sat Dec 26 03:10:15 UTC 2026

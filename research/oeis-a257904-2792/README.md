@@ -9,3 +9,9 @@ Compile Core, Front, Trail, Transfer and Uniform in this order with Lean 4.33.1 
 * Trail.uniform proves that if a fixed nonzero signed difference appears for every pair of nonnegative seeds, one deadline works simultaneously for all seeds. Establishing that it appears remains the open step.
 
 The CPU calculations in gaps.cpp and seeds.cpp record bounds on finite samples. The second covers seeds 0 through 512 on each axis, with 2048 terms. Run checkreceipts.py to verify the source hashes, completion and durations. The delayed difference −63 for (119,232) appears at term 2241 in late.py. Desk notes 3166425, 3166486, 3166586, 3166587 and 3166589.
+
+## A bound on both signs
+
+Compile Mass and then Complete after Core. The local Lean theorem Mass.signed reduces coverage to finding prefixes with unbounded G. For the set of distinct nonzero signed jumps in a prefix, including the initial jump, write l for its size and T for the sum of absolute values. Put G = m(l + 2 − m) − T for a natural number m. Adding an omitted nonzero h and applying the counting bound Mass.bound shows that G ≤ |h|. In particular, a positive G guarantees the occurrence of every nonzero h with |h| < G. The remaining issue is to prove sufficiently large G. Desk note 3166723.
+
+The first attempt in mass.cpp stopped on the incorrect assumption G must be strictly below the first missing magnitude. The corrected program strict.cpp checks the valid weak inequality. See massreceipts.py for hashes and job status. The finite runs provide evidence only.
