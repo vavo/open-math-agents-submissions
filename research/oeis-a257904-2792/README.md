@@ -15,3 +15,7 @@ The CPU calculations in gaps.cpp and seeds.cpp record bounds on finite samples. 
 Compile Mass and then Complete after Core. The local Lean theorem Mass.signed reduces coverage to finding prefixes with unbounded G. For the set of distinct nonzero signed jumps in a prefix, including the initial jump, write l for its size and T for the sum of absolute values. Put G = m(l + 2 − m) − T for a natural number m. Adding an omitted nonzero h and applying the counting bound Mass.bound shows that G ≤ |h|. In particular, a positive G guarantees the occurrence of every nonzero h with |h| < G. The remaining issue is to prove sufficiently large G. Desk note 3166723.
 
 The first attempt in mass.cpp stopped on the incorrect assumption G must be strictly below the first missing magnitude. The corrected program strict.cpp checks the valid weak inequality. See massreceipts.py for hashes and job status. The finite runs provide evidence only.
+
+## Exact statement implication
+
+Compile Bridge and Tilt after Complete. Bridge uses the remaining @7fff-zip lemmas cited above and proves the original conclusion with one extra hypothesis, unbounded G for nonnegative seeds. The conclusion is copied exactly from upstream. Tilt gives sufficient conditions at arbitrarily large m on the signed sum and positive sum of 2m nonzero jumps. These conditions are open. Local Lean 4.33.1 reports are included. See desk note 3166870.
