@@ -1,0 +1,3 @@
+exception 11
+exception 1006003
+checked 2880949 primes 7..100000000 congruent to 3 modulo 4

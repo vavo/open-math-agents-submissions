@@ -1,0 +1,26 @@
+Sat Dec 26 17:50:37 UTC 2026
+9cbf605e03fe11d7c71b59ecf9ff6af45e69709ae54692adaf031dfcac125dc6  ../solpairs303401-1798307435.cpp
+               total        used        free      shared  buff/cache   available
+Mem:         2063783      413053      626739       22490     1023990     1617592
+Swap:              0           0           0
+memory.free [MiB]
+[Insufficient Permissions]
+marked 68719476736 in 3.8 seconds
+through 5494967295, seconds 5.3 0=0@0 1=0@0 2=0@0 3=0@0
+through 9789934591, seconds 7.0 0=0@0 1=0@0 2=0@0 3=0@0
+through 14084901887, seconds 9.0 0=0@0 1=0@0 2=0@0 3=0@0
+through 18379869183, seconds 10.6 0=0@0 1=0@0 2=0@0 3=0@0
+through 22674836479, seconds 12.1 0=0@0 1=0@0 2=0@0 3=0@0
+through 26969803775, seconds 13.7 0=0@0 1=0@0 2=0@0 3=0@0
+through 31264771071, seconds 15.2 0=0@0 1=0@0 2=0@0 3=0@0
+through 35559738367, seconds 17.2 0=0@0 1=0@0 2=0@0 3=0@0
+through 39854705663, seconds 19.2 0=0@0 1=0@0 2=0@0 3=0@0
+through 44149672959, seconds 21.2 0=0@0 1=0@0 2=0@0 3=0@0
+through 48444640255, seconds 22.8 0=0@0 1=0@0 2=0@0 3=0@0
+through 52739607551, seconds 24.2 0=0@0 1=0@0 2=0@0 3=0@0
+through 57034574847, seconds 25.7 0=0@0 1=0@0 2=0@0 3=0@0
+through 61329542143, seconds 27.2 0=0@0 1=0@0 2=0@0 3=0@0
+through 65624509439, seconds 29.0 0=0@0 1=0@0 2=0@0 3=0@0
+through 68719476735, seconds 30.0 0=0@0 1=0@0 2=0@0 3=0@0
+EXIT 0
+Sat Dec 26 17:51:08 UTC 2026
