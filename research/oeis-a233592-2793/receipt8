@@ -1,0 +1,6 @@
+Sat Dec 26 03:39:00 UTC 2026
+74d0f0e7b0291140343339da0efe73f1ae60e0b3acbcbe8651fd07a5ff610e1d  ../solreplay233592-1798256338.py
+input 9d16a4ad564cce8180a87f5535af1d4d8f217b3befee6b429d32cf31bd08a13a
+Counter({'starts': 4596695, 'crossed': 4380908, ('depth', 1): 2198476, ('depth', 2): 1091168, ('depth', 3): 561808, ('depth', 4): 269834, 'early': 215787, ('depth', 5): 133481, ('depth', 6): 64827, ('depth', 7): 31963, ('depth', 8): 15758, ('depth', 9): 7259, ('depth', 10): 3415, ('depth', 11): 1629, ('depth', 12): 694, ('depth', 13): 317, ('depth', 14): 159, ('depth', 15): 78, ('depth', 16): 18, ('depth', 17): 18, ('depth', 18): 6})
+EXIT 0
+Sat Dec 26 03:39:01 UTC 2026

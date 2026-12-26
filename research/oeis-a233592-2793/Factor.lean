@@ -5,7 +5,7 @@ open OMA.S_oeis_a233592 Sykora
 theorem factor {t q A B : ℤ} (ht : 0<t) (hq : t<q) (ha : 0<A) (hb : 0<B)
     (eq : q*(t*B+(t+1)*A) = t^2*(A+2*B)) :
     ∃ C J R : ℤ, 0<C ∧ C<B ∧ 0<J ∧ 0<R ∧
-      J=(B-C)*(q-t)-C ∧ R=(B-C)*A-B*C ∧ J*R=C^2*(2*B-C) := by
+      J=(B-C)*(q-t)-C ∧ R=(B-C)*A-B*C ∧ t*C=(q-t)*A ∧ J*R=C^2*(2*B-C) := by
   let h := q-t
   let C := t*B-A-h*(A+B)
   let J := (B-C)*h-C
@@ -30,11 +30,11 @@ theorem factor {t q A B : ℤ} (ht : 0<t) (hq : t<q) (ha : 0<A) (hb : 0<B)
     linear_combination (B-C)*ej - B*C*je
   have rp : 0<R := pos_of_mul_pos_right (er.symm ▸
     (show 0<C^2*(2*B-C) from mul_pos (sq_pos_of_pos cp) (by omega)) : 0<J*R) jp.le
-  exact ⟨C,J,R,cp,cl,jp,rp,rfl,rfl,er⟩
+  exact ⟨C,J,R,cp,cl,jp,rp,rfl,rfl,rel,er⟩
 
 theorem cube {t q A B : ℤ} (ht : 0<t) (hq : t<q) (ha : 0<A) (hb : 0<B)
     (eq : q*(t*B+(t+1)*A) = t^2*(A+2*B)) : A ≤ B^3-2*B+1 := by
-  obtain ⟨C,J,R,cp,cl,jp,rp,je,re,er⟩ := factor ht hq ha hb eq
+  obtain ⟨C,J,R,cp,cl,jp,rp,je,re,_,er⟩ := factor ht hq ha hb eq
   have h₁ : A ≤ B*C+C^2*(2*B-C) := by
     nlinarith [mul_nonneg (show 0 ≤ B-C-1 by omega) ha.le,
       mul_nonneg (show 0 ≤ J-1 by omega) rp.le]

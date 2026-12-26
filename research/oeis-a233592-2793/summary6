@@ -1,0 +1,8 @@
+Sat Dec 26 03:38:11 UTC 2026
+a8c3ab7271ea49c66359f591e5944ab86b3bd60ac483f43fbb45c3c2d63414b1  ../solreverse233592-1798256289.cpp
+sha256 of complete log 5a43dc0e3254763b80617825f71739599c8c99e91dde4d550c44d4af85efdc89
+1425 95306896 97381695 9738315calc: ../solreverse233592-1798256289.cpp:52: int main(): Assertion `q<=B*B*B*B&&Z(q)*(t*B+(t+1)*A)==Z(t)*t*(A+2*B)' failed.
+timeout: the monitored command dumped core
+bash: line 1: 1741569 Aborted                 timeout 1200 ./calc
+EXIT 134
+Sat Dec 26 03:38:11 UTC 2026
