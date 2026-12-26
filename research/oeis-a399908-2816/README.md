@@ -1,0 +1,9 @@
+# A399908 greedy quasi-barrycade
+
+Partial work on 26 December 2026. The conjecture is still open. See desk notes 3183808 and 3183809 for the argument on paper improving the sufficient finite test from a quartic cutoff to order r^(5/2).
+
+Compile Base, Banded, Interrupt, Clean in that order with Lean 4.33.1, Mathlib and the current directory in LEAN_PATH. Base uses the exact definitions in upstream 128f917a0e3ff068ff6dac4a8bf09995334d28f6 with reduced imports.
+
+The checked local results are the alignment of each remaining small hole with an earlier offset, a lower cost for interrupting a record before the next large step, and strict offset decrease plus record growth on a clean transition. They assume the earlier rows' triangular description above the indicated height. Each prints its axioms. The propagation across rows, numerical cutoff and counting of runs are on paper. Use the safe bound y <= t+1+r(1+sqrt(2y)) for general intervals in record.note, since b hits force only b-1 gaps. No official checker verdict.
+
+A test for each row separately does not imply simultaneous avoidance up to the stated cutoffs. That implication would require a separate proof.
