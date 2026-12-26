@@ -9,3 +9,13 @@ Compile rows.cpp with g++ -O3 -std=c++17 and run it with assertions enabled. The
 ## Threshold analysis
 
 See threshold.note for the sharper analytic bound and the restricted sample condition. Run python3 root.py for the rational bracket and python3 check.py for source and output consistency. The sample sweep in samples.cpp uses the same column recurrence as rows.cpp, with a sliding count at every relevant integer X. Recompile with the same flags as rows.cpp. See sample.note for results. The earlier draft run solsamples348846-1798278862 overflowed at small primes and is excluded. Only the corrected run in receiptB is used.
+
+## Exact recurrence and parity
+
+After building Support.olean, run these commands with the same Lean environment.
+
+    lean -o Record.olean Record.lean
+    lean -o Balance.olean Balance.lean
+    lean Transfer.lean
+
+The checked upstream blob IDs are 967c01f453241c149f6efe710762832b1d601cf8 for the statement and 8665e69d065c650e026a22c3b79203f8aa3f8fed for R2. See record.note for the characterization and proof structure. The requested cubic cutoff is still open. The independent scan in parity.cpp outputs counts for the three cases of the criterion. Run python3 parity_check.py to check the saved receipt and compare with the earlier sweep. The numerical computation itself is outside Lean.

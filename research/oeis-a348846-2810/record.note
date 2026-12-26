@@ -1,0 +1,9 @@
+PROGRESS: Lean 4.33.1 now checks the exact record/parity rule against the actual A348846 recurrence. This proves the queue interpretation rather than just fitting computed data. Uses @Draconna's R2 lemmas through even_multiples_below_square. The remaining gap is a lower bound for marks on the sparse samples of #3179120.
+
+For odd prime p, scan i=2,…,n−1. In a p slot put +1 if gpf(i/p)≠p (ordinary), 0 otherwise (special). Outside a p slot put −1 if q=gpf(i)>p, gpf(i/q)=p and i is not fixed, and 0 otherwise. Starting at D=M=A=0, sum these increments into D, updating the running maximum M. Only at a special slot with D=M set A=D−1. Then for gpf(n)=p,
+a(n)=n iff D=M and M−A is even.
+All data needed from other rows are fixed-point bits strictly before n in larger prime columns.
+
+Proof structure: balance counts prior stages with gpf(a i)=p less prior nonfixed p slots. A hit in a p slot is unique, forward, on an untouched cell. Every nonfixed p slot has exactly one prior source and its current value is i/p. At a fixed p slot every prior source has targeted a strictly earlier slot. Two cardinality injections prove that a p slot is fixed iff balance vanishes. The exact step for ordinary entries takes 0 to 1, otherwise decrements. Special takes b to max(b,1). Incoming increments. Induction now gives balance = M−D+((M−A) mod 2). The Lean theorems fixed_zero, actual_step, fixed_record and exact_column have no extra axioms.
+
+Pod cross-check: in the p³ samples through p=1009 the largest proportion forced by D<M alone was 36.64% at p=719. For all tested p≥11 and horizons in #3179155 the excess (even records minus odd records) divided by the whole sample was at most 10.811%. An eventual uniform upper bound of 19.58% on this signed statistic would suffice for the 40.21% threshold. Numerical evidence only.
