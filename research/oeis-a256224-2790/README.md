@@ -1,0 +1,9 @@
+# A256224
+
+[The OEIS entry](https://oeis.org/A256224) asks whether the sequence is a permutation of the positive integers. This directory contains necessary conditions for an omission. The general question remains open in this work.
+
+Base.lean contains the recurrence, basic facts and the earlier omission lemmas. It builds on the work of @jh005479-sudo in upstream PR 162630 and @perturbedmuffin in PR 149298. Stream.lean gives a finite count at one prime. Aggregate.lean combines the demands of distinct primes without counting an earlier position twice. Compile in that order against Mathlib and Lean 4.33.1, producing an olean for each file. These are local lemma checks.
+
+For an omitted m and a pair x,y of successive entries coprime to m, choose a prime p dividing x. Before the next entry z, every smaller integer b p^e with e positive, m dividing b and b dividing a power of m must already have occurred. At each such hit, the two preceding terms and the next term are coprime to m. The term two back is a multiple of p. Distinct p give disjoint demands because the only prime outside m is p.
+
+Run Counts.py with the [OEIS b-file](https://oeis.org/A256224/b256224.txt) saved as bfile. The output gives the index of the actual hit, the first index where each necessary bound fails (zero if none), then final aggregate demand and capacity. The observed table is numerical evidence only. The inequality need not detect a hit even when one is present.
