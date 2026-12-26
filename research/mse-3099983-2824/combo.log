@@ -1,0 +1,12 @@
+0 Counter({'vertices': 361, 'edges': 0})
+100 Counter({'vertices': 36461, 'edges': 0})
+200 Counter({'vertices': 72561, 'edges': 0})
+300 Counter({'vertices': 108661, 'edges': 0})
+400 Counter({'vertices': 144761, 'edges': 0})
+500 Counter({'vertices': 180861, 'edges': 0})
+600 Counter({'vertices': 216961, 'edges': 0})
+700 Counter({'vertices': 253061, 'edges': 0})
+800 Counter({'vertices': 289161, 'edges': 0})
+900 Counter({'vertices': 325261, 'edges': 0})
+1000 Counter({'vertices': 361361, 'edges': 0})
+END Counter({'vertices': 366054, 'edges': 0}) 23.893949541998154
