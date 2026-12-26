@@ -1,0 +1,1 @@
+'OMA.R_oeis_a336344_R3.transportAffine' depends on axioms: [propext, Classical.choice, Quot.sound]
