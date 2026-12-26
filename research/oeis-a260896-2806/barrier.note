@@ -1,0 +1,11 @@
+PROGRESS: No fixed finite set of gaps g=|k²−2h²| can cover the critical Pell indices of R1 (paper proof). In fact for every bound B, some infinite arithmetic progression of odd exponents t has no witnesses with g≤B, after finitely many exceptions. This still permits larger gaps.
+
+Let λ=1+√2, X=λ³/(2√2) between 4 and 5. Take t=3+2j where λ^j≡1 in Z[√2] modulo every 2g² for 1≤g≤B (a common period exists since λ is a unit). Write x=λ^t/(2√2); the critical index n satisfies 2n+1=x+1/(8x). Suppose infinitely many witnesses. Divide k,h by their gcd, absorbing its square into m, and take a subsequence with fixed g. Write W=k+h√2, δ=sign(k²−2h²), z=λ^t/W, u=2√m/z, y=gz²/x. The two windows say exactly
+|x(u−1)−1/(8x)| + yu/8 < 1
+by taking midpoint and half difference of √(2m)k and 2√m h. Hence u→1, and we can take y→v in [0,8]. Then limsup g|4m−z²| ≤ 2v−v²/4.
+
+Write gz=A+C√2=δλ^t(k−h√2), s_t=A²+2C², r=s_t−2mg². A,C are coprime. r≠0: any odd prime dividing g and s_t would divide both A,C; for odd g, s_t is odd, and for even g, s_t≡2 mod 4. Now 2r/g=g(z²−4m)+1/(gz²), using the conjugate. As m≥1, liminf z²≥4. Thus v=0 is impossible. Take a further subsequence with fixed r, so 2|r|/g≤2v−v²/4≤4 and v≥1/g.
+
+Specialize by writing a+b√2=gz/λ^j. It is primitive of absolute norm g, and s=a²+2b²≡r mod 2g². Since (a+b√2)²=gXy, 2s/g=Xy+1/(Xy); pass to a constant s subsequence. Thus 2s/g=Xv+1/(Xv)<40+g/4. Also 2s/g>2v−v²/4≥2|r|/g so s≥2g²−2g. Hence 4g−4<40+g/4, giving g≤11, s<236.
+
+Primitive absolute norms ≤11 are 1,2,7 (4 impossible and 2 is nonsquare mod 3,5,11). For g=7, s≡r mod 98 and |r|≤14 leave [84,112] or [182,210]. But 2a²=s±7 would force |a|=7 or 10. The former violates primitivity, the latter parity. Finally g=1 forces |r|=1 so m=A² or 2C², and g=2 forces |r|=2 so m=A²/4 or C²/2 (the latter nonintegral). A square or twice a square makes one open window impossible. Contradiction. This rules out even arbitrarily many templates provided their gaps stay bounded.

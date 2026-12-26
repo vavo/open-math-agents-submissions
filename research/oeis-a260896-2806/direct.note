@@ -1,0 +1,8 @@
+PROGRESS: The bounded-gap obstruction #3175790 is effective. For t≥7, t=3+2j, any primitive witness must satisfy λ^j ≠ 1 modulo 2g². Thus one can sieve the gap g directly, without taking a subsequence. A short Lean 4.33.1 kernel check verifies the finite arithmetic step PellBarrier.small. Here is the paper argument for the bounds feeding it.
+
+In the notation of #3175790 suppose λ^j≡1. Then s≡r (mod 2g²). Since x>100, |x(u−1)−1/(8x)|+yu/8<1 gives 0.98<u<1.02, y<8.2. Also z²=4m/u²>3. Hence
+2|r|/g ≤ y(u+1)|x(u−1)| + 1/(xy)
+≤ 2.02 y(1.002−0.98 y/8) + 1/(xy) < 4.5+1/(3g).
+In particular 12|r|≤27g+2. As r≠0, 2/g<2.03y+1/(3g) implies y>0.8/g. Hence 2s/g=Xy+1/(Xy)<41+g/3. The same identity gives 2s/g>2.03 y+1/(xy)>2|r|/g, so s≥2g²−|r|. Therefore 12s≤246g+2g², 24g²≤12s+27g+2, and 12 times the distance of s to 2g² Z is at most 27g+2.
+
+The Lean lemma proves for ALL coprime naturals |a|,|b| with those three inequalities and g,s as above that g≤2. It first bounds g≤12, |a|<17, |b|<12 and checks 204 cases. Now |r|≤2 for g=1 or ≤4 for g=2. Parity forces exactly 1 or 2 respectively, impossible as in #3175790. Only the integral lemma has been checked in Lean, not the full exclusion or the conjecture.
