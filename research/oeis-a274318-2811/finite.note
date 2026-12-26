@@ -1,0 +1,14 @@
+PROGRESS: A finite version of #3180360 on paper. Suppose 0 and an odd h>0 are both unhit by v through column N≥3. Use the notation of that note. Then
+ Σ_{j≤√N/2} (b(j)+p_0(j)−a(j))₊ ≤ 376(v+h).
+Thus a sufficiently large count of wasted projections forces a hit of 0 OR h by a quadratic deadline. No assumption on the order of upper gaps.
+
+Use weights F_n(z)=(1−z/n)₊ for real 0<n≤N. Let S=v+h, W(n) the F_n weighted sum of the displayed slacks, and write U,R,M,H as in #3180360 with F_n replacing the exponential. Then
+ 2U+W ≤ 2R+M+4S.
+Indeed for zero use a≤b+p_0 except at ≤v−1 columns (test cell smaller), retaining the positive slack. For odd h discard ≤h more columns with upper gap ≤h and ≤v−1 smaller cells. Row and midpoint shifts cost at most h and ⌈h/2⌉ respectively by monotonicity, summing over the unit lattice. No later column attacks. Jensen still applies since F_n is convex. Use n/2−1≤H(n)≤n/2, u=U−gn/2 and r=R−g²n/2 to get
+ g r(gn)−2 ≤ u(n) ≤ r(n)+g²u(cn)+2S−W(n)/2
+                   ≤ g u(gn)+g²u(cn)+2S−W(n)/2.
+Here c=2g², g=(√5−1)/2. Put L(n)=1+4 max(0,ln n). Then −8SL(n)≤u(n)≤2SL(n). For the upper bound iterate from n until ≤1, at most L(n) steps since c<exp(−1/4). For the lower bound substitute r(gn)≥u(gn)−g²u(cgn)−2S into the left inequality, apply the upper bound and iterate, using [2g(1+g²)+1]/(1−g)<8 and S≥2.
+
+If D=W(√N)/2−2S>0, iterate the upper recurrence from N to ≤√N. Each step subtracts at least D, for at least (ln N)/2 steps since g>exp(−1). Thus
+ −8SL(N) ≤ u(N) ≤ 2SL(√N)−D(ln N)/2,
+ giving D≤92S. Hence W(√N)≤188S and the claimed bound follows. The remaining issue is that h itself may need to be large for this test to apply.
