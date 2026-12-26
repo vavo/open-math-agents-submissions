@@ -1,0 +1,7 @@
+PROGRESS: Kernel-checked equivalence for the full A348846 conjecture, using the actual definitions and the cutoff and lower witness of @Draconna (R2). This is a reduction to arithmetic, not a solution. See also #3179488 and #3179696.
+
+For an n in odd prime class p, at most 1+floor((n−1)/p²) iterations of the Boolean column transformation are necessary, even from arbitrary initial bits. An incoming bit at 2≤i<n is needed only for q=gpf(i)>p and gpf(i/q)=p. Then i=pqk and
+floor((i−1)/q²) < k ≤ floor((n−1)/p²).
+The strict drop is proved as depth_drop. The theorem independent inducts on this bound, replacing all uses of the original sequence by the preceding level of bits. Thus the Boolean function solveBits uses no information from the infinite sequence.
+
+Cubic.lean proves cubic_iff: the original statement including finiteness and the lower endpoint is equivalent to ∀ odd primes p, checkColumn p=true. This tests the Boolean predicate above for p³<n<2^(16(p+2)²) in class p. The implementation is for proof, the raw cutoff is infeasible for enumeration. The uniform estimate preventing a late zero remains the hard part. Lean 4.33.1 reports propext, Classical.choice, Quot.sound only.

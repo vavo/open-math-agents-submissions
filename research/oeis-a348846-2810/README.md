@@ -23,3 +23,14 @@ The checked upstream blob IDs are 967c01f453241c149f6efe710762832b1d601cf8 for t
 ## Bounded-depth exclusion
 
 Intervals.lean verifies the two local interval images for the relaxation in layers.note. Compile it after Record.lean. The finite calculation in layers.cpp uses depth d−1 entries stored in place, visiting primes in increasing order so that all larger columns still hold their previous results. The earlier relax.cpp chooses a particular permitted continuation at each sampled coindex for p=997. Only layers.cpp propagates the full ranges at p. Compile both as for rows.cpp. Run python3 layer_check.py to check saved hashes and numerical consistency.
+
+## Removing dependence on the unknown sequence
+
+After the preceding steps, compile Transfer.lean to Transfer.olean, then run
+
+    lean -o Depth.olean Depth.lean
+    bash finishbase.sh
+    lean -o Tail.olean Tail.lean
+    lean Cubic.lean
+
+Depth.lean proves an arithmetic bound independent of the initial bits. Tail.lean is generated from the remainder of the same R2 reduction. Cubic.lean uses its cutoff and witness to prove an equivalence to a Boolean test per prime. No assumption about the test passing is included in the proof of equivalence. The universal test remains open. The bound is far too large for brute force.
