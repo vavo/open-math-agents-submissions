@@ -1,0 +1,10 @@
+Sat Dec 26 10:46:35 UTC 2026
+c84a5dddd6658b2e3c1aaab9c1649f4d719ce01ae5754c6266fb7ec0dc9c33a0  ../solcohits055180-1798281993.cpp
+5000 window 1250 maxMarks 63 empty 0 maxFreq 63 maxPairFreq 8 badPairs 961 coSkips 1803 equalRank 414 diffRank 1389 sameSource 266 ties 116 run 4 at 1068 end 2855
+10000 window 2500 maxMarks 102 empty 0 maxFreq 85 maxPairFreq 8 badPairs 1918 coSkips 3719 equalRank 752 diffRank 2967 sameSource 502 ties 163 run 4 at 627 end 5430
+15000 window 3750 maxMarks 115 empty 0 maxFreq 133 maxPairFreq 10 badPairs 2973 coSkips 5996 equalRank 1236 diffRank 4760 sameSource 865 ties 239 run 4 at 3062 end 9026
+20000 window 5000 maxMarks 126 empty 0 maxFreq 135 maxPairFreq 10 badPairs 4018 coSkips 8226 equalRank 1640 diffRank 6586 sameSource 1186 ties 305 run 4 at 1178 end 10808
+25000 window 6250 maxMarks 141 empty 0 maxFreq 137 maxPairFreq 9 badPairs 4996 coSkips 10378 equalRank 2035 diffRank 8343 sameSource 1508 ties 313 run 4 at 515 end 13122
+30000 window 7500 maxMarks 153 empty 0 maxFreq 159 maxPairFreq 11 badPairs 6004 coSkips 12520 equalRank 2374 diffRank 10146 sameSource 1774 ties 336 run 4 at 5161 end 17256
+EXIT 0
+Sat Dec 26 10:47:27 UTC 2026
