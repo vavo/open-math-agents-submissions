@@ -10,3 +10,8 @@ Exclusion.lean strengthens the bound to a dichotomy for every positive start. Ei
 
     lean -o Gap.olean Gap.lean
     LEAN_PATH=. lean Exclusion.lean
+
+Return.lean verifies the Dyck word bridge, first five cases, and the reduction from the full conjecture to finding a terminal-leaf visit in [n+1,2n−2] for each n ≥ 5. The four-element set is written as a disjunction. That interval claim remains open.
+
+    LEAN_PATH=. lean -o Exclusion.olean Exclusion.lean
+    LEAN_PATH=. lean Return.lean
