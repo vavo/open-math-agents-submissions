@@ -9,3 +9,9 @@ A box not based at the origin may have odd parity instead of even. Translating a
 Use octets.cpp (job 1), cubefix.cpp (job 5) and sixfix.cpp (job 6). The second plane yz requires toggling the z base copy at fixed y. Jobs 2–4 are superseded. Job 2 failed compilation and 3–4 had the lift error. All six receipts are retained. The first direct search does not use the lifting step.
 
 The six-wide search adds an axis prefilter and sorts per-class lifts by weight. See box.note for the counts and derivation. Run python3 audit.py in the same folder to verify all final source digests, inclusion of [Gardam Theorem A](https://arxiv.org/abs/2102.11818), and both inverse identities by group convolution for each of the 216 surviving supports. The scripts run on CPU. No proof of global minimality is claimed.
+
+## Width and products
+
+The written reduction width.note yields a width condition in three coordinate directions. Width.lean checks the determinant degree step for an ordinary polynomial matrix over an integral domain after clearing negative powers. The conversion and the parity argument are on paper. intrinsic.cpp (job 7) enumerates all intrinsic widths through five without restricting gaps between sign classes. See intrinsic.note.
+
+For the product construction, products.py imports the audit and writes the 48 representatives to double. The same table is included as input inside multiply.cpp (job 8). See product.note for the finite restriction on the connecting element. This cannot exclude units that have no such factorization.
