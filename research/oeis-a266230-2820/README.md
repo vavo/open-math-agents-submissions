@@ -11,3 +11,9 @@ For the separate compatibility check, save the response from https://wiki.leftto
 Compile Mod, System, Center, Middle, Divide, Shift in order after Quartic. The structure Ray records the seven coefficients of the polynomial identity. Sun.gap proves the mod 9 obstruction at every translate, and Sun.separation excludes both new families from the image of every nonconstant progression identity of degrees at most (3,2,2). See gap.note for the descent.
 
 Descent imports Quartic and proves the independent d⁴ slope constraint. With the earlier wiki data downloaded as above, run fourth.py to check normalization. verify_prior.py checks the old polynomial identities by seven-point interpolation in integer arithmetic, along with the bridge witnesses. This comparison is separate from the Lean theorems.
+
+## Limits of the Pell approach
+
+Compile Pell after Mod and Obstruction. Theorem Sun.pell_gap works even for rational parameters and requires neither a positivity nor a parity condition. See pell.note for the proof and an example showing why this only rules out the proposed method.
+
+To reproduce the additional bounded search, run python3 generate.py 73, compile finite.cpp as a C++17 program and redirect its output to roots73. Run python3 lift.py 73 16 12 and python3 lift.py 73 45 0. These fix normalized b and p, and perform nonsingular lifting in four variables. The results in lift1 and lift0 are heuristic search data. They exclude neither singular lifts nor larger heights or other normalizations. No additional shapes were found.
