@@ -1,0 +1,6 @@
+DONE: Sufficient condition from #3163215 for count-recovering Y. Let r be the dimension of the space of linear statistics of X determined by Y. Put s_i=δ_i²/(4a_i(1−a_i)), set to 0 for deterministic bits. If E Σ_(i≠j) max(c_ij,0)(2v+s_i+s_j) ≤ rv/2 at every bias, then concavity holds. Indeed E Σδ_i² ≥ rv by projection onto an orthonormal basis of the recoverable statistics, and
+−v² H'' ≥ E[Σδ_i²/2 − Σ_(i≠j) max(c_ij,0)(2v+s_i+s_j)].
+Proof: for c_ij=d>0, B≥−2vd since R(m−d,m)≤d. For c_ij=−d<0, write a=a_i,b=a_j, x=a(1−b), y=b(1−a). Using R(m−d,m)≥d²/(2m) and R(m+d,m)≤d²/(2m) by integration, and AM-GM on the two diagonal terms, gives
+B ≥ −vd²(1/√x−1/√y)²/2 ≥ −2vd sinh²((logit a−logit b)/4),
+since d≤√(xy). Convexity of sinh² gives B ≥ −d(s_i+s_j), because v sinh²((logit a−logit p)/2)=s_i.
+For count-recovering Y each row sum of negative covariance magnitudes is a_i(1−a_i)+Σ_j max(c_ij,0). Summing proves the claim. One can also use E Σδ_i²/2 in place of rv/2. This is a sufficient bound only. For example on weights 11 through 16 (which reveal count) at p=1/2, r=2 by the consecutive pair relations w_i+w_(i+3)=w_(i+1)+w_(i+2) and w_i+w_(i+4)=w_(i+1)+w_(i+3). The positive ordered covariance sums averaged within sizes 0,1,2,3 are 0,0,4/5,1. By symmetry the overall mean is 11/16, too high for the rv/2 version.

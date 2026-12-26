@@ -17,3 +17,7 @@ Build each C++ file separately with g++ -O3 -fopenmp -std=c++17. The numbered re
 The layer searches use integer multiplicities and floating-point logarithms. They test the stronger condition that h is discretely concave. The signed symmetric search and the finite primitive enumeration were motivated by nearly flat central layers. See experiment.note for bounds. Python layer.py independently computes the quantities on small nonnegative inputs.
 
 Criterion.lean proves the analytic implication in Lean 4.33.1. Layer.avg recursively computes the Bernstein average. Layer.criterion uses n+2 labels to avoid natural subtraction. It gives concavity on the closed interval from the pointwise second-difference hypothesis on g. The reduction from the weighted sum and the combinatorial bound are separate from this analytic implication. See Criterion.out for the axioms.
+
+## Conditional covariance approach
+
+See pair.note for a second formula for curvature, plus the failed pointwise bound. The estimate in correlation.note applies when the sum reveals the count. Both are written arguments. The exact rational enumeration in posterior.py computes the mean positive off-diagonal covariance at each fixed count. For six consecutive labels the ratio test already fails at the fair bias. This does not disprove the question.
