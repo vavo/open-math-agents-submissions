@@ -5,3 +5,11 @@
 Lean 4.33.1, Mathlib. Compile Barrier.lean before Two.lean. The two .out files record the axiom checks. In the search for a definition with just two integer witnesses, each assertion being tested has form X² − D(n) Y² = 1. See paper.note for the construction.
 
 PellBarrier.simultaneous gives a common input killing every nontrivial residue test for any finite list of linear discriminants with slopes in two positive integer square classes. Use p and q equal to the two squarefree parts. The index types may be empty. Enlarging the modulus by a positive multiple gives arbitrarily large such inputs. No claim is made for three or more square classes, or for unrelated polynomial families.
+
+## Moving from a negative input to arbitrarily large positive inputs
+
+Compile Negative.lean and then Transfer.lean after Two.lean. Their outputs record the axiom checks. PellBarrier.miss assumes each extra predicate excludes all triples congruent to (r, ±1, 0) modulo a common positive m at one sufficiently negative r. For every sufficiently large threshold T it gives a common n ≥ T missed by all the restricted Pell equations.
+
+The first family now starts at D(r) = −b < −1. For D = (bt)² − b the least positive unit has coordinates (2bt² − 1, 2t). Indeed x² = (bty)² − by² + 1 forces x ≤ bty − 1 for positive x,y, hence y ≥ 2t. The second family starts at R ≥ T as before.
+
+Application in prose. Suppose extra conditions are positive Boolean combinations of integer polynomial equations and divisibility tests B | A with B nonzero at both trivial triples for this r. Each failing equation stays false modulo |value| + 1. For a failing divisibility test, take the modulus |B(r,±1,0)|. Every nearby B is divisible by this modulus while the nearby A is not. Taking a product of all required moduli gives the Reject hypothesis whenever both trivial triples fail each branch. In particular this covers integral inverse images under affine transformations of the two witnesses with polynomial coefficients in n and nonzero determinant at r, by Cramer's rule. A denominator that vanishes along a trivial section is outside this argument.

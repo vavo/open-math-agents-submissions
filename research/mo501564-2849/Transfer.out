@@ -1,0 +1,2 @@
+'PellBarrier.negativeCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PellBarrier.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
