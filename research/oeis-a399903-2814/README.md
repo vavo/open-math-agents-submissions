@@ -11,3 +11,7 @@ distance.cpp checks the sharper test described in trimmed.note (desk 3183019). I
 ## Triangular offsets
 
 Charges.lean and Prefix.lean compile after Blocks. Theorems charge and cut_charge verify the helper cost bound and the sum over all completed blocks in desk note 3183147. The rest of bands.note, including the bound by 3000 times the squared row index and eventual periodicity, is a written argument. Those claims have no Lean verdict.
+
+## Second targets
+
+Waiting.lean imports Starts. Its second lemma verifies the local identity at an overtaking. Desk note 3183422 gives the written ordering argument and a consequence for unused positions up to the next second target. The file overtake.cpp checks for inversions up to row 1200, with the same staggered cutoffs as distance.cpp. jobP and receiptP are the job ID and output.
