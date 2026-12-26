@@ -1,0 +1,18 @@
+Sat Dec 26 11:36:23 UTC 2026
+252bba2864883c518da288c1582c1522ef82d366b0868084f3d09b388d35f486  ../solfront399903-1798284981.cpp
+2 12 17 35 37 62 77 84 90 93 100 113 118 129 
+r 10 start 143 ratio 1.43 missed 14 triple 0 free3 3 cleanMax 1 totalAge 31 lastRowCount 9589
+151 161 176 183 186 189 196 214 227 244 271 334 350 366 373 391 399 405 421 428 432 451 460 471 484 494 552 566 583 588 610 617 662 682 701 724 731 748 760 773 788 800 815 817 
+r 30 start 1252 ratio 1.39111 missed 88 triple 2 free3 4 cleanMax 4 totalAge 193 lastRowCount 9569
+
+r 100 start 11571 ratio 1.1571 missed 573 triple 8 free3 5 cleanMax 4 totalAge 1592 lastRowCount 9499
+
+r 300 start 108725 ratio 1.20806 missed 2492 triple 14 free3 8 cleanMax 4 totalAge 9638 lastRowCount 9289
+
+r 600 start 402285 ratio 1.11746 missed 6124 triple 21 free3 13 cleanMax 4 totalAge 39496 lastRowCount 8953
+
+r 1200 start 1655934 ratio 1.14995 missed 13246 triple 40 free3 23 cleanMax 4 totalAge 125327 lastRowCount 8182
+
+r 2400 start 6126334 ratio 1.0636 missed 22191 triple 168 free3 96 cleanMax 4 totalAge 424951 lastRowCount 6099
+EXIT 0
+Sat Dec 26 11:36:51 UTC 2026

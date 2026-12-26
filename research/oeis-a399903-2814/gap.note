@@ -1,0 +1,5 @@
+PROGRESS: Local Lean 4.33.1 lemma hole with standard axioms using exact IsConstruction. A certificate of permanent omission even ABOVE the first available consecutive pair.
+
+After rows 0,...,r−1 let F consist of 0 and all positive still-available sums. Suppose X>0 is in F, both neighbors out to distance d>=1 are absent (no other point of F in [X-d,X+d]), and no pair in F strictly below X has difference d. Then X never occurs.
+
+Indeed, in a block reaching X the least unused target k is at most d. Otherwise entry d was used before the block, leaving two F-points of difference d strictly below X, allowing the first point 0. If X is the direct or final sum then its predecessor X-k is in F. If X is the helper sum, X+k is in F. Both are impossible. Use any earlier missing distance with this test, including d=1. For unboundedly many X it would suffice to find r and d depending on X. Unboundedness remains to be shown.
