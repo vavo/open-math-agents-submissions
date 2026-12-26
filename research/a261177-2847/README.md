@@ -44,3 +44,18 @@ Compile rings.cpp as C++17 with -O3 to rings, then use bash runrings.sh. See rad
 inputR.cpp is the standalone search for a selected pair of consecutive squared radii, indexed 0 through 111. It includes the grids, orders and task list. Build with g++ -O3 -std=c++17 inputR.cpp -o calc and run ./calc INDEX. All labels in those two rings can trade cells freely. Each other label keeps its radius with arbitrary simultaneous exchanges allowed there.
 
 For each label define W as the sum of φ(d) floor(n²/d) over d dividing the label with 2 ≤ d ≤ n²/2. A change in the radial part of the loss for a placement from squared radius r to s is (W−p)(r−s), where the common price p cancels over a permutation. Choose p between the two sorted weights straddling the number of outer cells. Minimize each such unary cost separately in the relaxation and charge the difference on assigning the label. The exact centroid bound and disjointness constraints are otherwise unchanged. A search ending with open or a timeout makes no exclusion.
+
+The adj-exact file lists 59 of the 112 neighboring-radius cases excluded. Each row gives the two doubled-coordinate squared radii, side, initial slack, node count, and status. The other 53 remain open in this search. The initial run had 58 exclusions, 52 node cutoffs and two missing task outputs. The 10×10 case (106,130) was recovered by using order 0 11 1 8 91 7 19 80 10 89 2 79 98 97 92 20 29 70 on the case 74 input. The other retry reached its local cutoff.
+
+## Every single exchange improving the radial term
+
+For each side 6 through 13, choose any two labels at radii r and s with r>s and W_r<W_s using the weights above. Swap their assigned radii. Allow arbitrary permutations of each resulting circle, simultaneously on all circles, including the two affected ones. None of these choices leads to a strict improvement. This is an integer computation. It excludes neither a single exchange sacrificing radial score for better centroids nor a more general reallocation. There are 379 such exchanges, respectively 3, 14, 14, 55, 29, 72, 68 and 124.
+
+Use python3 exchanges.py N with the R1 file present and pipe to a C++17 build of invert.cpp with arguments LIMIT 1 followed by the ordering from runrings.sh for side N. The solver updates the slack by four times the change in score of the starting grid under the exchange, so the threshold stays at the original contest score. The output solved-radii lists the two original zero-based positions, side, initial slack, node count and status. The pod tasks for sides 11 to 13 are also provided as standalone inputI.cpp with indices 0 through 263. The first pod run had 260 exclusions, one node cutoff and three missing worker outputs. All four completed locally with alternative orders. For the local retries use the following overrides.
+
+* Side 10, positions 51 and 76, use order 0 11 1 2 3 4 12 13 33.
+* Side 12, positions 26 and 49, move 3 before 26 and 16 before 17 in the supplied order.
+* Side 13, positions 116 and 91 or 116 and 77, replace 6 3 5 4 by 3 4 6 5.
+* Side 13, positions 90 and 146, replace 6 3 5 4 by 3 5 6 4.
+
+A limit of 90000000 covers the recorded node counts under these orders. All 379 distinct output position pairs were reconciled to the input lists. No complete Lean theorem or official proof submission is claimed.
