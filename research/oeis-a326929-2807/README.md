@@ -29,3 +29,7 @@ Run python3 three.py and python3 shift.py. The two small enumerations are part o
 ## Odd repeated factors
 
 Double.lean checks the 450-case table for the first two mean digits in the p²q argument. The necessary conditions and the prime power argument are written out in double.note. This leaves the unbounded even case and odd numbers with at least four prime factors counted with multiplicity, taking account of prior work on odd semiprimes. No proof of the exact root is claimed.
+
+## Four through nine odd prime factors
+
+The new bound supersedes the four-factor threshold above. Run python3 four.py for four through nine distinct primes, and python3 blocks.py 4 9 for multiplicities. The logs are four.log and blocks.log. A negative number in a state represents a completed prime, a positive number records the low digits of an unfinished one. Cases requiring a uniform tail argument are treated in four.note and nine.note. The calculations use integer bounds and no primality oracle. Treat these as written computer-assisted results. The exact main theorem remains open for odd inputs with ten or more prime factors and the unbounded even case.
