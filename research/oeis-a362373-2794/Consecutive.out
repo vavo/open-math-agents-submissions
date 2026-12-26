@@ -1,0 +1,4 @@
+'Late.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.steady' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.long_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]

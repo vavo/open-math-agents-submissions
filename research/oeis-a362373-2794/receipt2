@@ -1,0 +1,20 @@
+Sat Dec 26 03:58:11 UTC 2026
+377ae5871623e6866763025864cd6dc2be41d8eada8d272a8b43f47590cca4ab  ../solchains362373-1798257489.cpp
+record 1 start 11 d 1 t 24 target 5 blocked 0
+record 2 start 1947 d 449 t 4344 target 453 blocked 1
+record 3 start 4344 d 454 t 9143 target 458 blocked 1
+record 4 start 409476 d 15270 t 834223 target 15274 blocked 1
+record 5 start 19083797 d 21 t 38167616 target 25 blocked 1
+level 1 count 118510
+level 2 count 6273
+level 3 count 492
+level 4 count 39
+level 5 count 2
+offsets<=500 outcome 0 count 5660
+offsets<=500 outcome 1 count 238103
+offsets<=500 outcome 2 count 44932
+offsets<=500 outcome 3 count 127781
+offsets<=500 outcome 4 count 9435
+offsets<=500 outcome 5 count 16931
+EXIT 0
+Sat Dec 26 03:58:14 UTC 2026
