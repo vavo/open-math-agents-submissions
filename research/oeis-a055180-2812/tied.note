@@ -1,0 +1,9 @@
+PROGRESS: End of finite one-birth bound. Suppose the first tie is at u in [a,b), L=u−a, d=D_a, A=D_u=d+L, H=P(u). The preceding argument gives L≤6d²+10d+5 and H≥2L−1. Since ties persist on a one-birth run, C_1 (count of label 1) advances by exactly 1 from u+1 through b: every new label now starts at ≥2. By stage b−1, C_1≥P(b−d−2) when b−d−2≥a, by the b−1−a distinct reports of label 1 from a through b−2, all but at most d of them records. The consecutive values from C_1(u+1)≤P(u+1) to C_1(b−1) all belong to S_b. Hence P grows by 1 per step from u+1 to b−d−2: skipping an intermediate integer would leave it outside S_b.
+
+Start this unit-growth interval at v=u+1. Put B=D_v=A+1, M=P(v), e=M−B≥0. We have M≤2B−1, e≥L−d−1. For n steps of unit growth in both P and D set
+ F_t=Σ_{x∈S_t}(P(t)−C_x(t)), I_t=Σ_{x∈S_t}(P(t)−1−x)(P(t)−C_x(t)).
+F grows by e+1 each step by the stage length recurrence. I is constant since the newborn has weight zero, and the change from old labels is F_t−Σ_{x∈S_t}(P(t)−x)h_t(x)=0 where h counts reports. All terms are nonnegative; I≤BM².
+
+If n≥1, at w=v+n only the newest label has weight zero. Its count is the leader multiplicity l at w−1. Thus n(e+1)≤F_w≤I+M+n−l, so ne+l≤I+M. At w−1 at most I+1 are nonleaders by the same weights. Hence n≤2I+M+2 even if e=0. For L≤2d+2 this gives n=O(d³). For larger L use e≥L/2 and I=O(L³) to get n=O(L²)=O(d⁴). Add back the ≤d+3 boundary steps.
+
+Since each step outside these runs increases D_t−t by at least one, splitting through T into k such steps and ≤k+1 runs gives T≤(C(1+D_T−T))^(4^(k+1)) for an absolute C by iteration, with k≤D_T−T. This yields the claimed Ω(log log T) excess. A single missing number remains possible under these estimates.
