@@ -1,0 +1,15 @@
+PROGRESS: Written uniform polynomial cutoff for A348846. For all sufficiently large odd primes p every fixed index n in the p class is < p^(17/5). This improves the exponential R2 cutoff for large p. It does not attain the cubic exponent.
+
+Let X=n/p and u=log X/log p. If n is fixed, the p class through n has exactly Ψ(X,p) slots, where Ψ counts positive integers all of whose prime factors are ≤p. Following @Draconna's R2 even-row lemma and @DanielP-clario's exterior count, use each i=q·2kp<n for prime q>2kp and p-smooth k. At i the value is 2kp and triggers an ordinary mark of a previously empty p slot no later than n (n is still empty). These stages are distinct by largest prime factor, so their number E cannot exceed Ψ(X,p).
+
+First take 12/5≤u≤3. All primes √n<q<X/2 work with all 1≤k<X/(2q), since k<√(X/p)/2≤p/2 and 2kp<q. Thus by Mertens and π(X)=o(X),
+E/X ≥ (1/2)log(2u/(u+1))−o(1) ≥ (1/2)log(24/17)−o(1) > 0.172−o(1).
+By inclusion-exclusion through pairs of primes >p,
+Ψ(X,p)/X ≤ 1−log u + (1/2)∫_{s,t≥1,s+t≤u} ds dt/(st) + o(1).
+Indeed single floors cost at most π(X)/X and pair floors can be rounded up. The reciprocal-prime measure in log_p coordinates tends to ds/s on [1,3] by Mertens. Fixed grid inner/outer approximation gives uniform errors for the triangles. Their integral is at most (u−2)²/2. The resulting bound 1−log u+(u−2)²/4 is convex and below 0.165 at both endpoints. Contradiction.
+
+Now let u≥3, without an upper restriction. For 1≤k<p/2 take X/p<q<X/(2k), so q>2kp. Summing prime counts and applying PNT uniformly at arguments ≥X/p gives
+E ≥ (1/2−o(1)) X log p / log X.
+The lower endpoint costs O(X/log X) since log(X/p)≥(2/3)log X. For all Y≥p², excluding multiples of primes in (√Y,Y] yields Ψ(Y,p)≤(1−log 2+o(1))Y uniformly, since no two such primes divide a number ≤Y. Sum log X over p-smooth m≤X. Replacing log X by log m costs at most Σ_{m≤X} log(X/m) ≤ X. Expand log m over prime powers:
+Ψ(X,p) log X ≤ X + Σ_{r≤p prime} log r Σ_{a≥1} Ψ(X/r^a,p).
+Terms a≥2 cost O(X) since Σ log r/(r(r−1)) converges. For a=1 use the preceding Y bound and Σ_{r≤p} log r/r ~ log p. Hence Ψ(X,p) ≤ (1−log 2+o(1))X log p / log X, contradicting E≤Ψ. All little-oh terms vanish as p tends to infinity.
