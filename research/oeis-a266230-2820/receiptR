@@ -1,0 +1,12 @@
+Sat Dec 26 13:23:41 UTC 2026
+171b251958a49a82f26338ad3e1f67eb475324c80bde70e2616a6205fff9b4e5  ../solrays266230-1798291408.cpp
+s=1 tested=165796470 candidates=0 degenerate=1035
+hit 2 4 0 0 -26 30 60 32727
+hit 2 8 0 18 8 24 -16372 40
+s=2 tested=165796470 candidates=2 degenerate=884
+s=3 tested=165796470 candidates=0 degenerate=882
+hit 4 8 0 0 -13 15 15 24562
+s=4 tested=165796470 candidates=1 degenerate=841
+s=5 tested=165796470 candidates=0 degenerate=798
+EXIT 0
+Sat Dec 26 13:23:47 UTC 2026
