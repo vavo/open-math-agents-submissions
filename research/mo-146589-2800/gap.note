@@ -1,0 +1,13 @@
+PROGRESS: A gap theorem for MO 146589, on paper. For distinct odd primes p=x−h and q=x+h, x≥32, if n=p²q² satisfies the required congruence then x⁴ ≤ 4096(x+h²)³. Thus the two primes must be separated by order at least x^(2/3) for large x. This excludes an infinite range of pairs without the preceding search cutoff. It does not bound the remaining wide pairs.
+
+Write y=h² and D=(p²+p+1)(q²+q+1)=(x²−y)²+2x(x²−y)+3x²+y+2x+1. The quotient t=(nφ(n)−2)/D−(p−1)²(q−1)²−2x+8 is integral. Then
+tD=8xy(x²−y)+12x³−24x²y−12xy+9y+8y²+19x²+16x+5.
+Use the correction E=64y+96−(8x+40)t+t². It is nonzero: E=0 forces (t−4x−20)²=16((x+5)²−6−4y), impossible modulo 4 after dividing by 16.
+
+For 4y≤x², expanding gives E D²=−a+b y−c y²+d y³−e y⁴+64y⁵ with
+a=440x⁷+1336x⁶+2552x⁵+3015x⁴+2584x³+1442x²+536x+79
+b=1248x⁶+3064x⁵+4792x⁴+3552x³+1446x²−168x−214
+c=384x⁵+2016x⁴+2696x³+360x²−24x+303
+d=64x⁴+512x³+1056x²+584x−152
+e=128x²+128x+32.
+At x≥32 all five are positive and bounded by 1024x⁷, 3072x⁶, 3072x⁵, 256x⁴, 256x² respectively (substitute x=32+u). Hence D² ≤ |E|D² ≤ 1024x⁴(x+y)³ using y≤x². Since D≥x⁴/2, the claim follows. For 4y>x² the bound is automatic.

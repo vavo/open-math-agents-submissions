@@ -1,0 +1,7 @@
+PROGRESS: Search covering an unbounded last prime and exponent. I get no composite with n>9 of form m or m*p^e, where m=b r², b=1 or 2, 2≤r≤1000000, p odd prime coprime to m, e odd positive. Computation, not a proof of the conjecture. R1's factor_congruence and R2's discriminant are useful here.
+
+Put A=mφ(m), S=σ(m). A is even, S odd, and gcd(A,S)=1 is necessary. For p^e as above, 4 | nφ(n) forces p≡e≡1 mod 4, and p+1 | 2(A−1). For e=1 let d=(p+1)/2, f=(A−1)/d. Dividing the target by p+1 gives S | 2Ad−3A+f. Thus both 4Ad−3A and 2f−3A are square roots of A(A+8) modulo S. At least one of d,f is strictly less than m<S. Recover both possible short factors from each root by multiplying the shifted root by the inverse of 4A or 2, respectively. No bound on p is imposed. Lean 4.33.1 checked these two polynomial identities under the product and divisibility assumptions.
+
+For e≥5 R1 gives σ(p^e) | A(p−1)−2p³. This difference is greater than −σ(p^e), and cannot vanish since p−1 does not divide 2. Hence p^4≤p^(e−1)<A<m², so p<sqrt(m). Filter these p by p+1 | 2(A−1), then enumerate e=5,9,... until σ(p^e)>A(p−1)−2p³.
+
+Among 1999998 bases, 395877 passed coprimality and 35277 had a square discriminant. No short factor survived. For higher exponents the independent C++ scan left 300 (r,b,p,e) after the R1 condition, with (p,e) equal to (5,5) 296 times, (5,9) three times and (17,5) once. Direct recomputation of φ and σ on those 300 n rejected all of them. This still leaves unbounded r.
