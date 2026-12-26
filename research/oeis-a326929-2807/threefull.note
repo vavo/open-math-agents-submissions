@@ -1,0 +1,17 @@
+PROGRESS: No odd solution with three distinct prime factors each of multiplicity one. Computer-assisted argument, not formalized. Write t=pqr, m=(p+1)(q+1)(r+1)/8, N=deg t. Use #3176699.
+
+First finite tree (three.py). The units of the primes multiply to at most 9, so apart from ones we have 3, 3·3, 5, 7, 9 or nothing. Separate the single-digit primes. At depth d adjoin one digit to each unfinished low prefix through position d (units are position 0), rejecting raw product coefficients above 9 or product of maximum digits above 9. Allow prime endings only on palindromes of valid parity (even length requires 11), not divisible by 3 except 3. As in #3176920 reverse m mod B=10^d (each individual half has one guard digit). The d+1 digits of t reversed give h. The required leading prefix of m must intersect Q·[h/B,(h+1)/(B−1)] after decimal scaling, Q=∏(1+1/p)/8 over completed corrections with the 8 used once. Each missing correction is ≤1+1/(10B). At least one factor entering each step is unfinished so deg m≥d. All branches die by depth 15 except the following subtree set aside at depth 7: p≡−3, q≡r≡1 mod 10^8, p leading 7, all unfinished.
+
+Let k≥8 be the first departure from these suffixes, B=10^k. Thus p has digits 7 then k−1 nines from the units end. Write W=B(1−m/10^N); m ends in 9, so its length is N (m/10^N close to 1). At d=k+i, i=0..3, M=10^i, take p=(a+1)B−3, q=1+bB, r=1 modulo 10MB. Indeed only one extra digit 1 in q,r combined is possible: it adds 7 at that position and 9 at every subsequent position in this block. Write H for the product digits at positions k through d in that order. P=1 if p has ended (only possible at k, by symmetry), else 0. Let J=10^j if q has ended at k+j, else 0.
+
+Put T=(10M−H)/8−PM/8−(M/J if J>0 else 0). Then T−1/2 < MW < T+1/1000. Indeed t/10^N=8−(10M−H−θ)/(MB) with 0≤θ<1. Multiply by the three corrections and divide by 8. An unfinished correction adds at most 1/(10MB) to its factor, the ended primes are 8B−3 or JB+1, and the total error of linearizing completed corrections and their products is <20M/B. Hence 0<W<2, so the suffix m=−1+B(a+1−b)/2 mod MB forces a+1−b even (otherwise the kth leading digit is 4). For L the i-digit reversal of (b−a−1)/2 modulo M, palindrome symmetry gives L<MW≤L+1. Enumerating these four positions (shift.py) leaves only a=23,b=100,H=3279,P=0,J=100.
+
+Thus q=100B+1. Its shift forces all p digits k+3 through 2k+1 zero, and no r digit there. At 2k+2 we have x=p_digit≤6 and r_digit=0 since q's shift contributes 3. Neither p nor r can end before 2k+4 (next degree odd).
+
+At position 2k+3 write digits y of p and z of r. Then y+7z≤7 (the q shift contributes 2), and r uses only digits 0,1. For V=B(W−0.83) the normalized factors (prime+1)/10^degree in 8m/10^N are
+8−6.8/B+(x/100+δ)/B², 1+0.02/B, 1+ε/B²
+with δ between 0 and 0.0081 (y≤7, remaining tail plus reciprocal), ε between 0 and 0.00122. Therefore
+0.0147−x/800 < V ≤ 0.017.
+But modulo 1000 B² we have
+m ≡ −1−38B+(600+50x+500(y−z))B².
+Hence V has its first three decimal places constrained by reversing the padded three digits of −600−50x−500(y−z) mod 1000: specifically, writing R for this reversal, R<1000V≤R+1 by the palindrome property. This follows by reversing the low 2k+3 digits of 10^N−1−m, which start with k zeros, then 83 from the 38B term, then k−2 zeros. For odd x, R≥50, impossible. For even x=0,2,4,6 the upper bounds for V are respectively 0.010, 0.009, 0.008, 0.007, all below the lower bound. This rules out the entire exceptional subtree.

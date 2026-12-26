@@ -21,3 +21,7 @@ Run python3 prefix.py 1000 10 to reproduce prefix10. See prefix.note for the pro
 ## Even case
 
 Run python3 twice.py 1000 17 for the final case t=2u, u odd composite. The proof and coverage are in twice.note. The outputs list first empty depths for each choice of repeated blocks and initial factor. Flag 1 has no exceptional leading digit, flag 3 has one nontrivial prime beginning in 3, and flag -3 includes the prime 3 itself. With no repeats, the first column is r=2. Otherwise it is r=0. There were no unresolved states in the tested range. Each coefficient is packed into 16 bits. Products of prior capped prefixes with new single factors have coefficients at most 18·4·4 before the next cap check. The repeated blocks have total digit sum at most 16.
+
+## Three distinct odd primes
+
+Run python3 three.py and python3 shift.py. The two small enumerations are part of the written proof in threefull.note. The first sets aside one subtree with seven consecutive nines. The second uses bounds uniform in the length of that run. The last inequality is handled on paper. This part does not concern odd factors with multiplicity greater than one.
