@@ -18,3 +18,7 @@ The first appearance of a prime q is at a product qr. Earlier terms are at most 
 Fix a bound M ≥ 100 and a pool P of primes in [B,M] with B ≥ 1. Suppose B^(K+1) > M^48. Draw an arrow from p to each other prime of P dividing the integer W from Entry.blockers. There are at most K such arrows per vertex. For every missed m ≤ M supported on exactly three primes from P, every vertex of that triple has an arrow to another vertex of the triple. So the triple admits an ordering x, y, z with arrows from x to y and from y to z. There are at most |P| K² such paths.
 
 In particular, if P consists of primes in [L,L²] and M=L^6, one can take K=288 for L≥3. This bounds the number of three-element supports with some omitted value at most M. As every squarefree triple product from P is at most M, at most 82944 |P| of those products can be missed. Prime exponents above the cutoff are outside the claim.
+
+## Permanent blocking
+
+Compile Sink.lean after Base.lean, then Uniform.lean. For every finite nonempty set S of primes, some p in S has the following property. For each other q in S, arbitrarily late consecutive pairs start with a multiple of p and avoid q at both positions. The positions can depend on q. Thus permanent blocking by a single other prime has no directed cycle. For a missed product with three distinct prime factors, at least one of those primes would need both alternatives as blockers at different times. Pairwise avoidance alone does not imply simultaneous avoidance.

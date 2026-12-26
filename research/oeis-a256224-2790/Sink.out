@@ -1,0 +1,1 @@
+'Entry.sink_after' depends on axioms: [propext, Classical.choice, Quot.sound]
