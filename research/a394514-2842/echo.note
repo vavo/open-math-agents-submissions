@@ -1,0 +1,7 @@
+DONE: Local Lean 4.33.1, Departure.echo and primeReturn, standard axioms. Two bounds for crossing gaps in A394514.
+
+1. Suppose q prime is followed by a new record jq, all terms through q are ≤h and jq>h+2j with j≥2. Write the block q,jq,Z,W. Then Z≤h+j. There exists d>1 dividing BOTH j and Z with jq−d ≤ W < jq. Indeed a rise from q to Z cannot skip the first multiple of j above h, which lies below jq. Every multiple of q below jq was already used by the record step, so gcd(jq,Z)>1 gives such a d. Now jq−d lies strictly above both h and Z and is available. In particular one cannot immediately return to ≤h on this strand.
+
+2. Take ANY term X>h with no earlier term in (h,X). Suppose we return to ≤h after 2n steps and all n intervening opposite-strand terms are ≤h. If h≤D² and X>h+nD, some opposite-strand term must be a prime >D. Proof: Otherwise each has a divisor 2≤d≤D. At a current high x>h+D the last multiple of d strictly below x lies in [x−d,x), and is still unused. So the high strand decreases by at most D, preserving the empty interval below the new high. Iterate. This also holds for composite X and when earlier terms exceed X.
+
+Numerical evidence only: 170 qualifying prime records with j<q in a 12M term calculation. Only two had Z<q (q=487,756683), so one cannot assume that all such records give a rise through j. Of 125 with gap >1000, all encountered a prime centre while following the high strand to its first exit from (h,jq]. 

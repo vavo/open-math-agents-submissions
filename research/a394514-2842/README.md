@@ -7,3 +7,5 @@ exits.cpp computes the first twelve million terms, using predecessor pointers fo
 The conjecture remains open. These are local Lean checks and experiments only.
 
 Next compile Run, Bridge and Space. The precise block restriction and the multiplicative spacing theorem are stated in chain.note and slope.note. The interval result holds without an omission assumption.
+
+Echo and Return each import Run. The two bounds in echo.note use only the three standard axioms. gaps.cpp and receiptF tabulate first exits from the record band on the strand containing the record. The G columns give the record index, q, j, gap, next term, drop after two steps, number of high steps followed, maximum drop, first prime centre step or zero, largest least prime factor among centres, final high-strand term and its preceding centre. Only records with q prime, q>j and gap>j are logged. Filter further to gap>2j for the first theorem. The arithmetic uses signed integers within the original limits. The sequence sample is finite.
