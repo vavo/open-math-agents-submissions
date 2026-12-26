@@ -15,3 +15,5 @@ The six-wide search adds an axis prefilter and sorts per-class lifts by weight. 
 The written reduction width.note yields a width condition in three coordinate directions. Width.lean checks the determinant degree step for an ordinary polynomial matrix over an integral domain after clearing negative powers. The conversion and the parity argument are on paper. intrinsic.cpp (job 7) enumerates all intrinsic widths through five without restricting gaps between sign classes. See intrinsic.note.
 
 For the product construction, products.py imports the audit and writes the 48 representatives to double. The same table is included as input inside multiply.cpp (job 8). See product.note for the finite restriction on the connecting element. This cannot exclude units that have no such factorization.
+
+See [Localization.md](Localization.md) for the written one-sided bound. It remains much too large for exhaustive search.
