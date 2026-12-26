@@ -1,0 +1,46 @@
+Sat Dec 26 03:52:24 UTC 2026
+1eb127723fb1ba0d94903d079b36359d52f50c01390b543e24721dc460507e28  ../solarrivals362373-1798257142.cpp
+term 1 1 P
+hit 1 at 1 by 0P pen 0 last 0 tries 0
+term 2 3 P
+term 3 2 I
+hit 2 at 3 by PI pen 1 last 3 tries 0
+term 4 6 P
+term 5 11 P
+term 6 4 I
+hit 4 at 6 by PI pen 6 last 11 tries 0
+term 7 11 P
+term 8 19 P
+term 9 10 S
+term 10 9 I
+term 11 12 I
+term 12 11 I
+term 13 24 P
+term 14 38 P
+term 15 23 S
+hit 5 at 25 by IS pen 15 last 30 tries 1
+hit 13 at 40 by PS pen 14 last 53 tries 1
+hit 16 at 46 by PS pen 17 last 62 tries 1
+hit 21 at 15743 by SS pen 31506 last 15764 tries 3
+N 16384 mex 44 missing 7528 peak 93238 I 4180 S 5379 P 6825 before-late I 0 S 1 P 0 sum-late 0
+N 32768 mex 44 missing 14986 peak 219836 I 8406 S 10713 P 13649 before-late I 0 S 1 P 0 sum-late 0
+N 65536 mex 44 missing 30217 peak 394995 I 16652 S 21546 P 27338 before-late I 0 S 1 P 0 sum-late 0
+N 131072 mex 44 missing 38666 peak 761678 I 33271 S 43232 P 54569 before-late I 2 S 2 P 0 sum-late 0
+hit 44 at 239140 by SS pen 478323 last 239184 tries 7
+N 262144 mex 71 missing 25727 peak 1498601 I 67016 S 86250 P 108878 before-late I 2 S 5 P 1 sum-late 0
+N 524288 mex 71 missing 23076 peak 6613979 I 133649 S 172769 P 217870 before-late I 4 S 13 P 9 sum-late 0
+N 1048576 mex 71 missing 22684 peak 7037813 I 265980 S 346245 P 436351 before-late I 12 S 26 P 23 sum-late 0
+hit 71 at 1094627 by IS pen 547349 last 1094698 tries 5
+hit 73 at 1790393 by IS pen 895233 last 1790466 tries 3
+N 2097152 mex 99 missing 22385 peak 14729532 I 530514 S 693911 P 872727 before-late I 23 S 44 P 34 sum-late 0
+N 4194304 mex 99 missing 22101 peak 45325161 I 1061903 S 1387652 P 1744749 before-late I 41 S 74 P 49 sum-late 0
+N 8388608 mex 99 missing 21806 peak 89603591 I 2125281 S 2775926 P 3487401 before-late I 85 S 152 P 120 sum-late 0
+hit 99 at 11189953 by SS pen 22380004 last 11190052 tries 27
+N 16777216 mex 148 missing 21483 peak 158582838 I 4246268 S 5555878 P 6975070 before-late I 161 S 282 P 235 sum-late 0
+hit 148 at 17887422 by IS pen 8943785 last 17887570 tries 7
+N 33554432 mex 154 missing 21263 peak 348167170 I 8491202 S 11113245 P 13949985 before-late I 217 S 391 P 290 sum-late 0
+hit 154 at 42651420 by SS pen 85302993 last 42651574 tries 16
+hit 218 at 48377550 by IS pen 72566431 last 48377768 tries 5
+N 67108864 mex 221 missing 21022 peak 645384386 I 16986387 S 22228387 P 27894090 before-late I 282 S 501 P 356 sum-late 0
+EXIT 0
+Sat Dec 26 03:52:27 UTC 2026
