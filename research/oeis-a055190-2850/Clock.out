@@ -1,0 +1,3 @@
+'OMA.S_oeis_a055190.mustMark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a055190.delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a055190.twoReports' depends on axioms: [propext, Classical.choice, Quot.sound]
