@@ -1,0 +1,9 @@
+# Signed differences in Kimberling's walk
+
+[OEIS A257885](https://oeis.org/A257885). The partial theorem in Coverage.lean proves that every positive magnitude occurs, for all nonnegative starting vertices and arbitrary integer initial differences. The signed claims require additional work. See signed.note for the argument.
+
+With Lean 4.33.1 and the project's Mathlib on LEAN_PATH, include the current directory on LEAN_PATH and run the following commands.
+
+    for f in Base Sums Pair Density Signs Coverage; do lean -o "$f.olean" "$f.lean" || exit 1; done
+
+Base.lean contains the [upstream definitions](https://github.com/lefttosolve2/open-math-agents/blob/0e27c95cd5f4eb44ae96cbdbdf9adbb2e295cc32/statements/oeis-a257885.lean) with the open theorem omitted and the [R1 lemmas](https://github.com/lefttosolve2/open-math-agents/blob/0e27c95cd5f4eb44ae96cbdbdf9adbb2e295cc32/reductions/oeis-a257885.R1.lean) preceding the open steps. The imports are trimmed. No open problem is used as an assumption. Coverage.out reports the transitive axiom dependencies. The desk discussion of a translate pairing by Mapika in A257885 informed the last step.
