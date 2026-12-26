@@ -1,0 +1,6 @@
+PROGRESS: A moving threshold inequality for any row and any height. Local Lean 4.33.1 on the exact IsSumArray definition with reduced imports, standard axioms only. It applies also to the inversion demand in earlier rows, one height at a time.
+
+Use S as in the statement (border 1). Fix row n>0 and height w. For a positive color i<n take any set E of target columns with chosen donors f(k)<k satisfying w+S_i(f(k))=S_i(k)+S_n(f(k)), S_n(f(k))>w. Choose any nondecreasing integer threshold b>=0 such that S_i(k)>=b(k) on E. Write A=f(E), H(x)=S_i(x)-b(x). Then
+ |E|(|E|+1)/2 + sum_{k in E} (b(k)-b(f(k))) + sum_{k in E minus A} H(k)
+ <= sum_{j in A minus E} H(j).
+Indeed f is injective by row i. The height drops S_n(f(k))-w are distinct positive integers by row n. Telescoping H over edges proves the claim. This works for arbitrary cutoffs and arbitrary subsets, so a long chain has a quadratic cost even when the endpoints are selected adaptively. In particular a chain of length L starting at j has L(L+1)/2 < S_i(j). In a prefix ending at T, e hits above threshold in color i require at least e(e+1)/(2iT) starts by S_i(j)<=1+ij (use threshold >=1). Starts can receive another color. This last freedom is the gap.
