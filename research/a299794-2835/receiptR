@@ -1,0 +1,40 @@
+Sat Dec 26 18:12:35 UTC 2026
+41ac310e50912ec3c8346b68beb10ec1a66d10fb28b5e53ec467c791a0cc2db3  ../solthin299794-1798308753.cpp
+costs 108
+through 450000000 deep 25 coarseMin 44 at 443471631 misses 0 latest 0 elapsed 3.5
+through 500000000 deep 27 coarseMin 45 at 450735179 misses 0 latest 0 elapsed 7.0
+through 550000000 deep 31 coarseMin 45 at 526667343 misses 0 latest 0 elapsed 10.6
+through 600000000 deep 17 coarseMin 45 at 551607351 misses 0 latest 0 elapsed 14.6
+through 650000000 deep 30 coarseMin 45 at 605617515 misses 0 latest 0 elapsed 19.6
+through 700000000 deep 20 coarseMin 43 at 661807019 misses 0 latest 0 elapsed 23.7
+through 750000000 deep 30 coarseMin 44 at 717051747 misses 0 latest 0 elapsed 28.7
+through 800000000 deep 33 coarseMin 43 at 772120287 misses 0 latest 0 elapsed 34.1
+through 850000000 deep 24 coarseMin 43 at 818744011 misses 0 latest 0 elapsed 38.9
+through 900000000 deep 32 coarseMin 44 at 850694531 misses 0 latest 0 elapsed 43.9
+through 950000000 deep 21 coarseMin 44 at 932118431 misses 0 latest 0 elapsed 47.8
+through 1000000000 deep 28 coarseMin 45 at 950101951 misses 0 latest 0 elapsed 53.1
+through 1050000000 deep 32 coarseMin 43 at 1034752395 misses 0 latest 0 elapsed 58.3
+through 1100000000 deep 24 coarseMin 44 at 1058892683 misses 0 latest 0 elapsed 64.6
+through 1150000000 deep 6 coarseMin 44 at 1137490363 misses 0 latest 0 elapsed 68.1
+through 1200000000 deep 8 coarseMin 44 at 1153395767 misses 0 latest 0 elapsed 71.6
+through 1250000000 deep 12 coarseMin 44 at 1212186351 misses 0 latest 0 elapsed 76.1
+through 1300000000 deep 7 coarseMin 43 at 1285302003 misses 0 latest 0 elapsed 80.1
+through 1350000000 deep 11 coarseMin 44 at 1309920191 misses 0 latest 0 elapsed 84.9
+through 1400000000 deep 15 coarseMin 44 at 1357516439 misses 0 latest 0 elapsed 90.0
+through 1450000000 deep 16 coarseMin 44 at 1401213515 misses 0 latest 0 elapsed 95.4
+through 1500000000 deep 11 coarseMin 44 at 1457047335 misses 0 latest 0 elapsed 99.5
+through 1550000000 deep 13 coarseMin 45 at 1508597735 misses 0 latest 0 elapsed 105.1
+through 1600000000 deep 14 coarseMin 45 at 1566851119 misses 0 latest 0 elapsed 110.4
+through 1650000000 deep 12 coarseMin 44 at 1631446811 misses 0 latest 0 elapsed 114.4
+through 1700000000 deep 16 coarseMin 44 at 1695432579 misses 0 latest 0 elapsed 120.1
+through 1750000000 deep 12 coarseMin 44 at 1742378587 misses 0 latest 0 elapsed 125.4
+through 1800000000 deep 13 coarseMin 45 at 1770494739 misses 0 latest 0 elapsed 132.0
+through 1850000000 deep 10 coarseMin 44 at 1846482931 misses 0 latest 0 elapsed 137.8
+through 1900000000 deep 18 coarseMin 44 at 1868394215 misses 0 latest 0 elapsed 143.6
+through 1950000000 deep 11 coarseMin 43 at 1926132223 misses 0 latest 0 elapsed 149.7
+through 2000000000 deep 11 coarseMin 45 at 1950758839 misses 0 latest 0 elapsed 154.4
+through 2050000000 deep 15 coarseMin 45 at 2011842215 misses 0 latest 0 elapsed 159.3
+through 2100000000 deep 18 coarseMin 44 at 2052726271 misses 0 latest 0 elapsed 166.7
+through 2147483647 deep 10 coarseMin 45 at 2101181783 misses 0 latest 0 elapsed 173.2
+EXIT 0
+Sat Dec 26 18:15:29 UTC 2026
