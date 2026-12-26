@@ -1,0 +1,16 @@
+Sat Dec 26 18:26:25 UTC 2026
+5f9a74e1071fd691eb00141bc81a521dd96c940f4a6a6e57d61731bd884f669e  ../solorbit261725-1798309583.cpp
+cycle 10 0 length 2 min omitted 10
+N 10 proper 8 included 0 min 10 union 10 cycles 1 min 10
+cycle 100 90 length 2 min omitted 100
+N 100 proper 28 included 7 min 3 union 3 cycles 1 min 100
+cycle 1000 990 length 4 min omitted 788
+N 1000 proper 960 included 409 min 409 union 309 cycles 1 min 788
+cycle 10000 2990 length 6 min omitted 2959
+cycle 10000 2970 length 2 min omitted 2889
+N 10000 proper 10000 included 1638 min 939 union 939 cycles 2 min 2889
+cycle 100000 35959 length 4 min omitted 9975
+cycle 100000 13991 length 16 min omitted 19978
+N 100000 proper 100000 included 13793 min 5959 union 4898 cycles 2 min 9975
+EXIT 0
+Sat Dec 26 18:26:35 UTC 2026

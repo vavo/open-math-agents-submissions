@@ -1,0 +1,3 @@
+'DecimalWalk.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalWalk.forcedPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalWalk.afterDrop' depends on axioms: [propext, Classical.choice, Quot.sound]

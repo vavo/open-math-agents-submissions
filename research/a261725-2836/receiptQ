@@ -1,0 +1,54 @@
+Sat Dec 26 18:28:32 UTC 2026
+c099bdbb675dc63237a88f07291382a0ed96f730e01865ef0c6b60ac242db40c  ../solstack261725-1798309710.cpp
+B 10 levels 1 gap 2 start 1 incomplete 8 trap 0
+B 10 levels 2 gap 10 start 0 incomplete 0 trap 1
+B 10 levels 3 gap 10 start 0 incomplete 0 trap 0
+B 10 levels 4 gap 10 start 0 incomplete 0 trap 0
+B 10 levels 5 gap 10 start 0 incomplete 0 trap 0
+B 10 levels 6 gap 10 start 0 incomplete 0 trap 0
+B 10 levels 7 gap 10 start 0 incomplete 0 trap 0
+B 10 levels 8 gap 10 start 0 incomplete 0 trap 0
+B 10 levels 9 gap 10 start 0 incomplete 0 trap 0
+B 10 levels 10 gap 10 start 0 incomplete 0 trap 0
+B 100 levels 1 gap 2 start 91 incomplete 28 trap 0
+B 100 levels 2 gap 3 start 92 incomplete 7 trap 1
+B 100 levels 3 gap 4 start 93 incomplete 6 trap 0
+B 100 levels 4 gap 5 start 94 incomplete 5 trap 0
+B 100 levels 5 gap 6 start 95 incomplete 4 trap 0
+B 100 levels 6 gap 7 start 96 incomplete 3 trap 0
+B 100 levels 7 gap 8 start 97 incomplete 2 trap 0
+B 100 levels 8 gap 9 start 98 incomplete 1 trap 0
+B 100 levels 9 gap 100 start 0 incomplete 0 trap 0
+B 100 levels 10 gap 100 start 0 incomplete 0 trap 0
+B 1000 levels 1 gap 109 start 579 incomplete 960 trap 0
+B 1000 levels 2 gap 397 start 178 incomplete 896 trap 4
+B 1000 levels 3 gap 506 start 128 incomplete 568 trap 40
+B 1000 levels 4 gap 799 start 554 incomplete 232 trap 111
+B 1000 levels 5 gap 799 start 554 incomplete 140 trap 89
+B 1000 levels 6 gap 799 start 554 incomplete 115 trap 16
+B 1000 levels 7 gap 799 start 554 incomplete 115 trap 5
+B 1000 levels 8 gap 799 start 554 incomplete 115 trap 0
+B 1000 levels 9 gap 799 start 554 incomplete 115 trap 0
+B 1000 levels 10 gap 799 start 554 incomplete 115 trap 0
+B 10000 levels 1 gap 609 start 1971 incomplete 10000 trap 0
+B 10000 levels 2 gap 939 start 2993 incomplete 10000 trap 1
+B 10000 levels 3 gap 1969 start 5689 incomplete 10000 trap 400
+B 10000 levels 4 gap 2969 start 2954 incomplete 9989 trap 1077
+B 10000 levels 5 gap 2969 start 2954 incomplete 9830 trap 2499
+B 10000 levels 6 gap 2969 start 2954 incomplete 9423 trap 3270
+B 10000 levels 7 gap 2969 start 2954 incomplete 9059 trap 1902
+B 10000 levels 8 gap 2969 start 2954 incomplete 8946 trap 490
+B 10000 levels 9 gap 2969 start 2954 incomplete 8932 trap 44
+B 10000 levels 10 gap 2969 start 2954 incomplete 8932 trap 0
+B 100000 levels 1 gap 1997 start 10414 incomplete 100000 trap 0
+B 100000 levels 2 gap 5959 start 7317 incomplete 100000 trap 0
+B 100000 levels 3 gap 8959 start 13944 incomplete 100000 trap 4941
+B 100000 levels 4 gap 9945 start 27098 incomplete 100000 trap 17947
+B 100000 levels 5 gap 9945 start 27098 incomplete 100000 trap 30800
+B 100000 levels 6 gap 9945 start 27098 incomplete 100000 trap 28839
+B 100000 levels 7 gap 9945 start 27098 incomplete 100000 trap 14000
+B 100000 levels 8 gap 9945 start 27098 incomplete 99999 trap 3155
+B 100000 levels 9 gap 9945 start 27098 incomplete 99999 trap 307
+B 100000 levels 10 gap 9945 start 27098 incomplete 99999 trap 10
+EXIT 0
+Sat Dec 26 18:29:35 UTC 2026
