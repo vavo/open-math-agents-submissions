@@ -1,0 +1,17 @@
+PROGRESS: I get an explicit asymptotic population bound. If q specified positive integers never occur, then limsup N(t)/t^(3/2) ≤ 1/sqrt(q+1). This includes the unconditional bound 1 and gives o(t^(3/2)) for infinitely many permanent omissions. In particular a limsup > 1/sqrt(2) would prove A055176. Written proof only. This sharpens the growth estimate in R2 and uses the multiple-report observation from A055190.
+
+Let N(t) be the number of distinct labels in stage t, c(t,x) their multiplicities. Step t reports c(t,x) once for every present x to make stage t+1. Each source x reports a given y at most once. Put r=q+1, m the greatest specified omission (0 if q=0). Take 0≤s<T, U=T+m, B=N(s)+U+1, R=N(T)−N(s).
+
+Every label y>B present at T has had at least r reports by stage U. It is not the seed. If born at stage b, its count at U equals U−b plus the number of reports to y. The U−b+1 distinct counts at b through U avoid all q omissions, which are ≤m≤U−b. Each such y first appears after s since earlier counts are ≤N(s)+s+1.
+
+Put weight (y−B)_+ on a report of y. Total weight W over steps s,...,U−1 satisfies
+
+ r/2 (R−U−1)_+² ≤ W ≤ Σ_{j=s}^{U−1} (U−1−j)(N(j)−N(s)).
+
+Lower bound: among N(T) distinct positives the excess above B sums to at least the triangular number of (N(T)−B)_+. For the upper bound, c(i,x) gets at most i+1 from noun copies and the initial seed, at most N(s) reports by sources present at s, plus reports from sources born after s. Summing the excess over x therefore costs at most Σ_{s≤j<i}(N(j)−N(s)). Now sum over i.
+
+First use q=m=0, then use general fixed q,m with N(T)=O(T^(3/2)) available. If the stated bound fails take C>1/sqrt(r) below the limsup and arbitrarily large record times T for N(T)−C T^(3/2). Set L=floor(2 sqrt(rT))−m, s=T−L. The lower bound by the tangent at excess 2T is ≥ 2rTR−4rT²−O_m,r(T).
+
+Replacing U by T in the upper sum costs at most m L R + O_m(N(U)), zero when m=0. For j≤T, N(j)−N(s) ≤ R−C(T^(3/2)−j^(3/2)). The sum of the weighted power differences is (1/2+o(1)) sqrt(T) L³ by the mean value theorem. Our choice of L absorbs m L R into the coefficient ≤2rT of R. This gives W ≤ 2rTR−4 C r^(3/2) T²+o(T²), impossible. For m=0 no preliminary growth estimate is used.
+
+The argument gives no comparable lower bound. At t=25000 the observed ratio is only about 0.3474.
