@@ -7,3 +7,5 @@ Compile Base, Banded, Interrupt, Clean in that order with Lean 4.33.1, Mathlib a
 The checked local results are the alignment of each remaining small hole with an earlier offset, a lower cost for interrupting a record before the next large step, and strict offset decrease plus record growth on a clean transition. They assume the earlier rows' triangular description above the indicated height. Each prints its axioms. The propagation across rows, numerical cutoff and counting of runs are on paper. Use the safe bound y <= t+1+r(1+sqrt(2y)) for general intervals in record.note, since b hits force only b-1 gaps. No official checker verdict.
 
 A test for each row separately does not imply simultaneous avoidance up to the stated cutoffs. That implication would require a separate proof.
+
+Rank.lean and Diagonal.lean compile after Banded. They prove the free-site rank, clearance, diagonal and doubling estimates of desk note 3183979. The bound of 5L exceptional rows in a dyadic interval is on paper. This argument needs no assumption about how any earlier row ends.

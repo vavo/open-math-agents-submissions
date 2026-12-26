@@ -1,0 +1,9 @@
+PROGRESS: Unconditional sparsity of early choices of the proposed missing value. Zero-based indices, S(r,k) the sum of k entries, f_r the start and T_k=k(k+1)/2. Local Lean 4.33.1 verifies cost, gap, sweep, diagonal and double under exact greedy, standard axioms. In particular
+ S(r,k)<f_(r+k)
+and if k>0 and a(r,k)>=f_r−1 then f_(r+k+1)>=2 f_r.
+
+Let F(r,X) count free sites in [1,X] before row r. The first k entries reach a site of rank <=T_k, since each free site strictly skipped by an entry was excluded by a previously used label. Conversely if F(r,X)<=T_k then F(r+1,X)<=T_(k−1) for k>=1. Indeed enlarge X if needed to Y=max(X,S(r,k)). Still F(r,Y)<=T_k and at least k of those points are consumed. Iteration proves F(r,X)<=T_k implies X<f_(r+k), giving both results.
+
+Consequence on paper: for 1<=L<=N, among N<=r<2N there are at most 5L rows taking ANY value >=f_r−1 at a position 1<=k<L. Greedily take the first such r, discard its interval [r,r+L), repeat. Six disjoint intervals would force f_(3N)>=64 f_N by monotonicity and doubling. But f_N>T_N by sweep from row 0, and f_(3N)<=1+3N(6N+1) by the first-step counting bound. This gives density zero for failures at sublinear indices. The issue is now individual jumps of the starts and indices at least linear in r. This does not assert absence of sparse failures.
+
+Also verified locally the local ingredients of #3183808-3183809, aligned, interruptions and clean. In the interval count there use the safe bound 1+sqrt(2y) hits per earlier row (b hits span b-1 gaps).
