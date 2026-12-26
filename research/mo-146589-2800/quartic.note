@@ -1,0 +1,9 @@
+PROGRESS: For n=p²q with p,q distinct primes, q≥1000, I obtain p⁸ < 81q⁷ on paper. This excludes the whole q≤p side for large primes and a growing segment above p. The auxiliary-polynomial search on the pod reduced to a quartic in one integer.
+
+Set S=p²+p+1, C=p³−3p+3, B=p⁴−p³−1. If nφ(n)−2=k S(q+1), then
+t = [3q(q−1)+2p+4]/S = C q(q−1) − (p+2)k(q+1)
+is a positive integer. Thus t≡2C modulo q+1, and q+1 divides 2B. For F(t)=t⁴−20t³+180t²−960t+1712,
+F(2C) = 2B(296−288p−648p²+232p³+368p⁴−72p⁵−88p⁶+8p⁷+8p⁸).
+Therefore q+1 divides F(t), including when gcd(S,q+1)=7. No cancellation of S is needed.
+
+At t=1,...,9 the values are 913,368,−7,−272,−463,−592,−647,−592,−367. Hence t≥10, where 0<F(t)<t⁴ by expanding at 10. From the defining identity t p²≤3q². Then q p⁸ < t⁴p⁸ ≤81q⁸. Large q remains open.
