@@ -1,0 +1,3 @@
+'Slopes.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slopes.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slopes.ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
