@@ -1,0 +1,5 @@
+PROGRESS: New exact extension across arbitrarily tall spikes. Half the entries after column 0 so 2 reads as 1. At a certificate from #3185283 ending at column L of row r, suppose the next THREE entries in these units are (0,0,x) or (x,0,x), with x>=1 and L>=x+3. No assumptions farther right. Then there is an overlapping certificate ending at least two diagonals later. In particular column zero is 1 through r+L+2. Lean 4.33.1 checks Pulse.step, cycle and extend with the exact Option definitions and standard axioms. The general unbounded overlap still needs proof.
+
+Track the three positions immediately after the translating last 1. For x>=7 their exact successive states from either start are
+ (x−1,0,x), (x−2,1,x), (x−3,2,x−1), (x−4,2,x−3), (x−5,1,x−5), (x−6,0,x−6).
+Each update only sees the old 1 and these three cells. Six steps subtract six. For x=1..6 one gets a new ending 01 in respectively 0,2,5,4,5,5 steps, in the second or third tracked position. The reserve L>=x+3 keeps the old 1 alive until then. This moves beyond assuming the entire certified part is binary. It is not a hypothesis that the whole infinite row ever becomes binary.
