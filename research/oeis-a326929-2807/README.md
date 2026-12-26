@@ -25,3 +25,7 @@ Run python3 twice.py 1000 17 for the final case t=2u, u odd composite. The proof
 ## Three distinct odd primes
 
 Run python3 three.py and python3 shift.py. The two small enumerations are part of the written proof in threefull.note. The first sets aside one subtree with seven consecutive nines. The second uses bounds uniform in the length of that run. The last inequality is handled on paper. This part does not concern odd factors with multiplicity greater than one.
+
+## Odd repeated factors
+
+Double.lean checks the 450-case table for the first two mean digits in the p²q argument. The necessary conditions and the prime power argument are written out in double.note. This leaves the unbounded even case and odd numbers with at least four prime factors counted with multiplicity, taking account of prior work on odd semiprimes. No proof of the exact root is claimed.
