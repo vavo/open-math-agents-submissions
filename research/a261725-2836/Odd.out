@@ -1,0 +1,2 @@
+'DecimalWalk.oddExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecimalWalk.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
