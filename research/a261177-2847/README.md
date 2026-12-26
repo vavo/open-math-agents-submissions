@@ -1,0 +1,17 @@
+# Delacorte numbers, A261177
+
+Using the grids by contest participants in [@Abomination81's R1](https://github.com/lefttosolve2/open-math-agents/blob/0927eadee18245a971a14cd75e56391d770b1744/reductions/oeis-a261177.R1.lean), no subset of the cell pairs reflected across any single straight line gives a strict improvement, for any side 6 through 13. This is a computational restriction only. It does not settle the full question.
+
+Place the linked file here as oeis-a261177.R1.lean. Run python3 grids.py to reproduce the reference scores. Run python3 axes.py for the complete reflection check. The output records n, a, b, c, number of pairs, number with a nonzero divisor coefficient, initial slack, search nodes and status. Every line of the form ax+by=c arose as a perpendicular bisector of an unordered cell pair. There are 20184 distinct axes across the eight sides. The sum of pair counts is 43764, exactly the sum of binomial(n²,2). All axes returned exact, none reached the node limit. Total 18605 search nodes, maximum 527 on an axis.
+
+## Exact subset bound
+
+On one axis let y=ax+by−c denote the signed normal coordinate of a cell (using x,y on the right to mean grid coordinates). Each flip negates that coordinate and leaves the parallel component unchanged. Multiply the normal contribution by a²+b². For each divisor d the contribution weighted by φ(d) is m times the sum of squares of its labels' normal coordinates minus the squared sum V², with m=floor(n²/d). This follows by expanding pair distances and gcd as a divisor sum. The first part is invariant. Divisor 1 contributes a constant and singletons contribute zero.
+
+A pair flip decreases V by 2t where t is its positive-side coordinate times the difference of the two divisibility indicators. Put h=(a+b)(n−1)/2−c. Minimize the weighted sum of squares of V−mh after the flips plus the individual linear costs −4φ(d)mht per flip, up to constants. This restores a sharp relaxation even when the axis misses the center.
+
+At each node minimize each square separately over the exact set of attainable residual sums, and each unassigned linear cost separately. The sum is a lower bound. Precompute remaining subset sums backwards. At a branch the old minimum of each term is exactly the smaller of the two child minima, so deduct just the differences from the slack. Zero slack rules out strict improvement. No symmetry pruning is needed.
+
+## GPU search
+
+inputJ.cu is the self-contained CUDA permutation search using the same two largest conjectural grids. Each block applies randomized swaps, including near-reflections, with a short exclusion period on moved labels. Its score changes use integer first moments of gcd minus one. Any advertised improvement has to pass a second, full pair-sum calculation. The search is heuristic.
