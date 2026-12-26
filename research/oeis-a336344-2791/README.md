@@ -1,0 +1,7 @@
+# A336344, even numerator case
+
+Partial work on the first conjecture in [OEIS A336344](https://oeis.org/A336344). The exact Euclidean definition in Core.lean is by @JeremyDevs from [the statement](https://github.com/lefttosolve2/open-math-agents/blob/803904daf0eec5d2cca01dcb7597022c37ea40ef/statements/oeis-a336344.lean). Run Lean 4.33.1 with the pinned Mathlib in the order Core, Parity, Band, Inverse. Local axiom reports accompany each result.
+
+For n=2m with m>1 and m congruent to 1 modulo 4t³, even t≥2, neither m+t nor m−t doubles the length. Use Half.shift with 2r equal to the signed shift. Neither modular inverse k works either. Indeed k(±t)=1+a m for odd a, with |a|≤2t−1, so (2|a|+1)t²<m and Half.reciprocal applies. Choosing t=2^s gives a simultaneous obstruction for every binary shift through s and its inverse. This excludes one method for proving the conjecture.
+
+The exploratory programs use C++17. The first checks binary shifts on a finite range and representative values. The second uses the affine period of @Cameron-Lyons in the merged R3 reduction. For the nine offsets r listed on the project desk, set n=121794+186624r+186624000j. Each lift b tests j modulo b, listing survivors without affine witnesses in the tested family. The test applies beyond the start threshold of each formula. Unchecked starts and all surviving classes remain open. These searches supply no counterexample.
