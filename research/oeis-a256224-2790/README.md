@@ -7,3 +7,9 @@ Base.lean contains the recurrence, basic facts and the earlier omission lemmas. 
 For an omitted m and a pair x,y of successive entries coprime to m, choose a prime p dividing x. Before the next entry z, every smaller integer b p^e with e positive, m dividing b and b dividing a power of m must already have occurred. At each such hit, the two preceding terms and the next term are coprime to m. The term two back is a multiple of p. Distinct p give disjoint demands because the only prime outside m is p.
 
 Run Counts.py with the [OEIS b-file](https://oeis.org/A256224/b256224.txt) saved as bfile. The output gives the index of the actual hit, the first index where each necessary bound fails (zero if none), then final aggregate demand and capacity. The observed table is numerical evidence only. The inequality need not detect a hit even when one is present.
+
+## Simultaneous bound
+
+For every M ≥ 100 and prime p ≤ M, there is one positive integer W ≤ M^48 such that every omitted positive m ≤ M divisible by p shares some prime *other than p* with W. Entry.blockers proves this without assuming a bound on when p appears. Compile Birth, Gate, Window, Lift, Bound and Blocker after Stream. The outputs record the axioms for the main implications.
+
+The first appearance of a prime q is at a product qr. Earlier terms are at most q². Among enough fresh primes q there is a birth whose previous two terms are both coprime to p, unless an earlier pair already gives the desired large output. For such a birth, the eligible smaller products r p t give many different earlier multiples of p by varying a small prime t. Their distinct two-step successors cannot all be small. This gives a consecutive pair x, y with p dividing x, both x and y at most M^24, and next value greater than M. Take W = xy.
