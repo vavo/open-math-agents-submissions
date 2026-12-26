@@ -10,3 +10,9 @@ The experiment checks whether the stable matching on the current vertex and all 
 * pairs.py and residual.py rebuild small examples independently, including failures of nesting for the initial pairs.
 
 These are finite checks. Even if the matching pattern always holds, it still needs a separate argument excluding premature arrival at an isolated 1.
+
+## A single deletion
+
+Compile OneHole then Layers after Chamber. The theorem in hole.note is proved in Lean under the explicit ShortPrimes hypothesis. [Nagura, 1952](https://www.jstage.jst.go.jp/article/pjab1945/28/4/28_4_177/_article/-char/en) supplies this input on paper. Neither the prime interval theorem nor the entire row conjecture is proved in these files.
+
+The C++ bitset search halves.cpp uses floor and ceil.cpp uses ceiling. Bits 1 through floor(n/2) or ceil(n/2) and bit n are set. Every intermediate subset with equal counts of the two parities or one extra odd is tested. The matching removes every remaining pair on each decreasing odd prime diagonal. The first run gives a defect at n=11. The second covers 310,235,037 subsets through n=59. Both receipts include their source hashes. The stronger condition fails on actual suffixes, as recorded in hole.note.
