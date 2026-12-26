@@ -1,0 +1,37 @@
+Sat Dec 26 12:44:38 UTC 2026
+ff2e033c7d132f6a2908be4d976531e8479f89a39eb83999273cfd7829a8c81e  ../solcert1022617-1798289076.cpp
+last prime 1499999957, entries 74726526
+initial 10000 covers 2128
+initial 100000 covers 16997
+initial 1000000 covers 40925
+initial 10000000 covers 40925
+r 1 n 74726526 binary 2 runs 1 L 1 cert 2
+r 2 n 72507378 binary 8 runs 3 L 6 cert 8
+r 3 n 64955631 binary 7 runs 4 L 7 cert 10
+r 4 n 64955629 binary 13 runs 5 L 12 cert 16
+r 5 n 64955628 binary 21 runs 8 L 19 cert 24
+r 6 n 64955626 binary 20 runs 8 L 20 cert 26
+r 7 n 64955625 binary 50 runs 20 L 49 cert 56
+r 9 n 64955622 binary 169 runs 56 L 167 cert 176
+r 10 n 64955621 binary 168 runs 56 L 168 cert 178
+r 12 n 37776850 binary 168 runs 57 L 168 cert 180
+r 13 n 37776849 binary 721 runs 240 L 721 cert 734
+r 14 n 37776848 binary 1640 runs 560 L 1640 cert 1654
+r 15 n 29576542 binary 2113 runs 715 L 2113 cert 2128
+r 16 n 29576541 binary 2480 runs 837 L 2479 cert 2495
+r 18 n 23145440 binary 4121 runs 1389 L 4121 cert 4139
+r 19 n 23145439 binary 14596 runs 4907 L 14596 cert 14615
+r 20 n 2850084 binary 16974 runs 5724 L 16974 cert 16994
+r 21 n 2850083 binary 22737 runs 7671 L 22736 cert 22757
+r 22 n 2850082 binary 33570 runs 11267 L 33568 cert 33590
+r 24 n 2797196 binary 33568 runs 11267 L 33568 cert 33592
+r 25 n 2797195 binary 40900 runs 13735 L 40898 cert 40923
+r 28 n 2797192 binary 228353 runs 76494 L 228348 cert 228376
+r 29 n 2797191 binary 228352 runs 76495 L 228349 cert 228378
+r 31 n 2797183 binary 228350 runs 76495 L 228349 cert 228380
+r 33 n 2479025 binary 969612 runs 324953 L 969611 cert 969644
+r 35 n 2479023 binary 2479019 runs 829954 L 2479018 cert 2479053
+r 37 n 2479021 binary 2479021 runs 829955 L 2479021 cert 2479058
+initial 74726526 covers 2479058
+EXIT 0
+Sat Dec 26 12:44:48 UTC 2026

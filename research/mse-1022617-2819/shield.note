@@ -1,0 +1,5 @@
+PROGRESS: Lean 4.33.1 checks Safe.shift, horizon and cover under the exact Option definitions, standard axioms. No hypothesis on right tails, cofinite support or unbounded prime tuples. In row r suppose entry 0 is 1 and entries 1 through L are all present and in {0,2}. If the last is 2 and either L=1 or the penultimate is 0, then entry 0 is 1 through row r+L inclusive. This uses only one final 02, even if there are no other 2s in the prefix.
+
+Indeed for L>1, column L−1 becomes 2. Any earlier positive column holding 0 copies its next neighbour, one holding 2 finds a later 2 no farther than L and becomes 0. In particular if L>2, column L−2 becomes 0 in either case. Thus the same certificate shrinks by exactly one, and column 0 takes 2−1. This works for infinite rows with arbitrary missing terms past L.
+
+Consequently a strictly increasing sequence of such certificates beginning at r=1, with each next start at most r+L+1, suffices for the exact target. If one uses overlapping starts at most r+L, only the very first 1 needs to be checked. Looking for growth of the right endpoint that can be proved from prime-gap structure.
