@@ -1,0 +1,2 @@
+'Ledger.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ledger.small' depends on axioms: [propext, Classical.choice, Quot.sound]

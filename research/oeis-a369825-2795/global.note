@@ -1,0 +1,9 @@
+PROGRESS: The number of possible exceptions among the first N indices is at most exp((e+o(1))√log N), improving the N^(1/2+o(1)) in #2708093. Written argument, no full proof of (i).
+
+Count even the larger set of indices i≥3 with a(i)≥R, where R is the product radical just BEFORE i. For a violation at n the term at i=n−2 is a multiple of the radical through n−1, hence ≥R (seed exceptions checked separately). Put d=rad(a(i−2)). Its selector is exactly R/d. By @Ho2ru's #2707535 with α=1, log d ≤ (e+o(1))√log q, q the next unintroduced prime before i. Each q is O(N log N) by the ordered entrances and PNT. Thus for every fixed c>e and N large, d≤D=exp(c√log N), absorbing the finite initial stages. 
+
+The key is to charge to the actual lag label a(i−2), not the current (R,d) or (d,m) within a stage. These labels are globally distinct even between stages. Each is at most d q since its own selector divides its radical and its multiplier is at most q by availability. Hence all charged labels have radical ≤D and size ≤X=N².
+
+Write z=√log N, σ=1/(z√log z). Their number is at most
+  D X^σ ∏_{p≤D}(1+1/(p(p^σ−1)))
+by weighting each x by (D/rad x)(X/x)^σ and summing prime powers. Here σ log X=o(z). For p≤z/log z the log product costs O(π(z/log z) log z)=o(z). For p>z/log z it costs at most σ^(−1) Σ 1/(p log p)=O(σ^(−1)/log z)=o(z) by partial summation and π(t)≪t/log t. Thus log count ≤(c+o(1))z, as claimed. It still permits a single late direct step with an old prime factor.
