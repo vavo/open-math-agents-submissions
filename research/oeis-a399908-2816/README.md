@@ -9,3 +9,5 @@ The checked local results are the alignment of each remaining small hole with an
 A test for each row separately does not imply simultaneous avoidance up to the stated cutoffs. That implication would require a separate proof.
 
 Rank.lean and Diagonal.lean compile after Banded. They prove the free-site rank, clearance, diagonal and doubling estimates of desk note 3183979. The bound of 5L exceptional rows in a dyadic interval is on paper. This argument needs no assumption about how any earlier row ends.
+
+Middle, Range, Window in that order follow Diagonal. They prove the unconditional bounds in note 3184477 under exact greedy. The conditional asymptotic interpretation is on paper. The estimates leave a gap for near-linear indices, near the predicted omission and after it. No full proof.

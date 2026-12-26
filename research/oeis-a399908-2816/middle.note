@@ -1,0 +1,8 @@
+PROGRESS: An unconditional middle bound via the budget of earlier prefix sums. For any greedy rows, y=a(r,k), k>=r, k>0, the following are checked locally with Lean 4.33.1 under standard axioms:
+ y <= k+1+T_r+r b whenever y<=k b
+ (k−r)y <= k(k+1+T_r+r).
+Thus y<h=f_r−1 whenever r h < k d and k+1+T_r+r+d <= h for some natural d. In particular if h exceeds T_r by a fixed positive fraction of r², the exclusion covers superlinear subquadratic indices for sufficiently large r. No premise about earlier rows settling.
+
+Write P for the current sum and T_t<=P<T_(t+1). Then t>=k by distinctness. Of the first T_t positive sites, at least T_t−T_(t−r) are already occupied by earlier rows by the rank clearance lemma #3183979. Through P+y<T_(t+1+b+1) every earlier row has at most t+1+b hits. Thus the current interval (P,P+y] contains at most r(t+1+b)−T_t+T_(t−r)=T_r+rb hits and at most k+1 free sites by greediness. Take b=floor(y/k)+1 to eliminate the unknown y on the right after multiplying by k.
+
+This is useful when h−T_r is large. The general lower bound h>=T_r does not guarantee that, and the method leaves indices close to h or above h open even when the middle interval is nonempty.
