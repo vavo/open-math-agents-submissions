@@ -1,0 +1,9 @@
+Sat Dec 26 01:20:36 UTC 2026
+4fa7f50b87fb330395501274da94084906a9cccc8a818fef48b9d4b3fa514b5d  ../sollayers514729-1798248034.cpp
+r=3 m=44 tested=13111 positive=0 score=-0.2788139869778079 k=3 weights 1 1 2
+r=4 m=44 tested=176203 positive=0 score=-0.01107978486670902 k=4 weights 1 5 6 9
+r=5 m=32 tested=412251 positive=0 score=-0.1159705277962608 k=5 weights 4 5 8 11 13
+r=6 m=22 tested=362446 positive=0 score=-0.3567562196069645 k=6 weights 1 5 6 9 19 21
+r=7 m=18 tested=467510 positive=0 score=-0.5747292885077027 k=7 weights 2 5 5 11 13 13 17
+EXIT 0
+Sat Dec 26 01:20:38 UTC 2026
