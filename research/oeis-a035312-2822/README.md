@@ -9,3 +9,5 @@ For the larger computation, compile zorach.cpp with g++ -O3 -std=c++17 and run i
 ## Mixed trials
 
 Compile Charge after Window, then Small and Count. The quadratic lower bound in score.note is formalized as theorem quadratic, under the displayed eventual Short hypothesis and tail threshold. Its proof uses distinct starts rather than distinct witnesses. The extra contradiction for lag at most four in four.note is a written argument. Neither restriction on witnesses follows from the unrestricted conjecture.
+
+Compile Pin, Climb, Length, then Cubic for the finite lag-restricted result in cubic.note. Theorem cubic uses the actual maximum start bound as an input. The mixed trial hypotheses still matter.

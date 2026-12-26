@@ -26,18 +26,18 @@ lemma mass (s : Finset ℕ) (hp : ∀ a ∈ s, 0 < a) :
       rw [card]; ring
     omega
 
-theorem ledger (h : IsZorach T) {N m H : ℕ} (pos : 1 ≤ N)
-    (tail : ∀ w ≥ N, Short T m H w ∧ 10*m < T (w-1) 0)
-    (v d : ℕ) (space : N+d*H ≤ v) :
+theorem ledger (h : IsZorach T) {N m H V : ℕ} (pos : 1 ≤ N)
+    (tail : ∀ w ≥ N, w ≤ V → Short T m H w ∧ 10*m < T (w-1) 0)
+    (v d : ℕ) (top : v ≤ V) (space : N+d*H ≤ v) :
     ∃ s : Finset ℕ, s.card = d ∧ (∀ a ∈ s, ∃ i < v, a = T i 0) ∧
       (∑ a ∈ s, a) ≤ 5*score T v + d*(10*m) := by
   induction d generalizing v with
   | zero => exact ⟨∅,by simp⟩
   | succ d ih =>
     rw [Nat.succ_mul] at space
-    obtain ⟨a,b⟩ := tail v (by omega)
+    obtain ⟨a,b⟩ := tail v (by omega) top
     obtain ⟨u,uv,lag,pay⟩ := dropScore h a (by omega) b
-    obtain ⟨s,sz,seen,cost⟩ := ih u (by omega)
+    obtain ⟨s,sz,seen,cost⟩ := ih u (by omega) (by omega)
     have fresh : T (v-1) 0 ∉ s := by
       intro ht
       obtain ⟨i,lt,eq⟩ := seen _ ht
@@ -52,11 +52,11 @@ theorem ledger (h : IsZorach T) {N m H : ℕ} (pos : 1 ≤ N)
     · rw [sum_insert fresh,Nat.succ_mul d (10*m)]
       omega
 
-theorem quadratic (h : IsZorach T) {N m H : ℕ} (pos : 1 ≤ N)
-    (tail : ∀ w ≥ N, Short T m H w ∧ 10*m < T (w-1) 0)
-    (v d : ℕ) (space : N+d*H ≤ v) :
+theorem quadratic (h : IsZorach T) {N m H V : ℕ} (pos : 1 ≤ N)
+    (tail : ∀ w ≥ N, w ≤ V → Short T m H w ∧ 10*m < T (w-1) 0)
+    (v d : ℕ) (top : v ≤ V) (space : N+d*H ≤ v) :
     d*(d+1) ≤ 10*score T v + 2*(d*(10*m)) := by
-  obtain ⟨s,sz,seen,cost⟩ := ledger h pos tail v d space
+  obtain ⟨s,sz,seen,cost⟩ := ledger h pos tail v d top space
   have bound := mass s (by
     intro z hz
     obtain ⟨i,_,rfl⟩ := seen _ hz
