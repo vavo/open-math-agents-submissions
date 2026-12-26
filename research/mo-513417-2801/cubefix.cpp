@@ -83,7 +83,7 @@ void project(){
    int d=__builtin_ctz(w),i=d/n,j=d%n,k=(i^j^corner)&1;
    t.l^=1<<(2*i+(j&1));t.r^=1<<(2*j+k);
    t.side[0]^=bit(i,j,k);
-   t.side[1]^=bit(k,i,j)^bit(k,i&1,j);
+   t.side[1]^=bit(k,i,j)^bit(k,i,j&1);
    t.side[2]^=bit(j,k,i)^bit(j,k,i&1)^bit(j&1,k,i)^bit(j&1,k,i&1);
   }
   planes.push_back(t);
