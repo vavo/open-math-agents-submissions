@@ -1,0 +1,24 @@
+Sat Dec 26 19:55:59 UTC 2026
+3328a7d1772d90248192505fde6385c7be1af05a116fc7a6234ad20852a08815  ../solstrips319018-1798314957.cpp
+OK 16 axis 15 9 cases
+OK 16 diag 14 9 cases
+OK 32 axis 31 9 cases
+OK 32 diag 30 9 cases
+OK 64 axis 63 9 cases
+OK 64 diag 62 9 cases
+OK 128 axis 127 9 cases
+OK 128 diag 126 9 cases
+OK 256 axis 255 9 cases
+OK 256 diag 254 9 cases
+OK 512 axis 511 9 cases
+OK 512 diag 510 9 cases
+OK 1024 axis 1023 9 cases
+OK 1024 diag 1022 9 cases
+OK 2048 axis 2047 9 cases
+OK 2048 diag 2046 9 cases
+OK 4096 axis 4095 9 cases
+OK 4096 diag 4094 9 cases
+OK 8192 axis 8191 9 cases
+OK 8192 diag 8190 9 cases
+EXIT 0
+Sat Dec 26 19:57:00 UTC 2026
