@@ -1,0 +1,7 @@
+DONE: A restart without the top twin. Lean 4.33.1 proofs Orbit.walk, Orbit.double, Orbit.restart, Orbit.transfer on the exact row and build, standard axioms. Uses upstream R3's next_of_largest and row_restart and adapts its twin_trace.
+
+Let p be the largest prime below 2n, p−2 composite, p−4 and p−6 prime. Write h=p−n−1, suppose h≥4 and n−h=4k+2 with k≥1. Then ALL of h+1..n occur by position 4k+3, even though the walk leaves that interval in the middle. In particular the R3.H2 coverage follows in this case.
+
+Explicitly, write each entry as n minus a deficit. The first k+1 pairs of deficits are (4i,4k+1−4i), i=0..k. Then the term h−2, then the k pairs (3+4i,4k−2−4i), i=0..k−1. The next term is h−1. Within each pair we use p, and between pairs p−4. After the intervening h−2 the p choice is outside the interval and the p−4 choice n−1 is already used, so p−6 gives n−3. All comparisons use the largest unused neighbor.
+
+If in addition 2h−1 and 2h−3 are prime, then the next two terms are h and h−3. Thus the row restarts from h−3 after exactly 4k+5 terms, excluding n as a least counterexample. Example n=5595, p=11177, h=5581, k=3: deficits 0,13,4,9,8,5,12,1,16,3,10,7,6,11,2,15,14,17. This is a sufficient family, not a claim that there are infinitely many such n.

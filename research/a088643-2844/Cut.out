@@ -1,0 +1,2 @@
+'Orbit.restart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

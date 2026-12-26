@@ -16,3 +16,7 @@ These are finite checks. Even if the matching pattern always holds, it still nee
 Compile OneHole then Layers after Chamber. The theorem in hole.note is proved in Lean under the explicit ShortPrimes hypothesis. [Nagura, 1952](https://www.jstage.jst.go.jp/article/pjab1945/28/4/28_4_177/_article/-char/en) supplies this input on paper. Neither the prime interval theorem nor the entire row conjecture is proved in these files.
 
 The C++ bitset search halves.cpp uses floor and ceil.cpp uses ceiling. Bits 1 through floor(n/2) or ceil(n/2) and bit n are set. Every intermediate subset with equal counts of the two parities or one extra odd is tested. The matching removes every remaining pair on each decreasing odd prime diagonal. The first run gives a defect at n=11. The second covers 310,235,037 subsets through n=59. Both receipts include their source hashes. The stronger condition fails on actual suffixes, as recorded in hole.note.
+
+## Restart with a gap of four
+
+Compile Restart, Orbit, Double, Cut in that order. Restart imports the row definition from the upstream statement and the restart and maximality lemmas of A088643.R3, both at 539e27ca8f59c813ca9bc9482c17519639a0f0f1. Orbit adapts that reduction's twin_trace. The conclusions in cut.note are unconditional under the stated arithmetic hypotheses. They exclude a family of least counterexamples, leaving other configurations of primes open.
