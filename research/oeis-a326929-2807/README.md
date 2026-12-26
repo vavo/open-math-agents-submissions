@@ -13,3 +13,7 @@ The search uses all odd palindromic primes up to 15 decimal digits, plus those o
 There is no separate bound on product size. For r odd prime factors with repetition, the digit sum is at least 2^r and at most 9(18r+1), hence r ≤ 10 (at 11 the inequality fails and the exponential grows faster thereafter). The 288-digit buffers suffice for all products and divisor sums.
 
 The run checked 5,529,198 products including 5,335,599 integral means. The longest had 51 digits. All hits above 10 belonged to the two expected families. This does not cover arbitrarily large prime factors.
+
+## Prefix exclusion with unbounded prime sizes
+
+Run python3 prefix.py 1000 10 to reproduce prefix10. See prefix.note for the proof. The only flags for a squared prime are 0 (no square), 1, 2, 4, 8 and 16 (all degrees above 10). Each output lists the first empty depth for 0 through 1000 primes of multiplicity one. Degrees beyond 10 have identical low digits and their high correction is included in the tail estimate. Carry.lean does not certify this part.
