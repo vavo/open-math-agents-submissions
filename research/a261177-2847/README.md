@@ -32,3 +32,9 @@ order.cpp resolves the larger family on every side from 6 to 13. Keep the unorde
     tail -1 grids | ./order 80000000 1 0 14 1 2 6 3 5 4 15 16 17 28 19 29 18 30 31 42 32 45 56 43 44 57
 
 The specific 13 order puts interacting divisor constraints first. The program now sorts choices lexicographically by divisor contributions. Identical vectors can be merged. When a partial contribution exhausts the available slack, the whole block of equal prefixes is skipped. The nonnegative increments are the differences between consecutive exact independent minima. See exact.log for counts. This is stronger than merely applying one of eight symmetries to each orbit. Equal radii can still correspond to different orbits.
+
+## All permutations preserving each label's radius
+
+On sides 6 through 13 no strictly better grid exists in this family. The only squared radii shared by distinct symmetry orbits in doubled centered coordinates are 50 on sides 8, 10 and 12, 100 on 11 and 13, and 130 on 12. The largest such circle has 16 cells. On each shared circle rings.cpp splits its labels into individual variables. All locations in that circle are allowed, with occupied cells excluded in the recursion. The independent lower bound allows repeated cells for unassigned labels, which only weakens it. The other circles follow order.cpp unchanged. The first variable is always a full orbit or an unrestricted individual label.
+
+Compile rings.cpp as C++17 with -O3 to rings, then use bash runrings.sh. See radial.log. The results for 6, 7 and 9 come directly from the earlier orbit run since no two orbits share a radius. The last column must read exact. A row of search statistics precedes each result. Branch counts depend on ordering. The saved searches total 18229810 nodes. These integer branch-and-bound results do not constitute a kernel proof.
