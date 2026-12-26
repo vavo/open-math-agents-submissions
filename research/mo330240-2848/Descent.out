@@ -1,0 +1,4 @@
+'TraceStep.square_test' depends on axioms: [propext]
+'TraceStep.elimination_test' depends on axioms: [propext]
+'TraceStep.square' depends on axioms: [propext]
+'TraceStep.eliminate' depends on axioms: [propext]

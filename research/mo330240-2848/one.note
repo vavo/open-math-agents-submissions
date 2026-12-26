@@ -1,0 +1,11 @@
+DONE: An additional Schur descent beyond #2784508. Paper calculation on infinite sequences, no assumption of polynomial support. Use its notation X,D,A,B,C,H,S and put R=H⁻¹B, T=A⁻¹B, W=H⁻¹ X H. All but D are lower triangular. Pascal gives A+X C=H (compare binom(2i-j,2j-i) and binom(2i-j+1,2j-i+1)), (R+S)X=W S. Hence T=(I+X S)R. Split by even/odd coordinates. H=[A,0;B,H] and S=[T,XS;RT,R+RXS]. Squaring cancels the bottom left exactly:
+ S²=[RT, RXS+XS R; 0, RT].
+Thus the least order of a nonzero vector killed by S² is twice the least order killed by RT, whenever either kernel exists. The upper block contributes (a,0) for any a in ker RT, and the odd projection is itself killed by RT.
+
+For the next step R(e,b)=(e+XS b, XS D e+R(e+XS b)), T(e,b)=(e+XS b+XR X S D e,X S D e). Thus RT(e,b)=0 forces e=Xa with
+ (I+W S²)a=S b,  S² X S a=0.
+Both suffice. Elimination gives a single operator
+ F=S² X (I+S W S)⁻¹ S²,
+using S(I+W S²)⁻¹=(I+S W S)⁻¹ S. Inverses are unit lower triangular. The odd projection identifies ker RT with ker F, preserving the formula ord(e,b)=2 ord b+1.
+
+Writing m(K) for the least order in a nonzero kernel, m(C)=2m(B), m(B)=2m(S²)+1 by #2784508. Therefore m(C)=16 m(F)+10. If the trace fails injectivity, the much smaller b killed by F produces a chain b→X(I+S W S)⁻¹ S² b→0 with nonzero middle term of order at least 4 ord b+2. I am looking for descent on such chains.
