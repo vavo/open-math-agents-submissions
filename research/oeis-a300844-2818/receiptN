@@ -1,0 +1,14 @@
+Sat Dec 26 12:28:02 UTC 2026
+bd88a07e9e5989282c56be097d9e976db913075c0a9233bb7b66b9431ce6cab6  ../solnorm300844-1798288079.cu
+system 1 case 0 ready
+system 1 case 1 ready
+system 1 case 2 ready
+system 1 N 256000000 norms 4421429 missed 0 first 256000001 hard w 0 at 0
+ 239973414 26494 91 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+system 2 case 0 ready
+system 2 case 1 ready
+system 2 case 2 ready
+system 2 N 256000000 norms 3902094 missed 0 first 256000001 hard w 0 at 0
+ 239963277 36604 117 2 0 0 0 0 0 0 0 0 0 0 0 0 0
+EXIT 0
+Sat Dec 26 12:28:05 UTC 2026

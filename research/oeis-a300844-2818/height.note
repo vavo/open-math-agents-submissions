@@ -1,0 +1,11 @@
+PROGRESS: Quantitative barrier to common witnesses, even with different roots. Among n<=X, n=7 mod 8, demand ONE tuple (x,y,z,w) satisfying both clauses. Let t,s be the first and second nonnegative weighted roots. Count equal-root tuples plus unequal-root tuples with reduced (s−t)/(y−z)=p/q of height max(|p|,q)<=H. For 1<=H<=X, the count is O_e((H²+1) X^(3/4+e)) for every e>0. Thus even H=X^(1/8−δ) misses almost every such n (δ>0). Separate witnesses are allowed in the root.
+
+Proof on paper. None of the four coordinates can vanish by reduction mod 8. Hence x or z is square (otherwise both y and 2y are squares). Equal roots require y=z, and t²=144x²+1225z². Fix the square coordinate. Factoring a difference of squares bounds the choices of the other coordinate by X^o(1). For different roots, set d=2pq, a=64q²−p², b=64q²+p². Factoring s²−t²=64(y²−z²) gives dt=ay+bz, so
+ 144d²x²=Ay²+2Byz+Cz², A=a²−441d², B=ab, C=b²−784d².
+A is nonzero (else b²=505d²), and D=B²−AC=49d²(25a²−6480d²) is nonzero by 5-adic parity. Therefore
+ (Ay+Bz)²−Dz²=144Ad²x².
+If x is square, fix it and use the binary norm bound below. If z is square, fix it and instead use (Ay+Bz)²−144Ad²x²=Dz². Both right sides are nonzero. This gives X^o(1) choices for each of O(X^1/4) fixed coordinates, O(H²) slopes, and O(X^1/2) choices for w.
+
+Uniform elementary bound: U²−LV²=M with LM nonzero, all quantities polynomially bounded in X. Absorb the square part of L in V. For squarefree L=1 factor directly. Otherwise divide U,V by their gcd g, with g² dividing M. For m=M/g² the new V is a unit mod |m| and U/V is a square root of L there. There are X^o(1) roots by CRT (at most two per odd prime power, four at 2, using squarefreeness). Two solutions in one class have quotient (U+V√L)/(U'+V'√L) in Z[√L] with norm one, by multiplying by the conjugate and using the residue. Finitely many units if L<0. For L>1 positive absolute values grow by a factor at least 2 between distinct sizes by integral trace, and lie between polynomial bounds and their reciprocals. O(log X) per class. Sum over g by divisor bound.
+
+Lean 4.33.1 checks split, cone, discriminant, norm, non_square and regular with standard axioms. Counting is on paper.
