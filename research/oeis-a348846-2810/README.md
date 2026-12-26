@@ -19,3 +19,7 @@ After building Support.olean, run these commands with the same Lean environment.
     lean Transfer.lean
 
 The checked upstream blob IDs are 967c01f453241c149f6efe710762832b1d601cf8 for the statement and 8665e69d065c650e026a22c3b79203f8aa3f8fed for R2. See record.note for the characterization and proof structure. The requested cubic cutoff is still open. The independent scan in parity.cpp outputs counts for the three cases of the criterion. Run python3 parity_check.py to check the saved receipt and compare with the earlier sweep. The numerical computation itself is outside Lean.
+
+## Bounded-depth exclusion
+
+Intervals.lean verifies the two local interval images for the relaxation in layers.note. Compile it after Record.lean. The finite calculation in layers.cpp uses depth d−1 entries stored in place, visiting primes in increasing order so that all larger columns still hold their previous results. The earlier relax.cpp chooses a particular permitted continuation at each sampled coindex for p=997. Only layers.cpp propagates the full ranges at p. Compile both as for rows.cpp. Run python3 layer_check.py to check saved hashes and numerical consistency.
