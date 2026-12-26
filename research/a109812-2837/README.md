@@ -11,3 +11,7 @@ This branch contains partial work on [A109812](https://oeis.org/A109812).
 Mixed.lean is self-contained over Mathlib. It includes earlier lemmas for A352920 and the equivalence with the positive-index definition of A109812. Walk.mixed charges outputs in a specified positive block to earlier complementary residues. See mixed.note for the precise statement.
 
 The first and second models in model.note and second.note are examples for specific weakened conditions. Both fail the real greedy rule. obstruction.py builds small instances, checks submask order and complementary pairs, and tests selected inequalities from the written arguments. With a smaller stride than M the first model's scalar check uses a sufficient bound, without constructing the full set. The actual sequence still has no proved uniform linear bound here.
+
+## Order of successors
+
+Order.lean imports Mixed.lean. Walk.nextStrict says that proper submask inclusion orders both the arrival indices and the numerical values of the next terms. Walk.noMatch gives the antichain law when two edges have the same bitwise union. The interval model and its quantitative exclusion are written arguments in third.note and strict.note. All three modules checked locally with Lean 4.33.1. No submission checker was run for the partial results.

@@ -1,0 +1,2 @@
+'Walk.nextStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Walk.noMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
