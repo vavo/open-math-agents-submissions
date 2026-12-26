@@ -1,0 +1,20 @@
+PROGRESS: Rigidity without a gap or error hypothesis if v misses signed offsets of BOTH parities (including e.g. zero and any odd offset). At most four offsets can then be missed, at most two per parity. This improves the harmonic bound in this case. Written proof, building on #3043796, #3043994 and the recent conditional rigidity note.
+
+Write (x,y) for column and row, d=y−x. Upper queens d>0 have column, row and sum indicators a(j), b(j), p_e(j) respectively, the latter for sum 2j+e. Column completeness suffices: in fixed column x every prior same-line attack from another column is from z<x, hence for each symbol excludes finitely many rows (at most three per z). Smaller values also take finitely many rows. At missed h=2k+e, e=0,1, eventually
+ a(j) ≤ b(j+h)+p_e(j+k).
+Indeed test (j,j+h) in upper columns. The finitely many upper gaps ≤h and cells with smaller symbol can be discarded. An earlier attacker in a different column is by row or sum. Lower attackers here have bounded absolute gap ≤|h|. All indicators are extended by 0 off domain.
+
+Put g=(√5−1)/2, c=2g². Let U,R,M sum exp(−t z) over upper columns, rows, and ALL upper midpoints (including the half-integral ones), respectively. Adding the two covers and shifting by constants costs O(1), since each series is O(1/t). Thus
+ U ≤ R+M/2−W(t)+O(1)
+where W is half the exponential sum of the two nonnegative tail slacks. Let H(t)=1/(exp(t)−1). Jensen on x+d, x+d/2 with weights (g,g²),(c,g³), respectively, and on x=y+|d| for lower queens with (g,g²), gives
+ R(t) ≤ gU(t/g)+g²H(t/g²),
+ M(t) ≤ cU(t/c)+g³H(t/(2g³)),
+ H(t)−U(t) ≤ g(H(t/g)−R(t/g))+g²H(t/g²)+1.
+Here gaps of each sign are distinct and there is at most one fixed point.
+
+Set u=U−g/t, r=R−g²/t. Cancel leading terms using H=1/t+O(1):
+ g r(t/g)−O(1) ≤ u(t) ≤ r(t)+g²u(t/c)−W(t)+O(1)
+                        ≤ g u(t/g)+g²u(t/c)−W(t)+O(1).
+If W diverges, the last estimate gives u→−∞: both arguments increase by factors bounded away from 1 and each recursion step subtracts at least 1 until some fixed small cutoff. But then r(t)≥u(t)−O(1), so u(t)≥g u(t/g)−O(1), bounded below by iteration. Hence the covers are both equalities on a tail. Pairing with the opposite parity gives this for EVERY missed h. Also u≤O(log(1/t)) by the last inequality, whence r(t)≥u(t)−O(log(1/t)) and the first inequality gives u≥−O(log(1/t)) by contraction. Thus tU→g, tR→g².
+
+Two misses k<l in one parity imply a(j)+b(j+k+l+e) is eventually periodic of period l−k by eliminating p_e. Two different centers k+l+e imply the difference of two shifts of b eventually periodic. Summing along the shift difference forces that periodic difference to have zero sum on each residue cycle by boundedness of b, so b is eventually periodic. Impossible as tR has irrational limit. Hence at most two per parity. If zero is missed the common center cannot be zero either, since b≤a eventually and a+b then determines a and b. Still need to exclude a single miss of zero.
