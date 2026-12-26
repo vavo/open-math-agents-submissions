@@ -39,3 +39,25 @@ Use pairs.py after computing C5. For each pair of occupied parity classes, fill.
     c++ -O3 -std=c++17 -fopenmp heavy.cpp -o heavy && ./heavy
 
 The last two commands address every pair of sizes (32,32) and (32,31) respectively. The two orientations are 3 for opposite and 2 for adjacent. Output R gives the orientation, cases searched, cases counted with symmetry, and search nodes.
+
+## Projection closure
+
+With allfill.cpp and C5 in place, run the following to enumerate every completion at threshold 112 for original and one-bit-modified projections. The additional search cap aborts the program if a case fails to finish. The two modified projections give empty output.
+
+    python3 near.py
+    python3 strips.py
+    c++ -O3 -std=c++17 strips.cpp -o strip
+    ./allfill 1000000 112 <around >next112
+    ./strip 1000000 112 <strips >sl
+    ./strip 1000000 112 <wider >wl
+    python3 proj.py
+
+The 98-site completion algorithm branches on a free vertex with high residual incidence. Taking it out consumes one vacancy. Leaving it in forces the other member of each incident unsatisfied pair to be vacant. Singleton requirements are compulsory. The greedy packing bound uses disjoint remaining vertex sets, so a vacancy cannot pay for two members of the packing. Every assignment attaining the threshold must follow one of the branches. At a node with no unhit constraint the program keeps all remaining points. This suffices to list every threshold board here because the separate counts and the witness verification rule out any board larger than 112.
+
+## Checkpoints for the 32 plus 31 case
+
+No pair in either orientation had a completion. The first CPU job reached its 300-second calculation timeout after writing all the opposite batches and 44 adjacent batches. The second finished the remaining 20 adjacent batches in 129 seconds including compilation. Run these after mktools.py to recreate the resumed source and check recorded hashes, completed batches, exit status and counts.
+
+    python3 resume.py && python3 report.py
+
+The total of 1,337,176,310 recursive calls covers the completed batches. It excludes incomplete batches from the first job. No result in this directory proves the unrestricted upper bound.
