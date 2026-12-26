@@ -1,6 +1,6 @@
 # Searching for a fifth square-additive row
 
-This is a bounded computation for [MSE 3099983](https://math.stackexchange.com/questions/3099983). No five by five solution was found. The two desk notes give the search region and result. Neither result has been verified in Lean.
+This is a bounded computation for [MSE 3099983](https://math.stackexchange.com/questions/3099983). No five by five solution was found. The desk notes give the search region and result. No result has been verified in Lean.
 
 The input file grids has four row shifts followed by five column shifts on each line. It is normalized from earlier public tables and the question examples by seeds.py. The search uses the supplied grids directly.
 
@@ -15,3 +15,9 @@ The prior grid sources are listed in the December projective search archive in t
 The search uses the three shifts 2a², 2b², 2c² on both sides. Read sync.note and direct.note for the exact scope. No edge between extra vertices survived in these computations.
 
 Compile rays.cpp with the same flags. Its given receiptS lists the primitive triples. Python 3 runs combo.py using this file, verifying the three required square conditions on every extra vertex. Generate intersect.cpp with mkdirect.py. Compile and run that file the same way to enumerate by root denominator. The saved output receiptT is read by inter.py for exact verification and combination with the earlier search. Both receipts include the source hash and job metadata. The Python scripts check these hashes before using the results.
+
+## Four-column extensions
+
+Run python3 curves.py >curves.txt and compile curves.cpp as curves with C++17 and -O3. Run ./curves <curves.txt >kept then python3 exact.py, python3 join.py and python3 cascade.py. This last step uses both orientations of each 4 × 4 core and all reference columns. See quartic.note and cycle.note. The code tests all signed vectors up to overall sign, including even sums. The monic coordinates for the cubic are (AX,Ay) with A the product of the three column differences. Infinite reductions are retained for subsequent checks. A zero root in the reference column is tested separately. Rational shifts become integral by multiplying all entries by a common square and translating the least row to zero.
+
+The 545 normalized grids contain 3108 oriented 4 × 4 cores counting transposes. All 2664 extensions returned by the last search already occur in these grids. No opposite completions gave a square at the new corner. The bound applies to the specified generators and vector range only.

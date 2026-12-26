@@ -1,0 +1,3 @@
+iteration 0 pool 545 cores 3108 remaining 3108
+Counter({'repeat': 58212, 'zero': 13788, 'infinity': 7856, 'new4': 2664})
+iteration 1 pool 545 cores 3108 remaining 0
