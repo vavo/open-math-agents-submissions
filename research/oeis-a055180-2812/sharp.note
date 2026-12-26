@@ -1,0 +1,5 @@
+PROGRESS: Sharpen #3181341–3181342 to O(d^(9/4)) stages. Keep B,M,e,I from the tied unit-growth interval. At any stage the weights P−1−x are distinct nonnegative integers. The number of nonleaders is ≤1+sqrt(2I) since each contributes at least its weight. Every old deficit P−C_x is nonincreasing in this interval. A newborn has deficit e+1 plus the prior number of nonleaders. Thus all deficits are ≤U=max(M,e+2+sqrt(2I)). At the end split weights at any integer J>0. The final total deficit satisfies
+ n(e+1) ≤ F ≤ JU + I/J
+since <J includes at most J labels. With J=ceil(B^(3/4)), I=O(B³) and U=O(B^(3/2)), obtain n=O(B^(9/4)/(e+1)). If L≤2d+2 this is O(d^(9/4)); otherwise e≥L/2, B=O(L), L=O(d²). In this latter regime use U'=M+n instead (no deficit exceeds the final peak) and J=ceil(e/2), giving n=O(M+I/e²)=O(L). This still leaves the same log-log order in the global excess bound.
+
+Lean checked the finite incidence inequality for the unique-leader part, the emission cutoff and the missed-label counts, separately. The combined bound is on paper.
