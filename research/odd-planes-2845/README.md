@@ -19,3 +19,11 @@ S8, S10 and S10 prime yield no nonzero cone. S14 yields one ray. Run python3 sha
 Run python3 reflection.py to verify the exact chord incidences and connectivity in ratio.note and split.note. Read ratio.note for the common quotient argument, followed by split.note for the first contact argument covering S14, S16 and S18 without cone enumeration. These are written proofs. The search over endpoint cones alone was inconclusive for S16 and S18.
 
 For clarity, the exponents in each quotient are compared by cross multiplication, so a claim about the upper exponent of F/G means max supp F minus max supp G, and likewise for lower exponents. A paired core is all sites except 5 and 8. The non-core sites have no reflected partner in the base. No claim about the parity of the number of sites on a general spatial line is necessary. All parity counts are losses of distinct values, a line with m points contributing m−1.
+
+## Single-height cyclic projections
+
+Read cyclic.note for the rank and pairing argument. Run python3 modtwo.py followed by python3 sixteen.py for fieldlogs. The odd rows give polygon order, size, field degree, binary modulus encoded as an integer, root of unity encoded the same way, and nullity before subtracting an affine height. Field multiplication uses the binary modulus. The gcd of this modulus with each X^(2^j) − X for 1 ≤ j ≤ degree/2 must be 1. Each printed root has exact order the polygon size.
+
+Compile cyclo.cpp with g++ -O3 -std=c++17 and run on a single CPU for the subgroup complements. The source hash and timing are in receiptC. Five searches proved exclusions over finite fields. The 55-gon search stopped at its own CPU limit. Exit 0 only means that the program finished handling all six cases. No conclusion is drawn for the last one.
+
+The inference through order 35 uses the published enumeration of planar bases. None of these results proves the unrestricted statement. In particular one cannot assume that an arbitrary spatial set projects to any of these bases.
