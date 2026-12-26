@@ -1,0 +1,3 @@
+'PrimeWalk.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWalk.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeWalk.detour' depends on axioms: [propext, Classical.choice, Quot.sound]
