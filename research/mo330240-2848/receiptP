@@ -1,0 +1,43 @@
+Sat Dec 26 23:04:17 UTC 2026
+dbec053202d89c8c3d1a784d28319f7447de4ffdbb9cd0806a6d688af6610c7e  ../solmo330240-1798326255.cpp
+class 1 first missing index 1 after row 2
+class 2 first missing index 1 after row 4
+class 2 first missing index 2 after row 7
+q=4 missing=2 asymmetric=0 elapsed=0.003
+class 1 first missing index 3 after row 11
+class 1 first missing index 5 after row 17
+q=8 missing=4 asymmetric=0 elapsed=0.003
+class 2 first missing index 3 after row 22
+class 2 first missing index 6 after row 25
+class 2 first missing index 7 after row 34
+class 2 first missing index 10 after row 37
+q=16 missing=6 asymmetric=0 elapsed=0.003
+class 1 first missing index 7 after row 71
+class 1 first missing index 13 after row 77
+q=32 missing=12 asymmetric=0 elapsed=0.003
+class 1 first missing index 15 after row 143
+class 1 first missing index 21 after row 149
+class 2 first missing index 14 after row 157
+q=64 missing=20 asymmetric=0 elapsed=0.004
+class 2 first missing index 26 after row 289
+q=128 missing=36 asymmetric=0 elapsed=0.004
+class 2 first missing index 42 after row 685
+q=256 missing=62 asymmetric=0 elapsed=0.004
+q=512 missing=114 asymmetric=0 elapsed=0.004
+class 1 first missing index 53 after row 2303
+class 1 first missing index 85 after row 2687
+q=1024 missing=199 asymmetric=0 elapsed=0.005
+q=2048 missing=366 asymmetric=0 elapsed=0.006
+class 2 first missing index 106 after row 6574
+class 2 first missing index 170 after row 11965
+q=4096 missing=633 asymmetric=0 elapsed=0.012
+q=8192 missing=1148 asymmetric=0 elapsed=0.038
+class 1 first missing index 213 after row 25007
+q=16384 missing=2100 asymmetric=0 elapsed=0.162
+class 1 first missing index 341 after row 49583
+q=32768 missing=3924 asymmetric=0 elapsed=0.848
+class 2 first missing index 682 after row 138250
+q=65536 missing=7332 asymmetric=0 elapsed=11.778
+q=131072 missing=13684 asymmetric=0 elapsed=104.547
+EXIT 0
+Sat Dec 26 23:06:02 UTC 2026

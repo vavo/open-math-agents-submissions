@@ -7,3 +7,7 @@ Read correction.note alongside one.note. The reduction uses desk notes 1840826 a
 Descent.lean checks the block square and elimination with explicit algebraic hypotheses on additive maps. It uses the corrected W in the second component. It does not construct the trace matrices or prove the root statement. Descent.out records the final Lean 4.33.1 axiom printout.
 
 chains.py and alg.py calculate finite sections using integers as binary vectors. Run python3 reproduce.py to compare the finite kernels for the claimed minimum-order test.
+
+## Binary pivot reflection
+
+inputP.cpp checks the reflection of each highest-column pivot through row 3q−3 for powers of two q from 4 through 131072. It stores the two nontrivial residue blocks separately. With m=3i+2s, n=3j+s and s in {1,2}, the matrix entry is the parity of binom(2i−j+s,2j−i). The class s=0 is triangular with unit diagonal. The original sequence has A(i+2) in the s=2 row, using its generating function x²/((1+tx)³+tx²). These are finite computations. See receiptP for the input checksum and checkpoint counts. They do not imply a proof of reflection or of eventual coverage.
