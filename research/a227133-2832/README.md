@@ -23,3 +23,19 @@ The second independent search used diagonal and half-turn symmetry, starting emp
     python3 cross.py
 
 parity.cpp enumerates labelled 7×7 boards (one coordinate-parity class) with at least 29 points. The counts are in blocks. The full 14×14 grid also requires checking squares of odd side crossing all four classes.
+
+## Exact completions on 98 vertices
+
+Use pairs.py after computing C5. For each pair of occupied parity classes, fill.cpp searches for a complement by imposing all residual hitting constraints. Its columns are input index, occupied count on the fixed pair, outcome (1 found, 0 impossible, −1 resource limit), recursive calls, and the witness if found. Every case in try113 was conclusive. See pairs.note. Generated files can be checked with shasum.
+
+    python3 pairs.py
+    c++ -O3 -std=c++17 fill.cpp -o fill
+    ./fill 50000 113 <pairs >try113
+    ./fill 500000 112 <pairs >ok
+    python3 mktools.py && shasum -c generated
+    c++ -O3 -std=c++17 allfill.cpp -o allfill
+    ./allfill 1000000 112 <pairs >all112
+    c++ -O3 -std=c++17 maximal.cpp -o maximal && ./maximal
+    c++ -O3 -std=c++17 -fopenmp heavy.cpp -o heavy && ./heavy
+
+The last two commands address every pair of sizes (32,32) and (32,31) respectively. The two orientations are 3 for opposite and 2 for adjacent. Output R gives the orientation, cases searched, cases counted with symmetry, and search nodes.
