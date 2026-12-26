@@ -1,0 +1,1 @@
+'OMA.S_oeis_a162180.seven' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,11 @@
+PROGRESS: There is NO uniform return bound even from low 1 just before a prime P = 1 mod 12. For each k≥1 infinitely many such P give the exact prefix from (P−1,1)
+1,P,2,4,2,5,3, (6,4,h_i,3) for i=0,...,k−1
+with increasing primes h_i. After the first 2, all lows here are in {2,3,4}. This is a written argument about arbitrary starting states. It does not assert any such state occurs from (1,1).
+
+Let x=2P+13, x_i=x+D_i, D_0=0, D_{i+1}=D_i+13+h_i. Choose P=1 mod 60. Checking consecutive divisors at P,2P,2P+2,2P+6,2P+8,x gives the prefix through the first 3. To repeat the block it suffices that at x_i+3 the successor of 3 is 6, at x_i+9 the predecessor of 6 is 4, and that the successive moduli x_i+13 and x_{i+1} have largest divisor below h_i equal to 4 and 3 respectively, both divisible by h_i.
+
+Take B>2k+30. For small prime moduli prescribe x_i=39 mod 8 and mod 9, x_0=0 mod 5 and later x_i=4 mod 5. For primes 7≤p≤B except 13 prescribe x_i=39 mod p. Modulo 13 alternate 1,2 starting at 1. These conditions force the two moves through 6 and give x_i+13 exactly two factors of 2 and no other small primes, x_{i+1} exactly one factor of 3 and no other small primes. They require only units for h_i=x_{i+1}−x_i−13 at those moduli.
+
+Choose successive primes h_i>B+D_i+26 by CRT and Dirichlet in these classes. Also enforce, modulo each earlier h_j, that h_{j+1}=1 and h_i=−13 for i>j+1. Now impose x=−D_i−13 mod h_i. This is compatible with P a unit since h_i>D_i+26. It gives x_i+13=x_{i+1}=0 mod h_i. Later x_t (t≥i+2) are 14 mod h_i, so none of the later tested x_t+13 or x_{t+1} is divisible by h_i. Earlier blocks need no restriction from the larger prime.
+
+At each remaining prime p from B to max h_i choose x≠13 avoiding all −D_i−13 and −D_{i+1} mod p. At most 2k+1 exclusions. Finally the classes for x=2P+13 yield a reduced class for P (mod 8 for x gives P=1 mod 4). Dirichlet gives infinitely many P. After dividing x_i+13 by 4 and x_{i+1} by 3, the least prime factor in both is h_i, as required. Example of the pattern without the increasing restriction: P=703981 gives h=131,11,197 by exact division.
