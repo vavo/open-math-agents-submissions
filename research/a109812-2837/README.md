@@ -15,3 +15,7 @@ The first and second models in model.note and second.note are examples for speci
 ## Order of successors
 
 Order.lean imports Mixed.lean. Walk.nextStrict says that proper submask inclusion orders both the arrival indices and the numerical values of the next terms. Walk.noMatch gives the antichain law when two edges have the same bitwise union. The interval model and its quantitative exclusion are written arguments in third.note and strict.note. All three modules checked locally with Lean 4.33.1. No submission checker was run for the partial results.
+
+## Counting across blocks
+
+Bands.lean imports Mixed.lean. Lean checked Walk.nesting, Walk.bandUpper and subsequently Walk.bandLower with the standard axioms. For the last bound, it is enough that the lower complement of every residue occurring in the specified block is present. A complete lower block suffices. The resulting exclusion in shape.note is a written argument. The bounds leave open the case of missing complements and many consecutive high terms.

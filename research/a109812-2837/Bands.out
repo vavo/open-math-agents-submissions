@@ -1,0 +1,3 @@
+'Walk.nesting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Walk.bandUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Walk.bandLower' depends on axioms: [propext, Classical.choice, Quot.sound]
