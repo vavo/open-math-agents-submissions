@@ -1,0 +1,7 @@
+DONE: Restrictions on (*) in #3210006. On K each of E, F and E+F is injective. For a kernel series h, on the three roots z of z³+g²z²+g³=0 write
+  h(z)=F(h)/(g z)+g E(h)/z².
+Indeed 1/z and 1/z² span the trace-zero plane (independent by the Vandermonde determinant), with trace of 1/z³ equal to 1/g³. Thus E h=0 or F h=0 makes z h(z) or z² h(z) respectively constant across each triple. If E h=F h then z⁴ h(z) is constant across the triple by z³+g² z²=g³.
+
+A positive-order power series w constant across each triple must vanish. Start at formal g and walk by the symmetric cubic. All neighbors stay of order one over the algebraically closed constants (scale out g and reduce to the separable cube roots of unity). Independently extend the infinity valuation of the rational field to the algebraic elements. In reciprocals x=1/g, y=1/z the equation is y³+x y+x³=0. For positive valuation of x choose the neighbor y=x² v with v=1+x³ v³ reducing to 1, doubling valuation. This gives infinitely many distinct even vertices at which w takes the same value. But w(T)−w(g) can have at most ord(w) such roots of order one: substitute T=g Z and divide by g^ord(w), then use Strassmann on the closed unit disk. Compare #2497210.
+
+In particular if a in (*) belongs to K, b,c are linearly independent over F₂. Also they cannot both be squares: F(h²)=(E h)² and E(h²)=(E h)²+g⁻³(F h)² by squaring the displayed triple formula. Separate even and odd degrees and use injectivity. No general exclusion for unrestricted a.

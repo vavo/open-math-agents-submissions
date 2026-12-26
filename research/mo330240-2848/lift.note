@@ -1,0 +1,9 @@
+DONE: A simultaneous lift condition for unrestricted series. Paper, using U from #1840826 and the variable Y=g³ from #3116873. Write K=ker U, E h=g² U(h/z), F h=g U(z h) with z the argument of h. If K is nonzero then there exist b,c in K and a a power series with
+          b≠0,   U a=E b+F c.                         (*)
+Conversely (*) gives a nonzero kernel element a⁴+z³ b⁴+z⁶ c⁴. The insistence on b≠0 is important.
+
+Indeed K has no coefficients at 0,1,2,5: use R_0=1,R_2=X,R_4=X²,R_7=X⁵ in #2491998. Thus any member splits uniquely as a⁴+z³ b⁴+z⁶ c⁴+z⁹ d⁴. For each branch z³=Y+Y²+g⁸/z⁴ and z⁶=Y²+g⁴z⁴. Multiplying gives z⁹=Y³+Y² g⁸/z⁴+(Y+Y²)g⁴ z⁴. Trace, group by the independent classes 1,Y,Y²,Y³ over fourth powers, and solve. The result is exactly
+ U d=0, U b=F d, U c=E d, U a=E b+F c.
+Extract square roots while a nonzero kernel element is a square. This terminates since the initial order is positive. At least one of b,d is now nonzero. If d=0 we have (*). Otherwise take (a,b,c) in (*) to be (c,d,0) from the decomposition. In particular if no nonzero h in K has E h in im U, then every kernel series vanishes in class 1 mod 4 and each of b,c belongs to K. If m is the minimum nonzero kernel order in that case, every kernel prefix through degree 4m+2 is a fourth power.
+
+I am checking constraints on cancellation between E and F. This is not a solution.
