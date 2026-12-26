@@ -1,0 +1,11 @@
+PROGRESS: Stronger written result extending #3170283. Every counterexample to A004000 has infinitely many MIXED terms, containing at least one digit in 1..4 and another in 5..9.
+
+Suppose instead that the tail is pure, each term L (1..4 only) or H (5..9 only). Length tends to infinity in a counterexample. H is always followed by L since every column carries and the leading digit 1 survives. L doubles the digit sum without carries or lost zeros.
+
+Every sufficiently late L has sum S ≤3n for length n. Indeed put D=S−3n. If D≥1, its counts (a,b,c,d) satisfy d=2a+b+D, so every 1 or 2 pairs with a 4. The next term is H, then L again. At this next L, D'=4D−3g≥1 for length gain g≤1. This would repeat forever, excluded by #3170283. Hence every H has mean ≤6. If its minimum is 6 or more it is all 6, giving a 1, a 2, and n−1 threes, then mixed digits (outer 4 and inner 6). All 5 gives all 1 and then eventually mixed. Therefore every H has minimum 5 and maximum ≥6, giving length gain one.
+
+There must be an LL or the orbit eventually alternates, already excluded. Start the L run just after H, hence with a 1. Since its successor K is L, the initial L uses only 1,2,3 with counts a,b,c. K uses only 2,3,4. Another L would require K all 2, an excluded all-1 predecessor. Thus K maps to H. We need at least one 2 in K, else H has no 5. This requires a>b+c, and K has counts u=a−b−c, v=2b, w=2c of 2,3,4. To have a 5 in H but no 4 there we need w<u≤v+w, so H consists entirely of B=2(u−w) fives and C=n−B sixes, both counts positive.
+
+If B<C the next L has two ones, 2B−1 twos and C−B threes. It cannot give H (outer sum 4) and cannot start another LL (two ones violate a>b+c at large length). If B≥C the next L has B−C+2 ones and 2C−1 twos. It forces LL again, now with c=0. All subsequent blocks must be of this form. At each such block n'=n+1 and a'=B−C+2=8a−5n+2. Thus 49a−35n+9 multiplies by 8 at each block, impossible since it is 2 mod 7 and grows at most linearly in absolute value.
+
+Gap: ruling out escape with infinitely many mixed terms. No claim of a full proof.

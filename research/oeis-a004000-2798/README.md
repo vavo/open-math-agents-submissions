@@ -1,0 +1,8 @@
+# A004000 research
+
+The [registered conjecture](https://oeis.org/A004000) concerns all positive starting terms. This is partial research. No upstream submission or first-solve claim.
+
+* [Stride.lean](Stride.lean) proves that from any x below 10^k, the iterate at 2i is below 10^(k+i), and the iterate at 2i+1 is below twice that bound. [Drift.lean](Drift.lean) rules out the specific count recurrence derived in [pure.note](pure.note). The digit-level derivation in that note is written mathematics. Only these Lean lemmas were checked locally. See the axiom reports. Base.lean uses the three registered definitions unchanged from upstream 0446f48576696e1dbb0e8d1c3c938e38ba318cc0. In its Lean 4.33.1 Mathlib environment, compile Base.lean to Base.olean, then check both files with this directory on LEAN_PATH.
+* [low.note](low.note) and [pure.note](pure.note) rule out a counterexample in which eventually no term mixes a digit from 1 through 4 with a digit from 5 through 9. The second argument uses the first. The scripts low.py, closed.py and entry.py exercise the formulas on finite inputs.
+* [period.md](period.md) gives a separate finite argument for eventually alternating digit sets. It includes build instructions and limitations.
+* [search.note](search.note) describes four exploratory CPU jobs on RunPod. Run python3 audit.py to compare job receipts with submitted source hashes, exit status and enumeration totals. The second search is superseded by the third, which tracks exact normalized recurrences. The fourth uses slopes.py and poly.py to generate poly.cpp from poly.inc. The searches overlap and their counts should be read separately. For the reference sequence check, save the OEIS A004000 b-file as bfile and run explore.py.

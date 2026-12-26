@@ -1,0 +1,15 @@
+9442 edges, 62 potential positive pairs
+467 1245 multiplicity doubles on each leg 6 4
+567 1234 pure tail
+4567 12345 multiplicity doubles on each leg 6 4
+38 127 eliminated
+378 1267 bounded length
+578 134 multiplicity doubles on each leg 7 3
+678 1345 multiplicity doubles on each leg 7 4
+5678 1234 multiplicity doubles on each leg 7 3
+23489 12378 eliminated
+2789 1267 eliminated
+23789 126 eliminated
+23789 1267 growth only at odd length
+6789 13456 multiplicity doubles on each leg 7 4
+13 pairs after truncation
