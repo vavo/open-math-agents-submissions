@@ -11,3 +11,7 @@ The hypotheses and counting proof are given in count.note. Compile Counting.lean
 The C++17 program ports.cpp uses the initial ext. Compile with OpenMP and run with eight available threads. Each line in receiptP starting with R gives the restart, final score, and 36 four-digit records recording three coordinates and the vertex color. Thread scheduling can change the order. Python 3 auditp.py independently computes the missing exterior colors and available separated pairs for the 48 results.
 
 Run python3 relays.py to reproduce the 88-vertex example, verify all three partitions and check every two-color switch from all 24 central arrangements. In relayrows each line lists three coordinates then a partial and an unrestricted color. The switch sequence in relaylog uses zero-based indices. The fresh instance shows the distinct-port hypothesis matters. It does not give a counterexample to six-colorability.
+
+## Opposite links
+
+Opposite.lean proves the exact abstract criterion for four sets of three labels. See opposite.note for its application. Run python3 locktest.py to test the 88-vertex example after allowing the preliminary permutations. Run python3 full.py to generate the 484-vertex construction and a separate proper coloring. The last two columns of fullrows use the same convention as relayrows. The connectivity argument in finalports.note applies to all initial permutations, and does not rule out more general recolorings.
