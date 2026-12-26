@@ -1,0 +1,12 @@
+Sat Dec 26 06:26:46 UTC 2026
+5c73eeae7d0a24dfe23d9741539969dff5334058e5b88ad93679d9942a7ed252  ../solcube513417-1798266404.cpp
+../solcube513417-1798266404.cpp: In function ‘V point(int, int, int, int, int, bool)’:
+../solcube513417-1798266404.cpp:54:95: error: invalid types ‘F {aka unsigned char}[int]’ for array subscript
+   54 |  for(int r=0;r<4;r++)v.a[s][r]=mul[mul[power(p[h][0],i*sign(r,0))][power(p[h][1],j*sign(r,1))][plane?1:power(p[h][2],k*sign(r,2))];
+      |                                                                                               ^
+../solcube513417-1798266404.cpp:54:131: error: expected ‘]’ before ‘;’ token
+   54 |  for(int r=0;r<4;r++)v.a[s][r]=mul[mul[power(p[h][0],i*sign(r,0))][power(p[h][1],j*sign(r,1))][plane?1:power(p[h][2],k*sign(r,2))];
+      |                                                                                                                                   ^
+      |                                                                                                                                   ]
+EXIT 1
+Sat Dec 26 06:26:46 UTC 2026

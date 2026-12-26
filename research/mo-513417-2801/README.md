@@ -1,0 +1,9 @@
+# MO 513417
+
+Research only. The question asks for the global support minimum in the group ring. A restricted computation does not resolve it.
+
+Run g++ -O3 -std=c++17 -fopenmp on the C++ files. These are independent programs. The first one enumerates the half lattice x+y+z even, each coordinate between zero and three. The second extends the sieve to length five and both corner parities via three projections. The four labels are 0,1,2,3 for xy parities 00,11,01,10. The first label has orientation +++, the others fix the first, second or third axis respectively and negate both remaining axes. The determinant of the matrix in the reduction tree is invariant under each such orientation, so a monomial determinant must equal 1. Substitution of nonzero field elements gives necessary conditions. No assertion about the size of an inverse is used.
+
+A box not based at the origin may have odd parity instead of even. Translating all exponents changes products in the determinant by a common factor of 1, and relabeling the four components by xor permutes columns. Projecting onto a coordinate plane means setting the missing variable to 1, i.e. reducing each line sum mod 2. Each plane must pass the same determinant tests. The three projections must agree on each axis within every label. Place the first plane on the lowest possible third coordinate per label, then correct the second on the first-coordinate base slice, then the third by rectangles across the second-coordinate base slice. The residual space per label consists of boxes with all line sums zero, with a basis of eight-corner toggles anchored at the three base slices. Every nonbase entry occurs in exactly its own toggle. Once these are zero the others are forced.
+
+job1/receipt1 are for octets.cpp. job2/receipt2 are an unsuccessful compile caused by a missing bracket, corrected in cube.cpp for job3/receipt3. Both completed runs found no survivors in the finite regions. No GPU was used.
