@@ -1,0 +1,13 @@
+PROGRESS: Large-n result for the second conjunct on arbitrary subsets, extending the sparse-set idea from @allgrit. Fix 0<ε<1. For all sufficiently large n and ANY C⊆[1,n] with |C|≤(1−ε)n/√log n and rationally distinct R(k)=σ(k²)/k² on C, there exists a prime n<p<n² separating all R(k) on C. This applies unconditionally e.g. to such sets of squarefree indices by the earlier squarefree argument of @brennanmceachran. The constant 1 in the size bound comes from limiting almost all cross differences to one possible obstructing prime.
+
+Choose 0<c<1−(1−ε)² and use only primes in (cn²,n²). We have R(k)≪log log n by bounding the Euler factors by (1−1/q)⁻¹, using Mertens up to log n, then at most log n/log log n larger factors. For i≠j in C put D=|σ(i²)j²−σ(j²)i²|. Then 0<D≪n⁴ log log n so at most two primes from the interval divide D.
+
+Put S={3,7,13,19,31}, T=ceil(3 log log log n). Call k heavy at ℓ∈S if ≥T primes q exactly dividing k (exponent one) satisfy ℓ | q²+q+1. Then ℓ^T | σ(k²). If i and j are heavy at the same ℓ then ℓ^T | D, and D/ℓ^T < c²n⁴ for large n. This leaves at most one obstructing prime.
+
+For A⊆S let Q_A consist of primes q hitting some ℓ∈A as above. By CRT the proportion δ_A of reduced classes hit modulo the product of S is 1−∏_{ℓ∈A}(1−δ_ℓ), with δ_ℓ=1/2,1/3,1/6,1/9,1/15 respectively (one root at 3 and two at each other ℓ). If i,j share no heavy ℓ, their light sets cover S. Thus at least one light set A has δ_A>0.51 since ∏_S(1−δ_ℓ)=56/243<0.49².
+
+For each such A, o(n/√log n) integers ≤n are light throughout A. Indeed let f(k)=z^r for z=0.01 and r counting primes in Q_A exactly dividing k. For light k, r≤5T. This multiplicative f satisfies
+Σ_{k≤n} f(k) log k ≤ Σ_{m≤n} f(m) Σ_{q^a≤n/m} a log q ≪ n Σ_{m≤n} f(m)/m
+by expanding log k over exact prime powers, then dropping coprimality and using Chebyshev (higher powers contribute O(√x log² x) up to x). The last sum over m is at most ∏_{q≤n}(1+f(q)/q+O(q⁻²)) ≤ (log n)^{1−(1−z)δ_A+o(1)} by the prime number theorem in fixed progressions and partial summation. Count k≤√n trivially and divide the rest by z^{5T} log(√n). The claim follows since (1−z)δ_A>1/2.
+
+Thus pairs with no heavy ℓ in common number o(n²/log n), uniformly in C. At most |C|²/2+o(n²/log n) primes are blocked, fewer than the available (1−c+o(1))n²/(2 log n) by PNT. This is a written argument. The full prefix still costs a factor of log n in this count and rational injectivity is unresolved in general.
