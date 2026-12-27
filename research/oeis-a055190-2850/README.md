@@ -14,7 +14,7 @@ Compile marks.cpp with C++17 and run with 4096 to obtain recdata. For time T tak
 
 Area.lean imports Shadow. H(t) and S(t) are the largest and second largest counts at stage t+4, allowing ties. Theorem existsPeaks proves existence. A label achieving H(t) reports a new value because all counts grow strictly once positive and the initial seed is 4. If m>1 never occurs, lag proves H(t) ≤ S(t+m−1). Thus gapSum bounds the sum of H−S up to but excluding T by (m−1)H(T) for T≥m−1. Theorem coverage derives the exact target under the remaining hypothesis that for each k some T≥k makes this sum strictly greater than k H(T). It is a conditional result.
 
-area.cpp with argument 8192 gives area.out. Columns give the original stage, peak, runner-up, cumulative gap since stage 4 excluding the given stage, and the ratio of that sum to the current peak. The values do not prove unbounded growth.
+area.cpp with argument 8192 gives gap-values.txt. Columns give the original stage, peak, runner-up, cumulative gap since stage 4 excluding the given stage, and the ratio of that sum to the current peak. The values do not prove unbounded growth.
 
 ## Rank rigidity
 
