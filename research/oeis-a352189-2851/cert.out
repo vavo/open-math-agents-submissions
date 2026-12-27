@@ -1,0 +1,3 @@
+77 7 product [[213, 147, 154], [92, 161, 119]]
+121 11 product [[345, 220, 212], [152, 209, 165]]
+Terms 20000 last composite 9928 cases 8704 Counter({('fallback', 1): 6819, ('product', 2): 1098, ('product', 1): 787})
