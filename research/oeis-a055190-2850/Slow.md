@@ -25,3 +25,15 @@ Consequently all large integers occur, and each fixed label eventually receives 
 ### Remaining gap
 
 This case leaves possible finite omissions. The argument also leaves open trajectories where the number of labels minus the number of stages grows without bound. The exact support at t=6 follows directly from the OEIS recurrence. No growth estimates have been assumed in either case beyond eventual growth by one.
+
+### A linear supply of peak ties would be necessary
+
+Write h for the finite number of missing positive integers. On the eventual tail H(n)=n+h+1. At stage n let r(n) be the number of labels with maximal count and let d(n,x)=H(n)−C(n,x). For each existing x its deficit drops by exactly the number of reports of x at this step, since the peak and the noun copy both grow by one. Thus leaders persist, and r is nondecreasing. The total list length is n(n−1)+K on this tail, with a constant K, by increments 2n. Hence
+
+    ∑ d(n,x) = (h+2)n−K.
+
+For sufficiently large n set s=r(n). We proved s tends to infinity. All labels ≤s that ever appear are already present at stage s. Each step i from s through n−1 creates H(i) with count r(i). At the next step that label reports r(i)≤s, consuming one unit from the deficit of a stage-s label. Thus
+
+    n−s ≤ (h+2)s−K,    so    (h+3) r(n) ≥ n+K.
+
+In particular the bounded-excess regime would require a positive fraction of the support tied at the maximum at every late stage, not merely unbounded ties.
