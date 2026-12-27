@@ -19,3 +19,9 @@ area.cpp with argument 8192 gives gap-values.txt. Columns give the original stag
 ## Rank rigidity
 
 Shift.lean imports Area. In a window from b to b+m−1 suppose p realizes the original peak and only p,q can reach it by the end. Under omission of m, p is the unique leader throughout, with q hitting the old peak exactly on the final stage. Overlapping consecutive windows for the same p,q imply R(b,p)=R(b+m−1,q), where R counts all reports of the label. If a larger window with the same restriction exists, at most one integer from 2 through its length can be missed. No stability hypothesis on the intermediate order of counts is needed.
+
+## Counts one and two
+
+Flow.lean imports Shift. At stage t let D count unseen labels reported exactly twice, and E count labels currently seen exactly once that receive at least one report. There is an exact balance R(t+1,2)+E(t)=R(t,1)+D(t). Summing from zero, for b≥1 the excess of E over D through stage b−1 equals C(b,1)−C(b+1,2). Under omission of m in a two-label window with p=1 and q=2, forcedLedger identifies the excess with the growth in the second label from stage b+1 to b+m−1.
+
+transfers.cpp 8193 gives flow-data.txt with columns b, cumulative D, cumulative E, excess, and the last three quantities over the most recent block only. Both identities are checked during the run. The exceptional case of label 2 being absent at stage 1 is accounted for. No extrapolation from this table is used in the Lean file.
