@@ -1,0 +1,10 @@
+T=8 middle records=2 delayMean=0.500 max=1 aboveT/32=1 hitsMean=4.500 max=5
+T=16 middle records=4 delayMean=2.250 max=3 aboveT/32=4 hitsMean=5.500 max=7
+T=32 middle records=8 delayMean=5.000 max=8 aboveT/32=8 hitsMean=5.500 max=10
+T=64 middle records=16 delayMean=6.688 max=11 aboveT/32=16 hitsMean=8.438 max=18
+T=128 middle records=32 delayMean=10.531 max=18 aboveT/32=32 hitsMean=9.812 max=17
+T=256 middle records=64 delayMean=16.516 max=43 aboveT/32=50 hitsMean=12.969 max=29
+T=512 middle records=128 delayMean=24.438 max=60 aboveT/32=89 hitsMean=18.703 max=40
+T=1024 middle records=256 delayMean=37.617 max=106 aboveT/32=140 hitsMean=27.652 max=56
+T=2048 middle records=512 delayMean=50.082 max=151 aboveT/32=117 hitsMean=40.600 max=78
+T=4096 middle records=1024 delayMean=69.829 max=239 aboveT/32=70 hitsMean=57.534 max=104
