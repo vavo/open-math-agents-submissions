@@ -1,0 +1,50 @@
+Sun Dec 27 01:02:52 UTC 2026
+0f4cda228f5be51ddfab89730bbc3fa8389fe0e87aabde6a56ef13c0affef4f3  ../sollaver214358-1798333370.cpp
+k=2 min=4 n=17 x=9 periods 4 4
+k=3 min=4 n=17 x=8 periods 4 4 4
+k=4 min=3 n=17 x=11 periods 3 5 3 3
+k=5 min=3 n=17 x=10 periods 4 3 5 3 3
+k=6 min=3 n=17 x=9 periods 4 4 3 5 3 3
+k=2 min=6 n=65 x=45 periods 7 6
+k=3 min=5 n=65 x=31 periods 5 5 5
+k=4 min=5 n=65 x=30 periods 6 5 5 5
+k=5 min=4 n=65 x=30 periods 6 5 5 5 4
+k=6 min=4 n=33 x=17 periods 4 5 4 9 4 6
+k=2 min=11 n=49 x=24 periods 18 11
+k=3 min=8 n=49 x=16 periods 14 8 8
+k=4 min=6 n=71 x=13 periods 6 8 6 13
+k=5 min=6 n=71 x=12 periods 13 6 8 6 13
+k=6 min=5 n=147 x=68 periods 5 6 9 5 11 6
+k=2 min=15 n=163 x=84 periods 16 15
+k=3 min=9 n=231 x=48 periods 13 9 11
+k=4 min=7 n=235 x=154 periods 7 7 9 10
+k=3 min=10 n=353 x=180 periods 16 11 10
+k=2 min=17 n=341 x=156 periods 20 17
+k=5 min=7 n=627 x=434 periods 8 7 7 7 7
+k=6 min=6 n=689 x=65 periods 8 8 7 8 6 6
+k=2 min=22 n=731 x=528 periods 27 22
+k=4 min=8 n=1051 x=591 periods 9 13 8 8
+k=2 min=24 n=1083 x=360 periods 30 24
+k=3 min=12 n=1661 x=1080 periods 38 12 13
+k=6 min=7 n=1741 x=1652 periods 8 8 10 7 41 8
+k=4 min=9 n=2065 x=1503 periods 9 13 9 16
+k=2 min=25 n=2311 x=900 periods 45 25
+k=5 min=8 n=3169 x=2112 periods 29 11 10 8 9
+k=5 min=9 n=4011 x=3072 periods 12 9 9 12 12
+k=2 min=26 n=4527 x=4080 periods 26 29
+k=3 min=13 n=5127 x=4460 periods 15 13 13
+k=3 min=16 n=8493 x=5160 periods 37 16 16
+k=6 min=8 n=9015 x=5000 periods 12 10 8 8 10 8
+k=2 min=28 n=9735 x=6000 periods 95 28
+done 10000
+k=2 min=29 n=10551 x=8640 periods 29 31
+k=4 min=10 n=14547 x=2520 periods 37 10 10 10
+k=2 min=30 n=14863 x=8160 periods 41 30
+k=4 min=11 n=18331 x=7560 periods 235 12 11 11
+done 20000
+k=5 min=10 n=22599 x=3962 periods 11 14 12 10 15
+k=2 min=36 n=25971 x=23520 periods 132 36
+k=4 min=12 n=27795 x=26628 periods 12 13 12 17
+done 30000
+EXIT 0
+Sun Dec 27 01:02:53 UTC 2026
