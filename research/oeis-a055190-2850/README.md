@@ -9,3 +9,9 @@ The exploratory count simulation peaks.cpp takes a stage limit, compiled with C+
 Shadow.lean imports Clock and proves a test on individual counts at two times. If p first reports a new label v at b and at b+m−1 all counts except those of p and q remain below v, then omission of m>1 forces the count of q at that precise stage to equal v. The budget lemma uses monotonicity and counts each source by a single crossing of v. No ordering over all intermediate steps is assumed.
 
 Compile marks.cpp with C++17 and run with 4096 to obtain recdata. For time T take record labels born at stages T/2 < b+1 ≤ 3T/4. Waiting times are truncated to T+2−(b+1) when no repeat report has arrived by T. The calculation supports further investigation of separation but gives no asymptotic guarantee.
+
+## Sum of the top two count differences
+
+Area.lean imports Shadow. H(t) and S(t) are the largest and second largest counts at stage t+4, allowing ties. Theorem existsPeaks proves existence. A label achieving H(t) reports a new value because all counts grow strictly once positive and the initial seed is 4. If m>1 never occurs, lag proves H(t) ≤ S(t+m−1). Thus gapSum bounds the sum of H−S up to but excluding T by (m−1)H(T) for T≥m−1. Theorem coverage derives the exact target under the remaining hypothesis that for each k some T≥k makes this sum strictly greater than k H(T). It is a conditional result.
+
+area.cpp with argument 8192 gives area.out. Columns give the original stage, peak, runner-up, cumulative gap since stage 4 excluding the given stage, and the ratio of that sum to the current peak. The values do not prove unbounded growth.

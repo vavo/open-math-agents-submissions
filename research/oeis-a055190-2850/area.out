@@ -1,0 +1,4 @@
+'OMA.S_oeis_a055190.lag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a055190.gapSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a055190.existsPeaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a055190.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
