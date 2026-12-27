@@ -1,0 +1,2 @@
+'Cross.attach_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.attach_up' depends on axioms: [propext, Classical.choice, Quot.sound]
