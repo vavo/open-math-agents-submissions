@@ -15,3 +15,11 @@ Exit.lean and Count.lean import Block. Consider a first late composite m above p
 This extends to any family of triples z,x,y where r divides x, x divides rz and z is coprime to m. These steps consume distinct multiples of r below m. A lower bound b is available if all positive r-multiples through b were used before each y. In capacity the number of these steps is bounded by the number of r-multiples in (b,m). The proof needs only the greedy rule.
 
 Run python3 slots.py after obtaining the same b-file. This probes the first-late-composite condition with b one less than the prime following a previous prime seen by z. It scans backwards up to about 120 prime positions, stopping on the first older qualifying edge. Over 8,699 candidates from p=11, the prime-z version finds a violation for 1,219, and the general version for 2,828. The first counter field is the least prime factor capped at 5. These are tests on observed prefixes under the hypothetical missing condition. They do not prove the required exit frequency, and a larger search with the same criterion alone will not prove the root.
+
+## A lower bound on the successor
+
+Cliff.lean proves that if x divisible by q is followed by q*u, every prime t<u must divide a term no later than x. For if t is new, q*t would be available. Greedy choice forces q*u coprime to the blocker but q*t not coprime to it, contradicting novelty of t.
+
+For a possible first late m, the lemma outlet explicitly assumes that the earlier divisibility by t implies all values through u have occurred by q*u. The intended t is the last prime below a composite u. One must account for the prime itself when moving from divisibility to first occurrence. If m shares a factor with q*u, and x is coprime to m, the next term y must lie strictly between u and m and share a factor with u but none with q. For m=u+3 and q=2, the lemma narrow makes this impossible.
+
+Run python3 orientation.py on the same data. For odd m divisible by 3, u=m-3. Of 1,653 cases from p=11, u is above p for 1,047. In 460 more the coprimality check at 2p fails for 2u. Of the remaining 146, 113 entered from an odd predecessor, 12 from an even one sharing m, and only 21 from a clean even predecessor. The last assertion about the following index in the script is an observation on the data, not an assumption proved for every prefix.
