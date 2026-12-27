@@ -1,0 +1,2 @@
+'Cross.local_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.average_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
