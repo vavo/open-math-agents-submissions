@@ -1,0 +1,2 @@
+'Cover.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover.winner' depends on axioms: [propext, Classical.choice, Quot.sound]
