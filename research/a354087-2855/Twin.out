@@ -1,0 +1,2 @@
+'Rise.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rise.joint' depends on axioms: [propext, Classical.choice, Quot.sound]

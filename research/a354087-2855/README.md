@@ -27,3 +27,19 @@ Unconditional family of R2 ascents excluded. Suppose x<y, y AND x=1, gcd(y,x)>1 
 Proof: Set n=floor(log₂ y), assume n>3k. For 1≤i and i+k<n the even multiple 2^i(1+2^k) lies below y and shares a factor with x, so x bits i and i+k must agree. For 1≤i≤k the analogous multiple 2^i(1+2^k)^2 has three bits i,i+k+1,i+2k. If bit i is zero then the two outside bits are zero in x, forcing the middle bit to be zero as well. By periodicity this forces bit i+1 zero, including the wrap from k to 1. Thus bits 1 to n−1 are constant. Since y has bit n, x does not, and x<y gives x<2^n. Since x>1 is odd it must equal 2^n−1. Then y=2^n+1 by the AND condition, contradicting gcd>1. Consequently for every odd prime p dividing x with even multiplicative order of 2, an ascent forces the order to be at least 2n/3 when the half-order is at least two. For p=3 take k=3. Large or odd orders still need a different argument.
 
 Compile Period and then RiseBound after Block.
+
+## Two adjacent masks
+
+Joint obstruction for BOTH adjacent masks, including primes of odd order. Suppose x<y, y AND x=1, gcd(x,y)>1, y beats all compatible positive evens for x, and the next term z beats all compatible positive evens for y with z≥x. Write h=floor(log₂ x). Any prime p dividing gcd(x,y) satisfies, for every m≥1 with 4^m≤p,
+
+p ≥ 2 + floor((h−1)/(2m))*(2^m−1).
+
+So surviving common primes are Ω((h/log h)^2) as h grows, by choosing m=floor(log₄ p) and considering p≤h² (larger p are automatic). This is a necessary condition, not the desired descent.
+
+Both x and y have at least one occupied position among 1,...,h−1. If x=2^h+1, then bit h of y is zero, so y−x=(y−1)−2^h has bit h set and bit 0 clear, contradicting the even competitor test. If y has none there, its bit h is also zero, so y−x is congruent to −(x−1) modulo 2^(h+1). Its overlap with x consists of the least set bit of x−1, by binary negation. Again y−x is a positive even multiple of the common divisor below y.
+
+Partition positions 1,...,h−1 into full windows of width 2m, discarding the remainder. For each mask use #3217599 and #3217664 with the same p. A window containing f free digits gives 2^f distinct residues, by scaling out its lowest power of two. On the two sides f+g≥2m positionwise since no position is shared. Hence (2^f−1)+(2^g−1)≥2(2^m−1). Both total contributions are at most p−2, proving the bound.
+
+Lean 4.33.1 checked the single-mask capacity bound given realizable sums and a nonempty target, and the paired-window inequality Rise.joint with standard axioms. Window realization, the two occupied bits and the asymptotic consequence are written arguments.
+
+Compile Twin after RiseBound.
