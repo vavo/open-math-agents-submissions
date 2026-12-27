@@ -8,18 +8,18 @@ open Finset
 def popcount (m : ℕ) : ℕ := (Nat.digits 2 m).count 1
 
 -- Binary mask and count lemmas adapted from Cameron-Lyons, A354087 R2.
-private theorem count_power (s : ℕ) : popcount (2^s) = 1 := by
+theorem count_power (s : ℕ) : popcount (2^s) = 1 := by
   have h := Nat.digits_base_pow_mul (b := 2) (k := s) (m := 1) (by decide) (by decide)
   rw [Nat.mul_one] at h
   have one : Nat.digits 2 1 = [1] := by decide
   rw [popcount, h, one, List.count_append, List.count_replicate]
   rfl
-private theorem bit_of_mask (S : Finset ℕ) (k : ℕ) :
+theorem bit_of_mask (S : Finset ℕ) (k : ℕ) :
     (∑ i ∈ S, (2:ℕ)^i).testBit k = true ↔ k ∈ S := by
   rw [← Nat.mem_bitIndices, ← List.mem_toFinset]
   simp
 
-private theorem mask_one_intersection {S : Finset ℕ} {x a : ℕ}
+theorem mask_one_intersection {S : Finset ℕ} {x a : ℕ}
     (one : ∀ k : ℕ, (k ∈ S ∧ x.testBit k = true) ↔ k = a) :
     popcount ((∑ i ∈ S, (2:ℕ)^i) &&& x) = 1 := by
   have h : (∑ i ∈ S, (2:ℕ)^i) &&& x = 2^a := by
